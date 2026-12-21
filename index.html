@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Ponto - Mundo Carol</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            min-height: 100vh;
+            padding: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #0f172a;
+        }
+
+        /* ================= TELA PRINCIPAL (PONTO) ================= */
+        .clock-screen {
+            max-width: 560px;
+            margin: 10px auto;
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+        }
+        .clock-header {
+            text-align: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .clock-header h1 { color: #0f172a; font-size: 22px; font-weight: 800; }
+        .clock-header h2 { color: #64748b; font-size: 13px; font-weight: 500; margin-top: 2px; }
+        .clock-header .date-time {
+            font-size: 12px;
+            color: #475569;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        .server-badge {
+            display: inline-block;
+            font-size: 10px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            margin-left: 5px;
+            font-weight: 700;
+        }
+        .server-ok { background: #dcfce7; color: #166534; }
+        .server-local { background: #fef3c7; color: #92400e; }
+
+        /* BALÃO DE PENDÊNCIAS NO TOPO (SEM REVELAR DETALHES) */
+        .pending-balloon {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .pending-balloon:hover { transform: translateY(-1px); }
+        .pending-balloon.has-pending {
+            display: flex;
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            color: #991b1b;
+        }
+        .pending-balloon.no-pending {
+            display: flex;
+            background: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
+            color: #166534;
+        }
+        .pending-balloon-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .pending-count-pill {
+            background: #dc2626;
+            color: #fff;
+            min-width: 26px;
+            height: 26px;
+            padding: 0 8px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .pending-balloon.no-pending .pending-count-pill {
+            background: #16a34a;
+        }
+        .pending-hint {
+            font-size: 11px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .info-message {
+            padding: 9px 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .employee-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .employee-card {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            color: white;
+            padding: 13px 15px;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.12s, box-shadow 0.12s;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+        }
+        .employee-card:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3); }
+        .employee-card:active { transform: scale(0.98); }
+        .employee-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+        .clock-preview { display: flex; gap: 6px; font-size: 11px; flex-wrap: wrap; }
+        .clock-preview span {
+            background: rgba(255, 255, 255, 0.18);
+            padding: 3px 7px;
+            border-radius: 8px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+        .status-complete { background: #16a34a; color: #fff; }
+        .status-incomplete { background: #f59e0b; color: #111827; }
+        .status-none { background: rgba(255, 255, 255, 0.25); color: #fff; }
+
+        /* BOTÕES GERAIS */
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+        button:hover { opacity: 0.93; }
+        button:active { transform: scale(0.98); }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
+        .management-btn { background: #1e293b; width: 100%; padding: 12px; font-size: 14px; }
+        button.danger { background: #dc2626; }
+        button.success { background: #16a34a; }
+        button.warning { background: #d97706; }
+        button.secondary { background: #64748b; }
+        button.purple { background: #7c3aed; }
+        button.teal { background: #0f766e; }
+        .btn-small { padding: 7px 12px; font-size: 12px; border-radius: 8px; width: auto; }
+        .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; width: auto; }
+
+        /* MODAIS */
+        .modal, .fake-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .fake-modal { z-index: 2000; }
+        .modal-content, .fake-modal-content {
+            background: white;
+            padding: 22px;
+            border-radius: 18px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+        }
+        .modal-content h2, .fake-modal-content h3 { font-size: 18px; margin-bottom: 8px; color: #0f172a; }
+        .modal-content input, .modal-content select, .fake-modal-content input {
+            width: 100%;
+            padding: 10px 12px;
+            margin: 8px 0;
+            font-size: 15px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+        }
+        .pwd-input { text-align: center; letter-spacing: 4px; font-size: 18px !important; font-family: monospace !important; }
+        .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .modal-actions button { width: 100%; }
+
+        /* ================= ÁREA DE GESTÃO PROFISSIONAL ================= */
+        .management-area {
+            display: none;
+            max-width: 1280px;
+            margin: 0 auto;
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+        .management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .management-header h2 { font-size: 20px; font-weight: 800; color: #0f172a; }
+        .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        .toolbar-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #fff;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 12px;
+        }
+        .toolbar-row input[type="month"] {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        /* FERIADOS */
+        .holiday-section {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .holiday-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .holiday-form input {
+            padding: 7px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 12px;
+        }
+        .holiday-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .holiday-tag {
+            background: #d97706;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .holiday-tag button {
+            background: rgba(0, 0, 0, 0.2);
+            color: #fff;
+            padding: 0 5px;
+            border-radius: 50%;
+            font-size: 12px;
+            line-height: 16px;
+        }
+
+        /* ABAS DE NAVEGAÇÃO */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .tab {
+            padding: 8px 14px;
+            background: #e2e8f0;
+            color: #334155;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+        .tab:hover { background: #cbd5e1; }
+        .tab.active { background: #2563eb; color: white; }
+        .tab.tab-pending { background: #fee2e2; color: #991b1b; }
+        .tab.tab-pending.active { background: #dc2626; color: #fff; }
+        .tab-badge {
+            background: rgba(0, 0, 0, 0.15);
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 11px;
+        }
+        .tab.tab-pending .tab-badge { background: #dc2626; color: #fff; }
+        .tab.tab-pending.active .tab-badge { background: #fff; color: #dc2626; }
+
+        /* PAINEL DE PENDÊNCIAS DO GESTOR */
+        .pending-filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #fff;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 12px;
+        }
+        .filter-pill {
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+        }
+        .filter-pill.active {
+            background: #0f172a;
+            color: #fff;
+            border-color: #0f172a;
+        }
+        .pending-filters select {
+            margin-left: auto;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 12px;
+        }
+
+        .pending-list { display: flex; flex-direction: column; gap: 8px; }
+        .pending-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid #dc2626;
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .pending-card.cat-erro { border-left-color: #dc2626; background: #fffafa; }
+        .pending-card.cat-sem_registro { border-left-color: #ea580c; background: #fffaf5; }
+        .pending-card.cat-saldo_diferente { border-left-color: #d97706; background: #fffdf5; }
+        .pending-card.is-checked { border-left-color: #16a34a; background: #f0fdf4; opacity: 0.85; }
+
+        .pending-main { flex: 1; min-width: 260px; }
+        .pending-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+        .pending-emp { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .pending-date {
+            font-size: 12px;
+            font-weight: 700;
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+        .cat-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+        .cat-tag.erro { background: #fee2e2; color: #991b1b; }
+        .cat-tag.sem_registro { background: #ffedd5; color: #9a3412; }
+        .cat-tag.saldo_diferente { background: #fef3c7; color: #92400e; }
+        .cat-tag.conferido { background: #dcfce7; color: #166534; }
+
+        .pending-reason { font-size: 13px; color: #334155; font-weight: 600; margin-bottom: 4px; }
+        .pending-times {
+            font-size: 11.5px;
+            color: #64748b;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .pending-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+        /* TABELA VISÃO GERAL E FOLHA */
+        .card-panel {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .jornada-bar {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+        }
+        .sheet-filters {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .summary-item {
+            background: #fff;
+            padding: 10px 8px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            font-size: 11px;
+        }
+        .summary-item.clickable { cursor: pointer; border-color: #93c5fd; background: #eff6ff; }
+        .summary-item.clickable:hover { background: #dbeafe; }
+        .summary-value { font-size: 17px; font-weight: 800; margin-top: 3px; }
+        .summary-small { font-size: 10px; color: #64748b; margin-top: 2px; }
+        .positive { color: #16a34a; }
+        .negative { color: #dc2626; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .timesheet-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+            min-width: 820px;
+        }
+        .timesheet-table th {
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            padding: 8px 5px;
+            border-bottom: 2px solid #cbd5e1;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+        .timesheet-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 5px 4px;
+            text-align: center;
+        }
+        .timesheet-table tr:hover { background: #f8fafc; }
+        .sunday-row { background-color: #fef2f2; }
+        .saturday-row { background-color: #eff6ff; }
+        .holiday-row { background-color: #fffbeb; }
+        .nao-trabalhava-row { background-color: #f1f5f9; opacity: 0.65; }
+        .row-inconsistente { background-color: #fef3c7 !important; }
+        .row-highlight { outline: 3px solid #2563eb; background-color: #dbeafe !important; }
+
+        .time-input {
+            width: 84px;
+            text-align: center;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            padding: 4px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 11.5px;
+            background: #fff;
+        }
+        .time-input-error { border-color: #dc2626 !important; background-color: #fee2e2 !important; }
+        .obs-select {
+            font-size: 11px;
+            padding: 4px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            min-width: 105px;
+        }
+        .row-note { font-size: 9.5px; color: #b45309; font-weight: 700; display: block; margin-top: 2px; }
+
+        .btn-nao-trabalhava {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 0;
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-nao-trabalhava.active { background: #dc2626; color: white; border-color: #b91c1c; }
+        .btn-fill-std {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            font-size: 11px;
+            padding: 0;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .print-btn-container {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        /* LISTAS NOS MODAIS */
+        .employee-list { max-height: 320px; overflow-y: auto; text-align: left; }
+        .employee-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .employee-list-item.inactive { opacity: 0.55; background: #f8fafc; }
+        .status-badge-employee { font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+        .active-badge { background: #dcfce7; color: #166534; }
+        .inactive-badge { background: #e2e8f0; color: #475569; }
+        .form-group { margin-bottom: 10px; text-align: left; }
+        .form-group label { font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 2px; }
+        .form-group input { margin: 2px 0 !important; text-align: left !important; }
+
+        .logs-list { max-height: 380px; overflow-y: auto; text-align: left; margin: 10px 0; }
+        .log-item { padding: 8px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
+        .log-date { color: #64748b; font-size: 10px; margin-bottom: 3px; }
+        .log-field { background: #e2e8f0; padding: 1px 6px; border-radius: 6px; font-weight: 700; font-size: 10.5px; }
+        .log-changed { color: #dc2626; text-decoration: line-through; }
+        .log-new { color: #16a34a; font-weight: 700; }
+
+        .missing-days-list {
+            max-height: 280px;
+            overflow-y: auto;
+            text-align: left;
+            margin: 10px 0;
+            padding: 8px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+        .missing-day-item { padding: 4px 2px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
+
+        .test-result { margin: 12px 0; padding: 12px; border-radius: 10px; font-size: 12px; text-align: left; }
+        .test-success { background: #dcfce7; color: #166534; }
+        .test-error { background: #fee2e2; color: #991b1b; }
+
+        /* BLOQUEIO MOBILE & DEVICE LOCK */
+        .mobile-block {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: white;
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .mobile-block.show { display: flex; }
+        .mobile-block-content { max-width: 420px; }
+        .mobile-block .icon { font-size: 64px; margin-bottom: 18px; display: block; }
+        .mobile-block h1 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+        .mobile-block p { font-size: 14px; line-height: 1.6; opacity: 0.95; margin-bottom: 12px; }
+        .mobile-block .alert-box {
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            padding: 16px;
+            border-radius: 12px;
+            margin: 18px 0;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .device-lock {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            z-index: 99998;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .device-lock.show { display: flex; }
+        .device-lock-box {
+            background: white;
+            color: #1e293b;
+            padding: 34px 28px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+        }
+        .device-lock-box .icon { font-size: 40px; margin-bottom: 12px; }
+        .device-lock-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+        .device-lock-box p { color: #64748b; font-size: 13px; margin-bottom: 18px; }
+        .device-lock-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        .device-lock-box button { width: 100%; padding: 12px; font-size: 14px; }
+        .device-lock-error { color: #dc2626; font-size: 13px; margin-top: 10px; display: none; font-weight: 600; }
+        .device-lock-error.show { display: block; }
+    </style>
+</head>
+<body>
+
+<!-- MOBILE BLOCK -->
+<div id="mobileBlock" class="mobile-block">
+    <div class="mobile-block-content">
+        <span class="icon">🚫</span>
+        <h1>Acesso não permitido</h1>
+        <p>Este sistema foi projetado para uso <strong>exclusivo em computadores</strong> dentro da empresa.</p>
+        <div class="alert-box">
+            <strong>⚠️ AVISO IMPORTANTE</strong><br>
+            Marcar ponto ou realizar qualquer ajuste <strong>fora do local de trabalho</strong> será considerado <strong>FRAUDE</strong>.
+        </div>
+        <p style="font-size: 12px; opacity: 0.75;">🔒 Mundo Carol · Ponto Eletrônico</p>
+    </div>
+</div>
+
+<!-- DEVICE LOCK -->
+<div id="deviceLock" class="device-lock">
+    <div class="device-lock-box">
+        <div class="icon">🔒</div>
+        <h2>Acesso Restrito</h2>
+        <p>Este computador ainda não foi autorizado. Digite a senha de liberação.</p>
+        <input type="password" id="devicePassword" placeholder="••••••••" autocomplete="off">
+        <button onclick="verifyDevicePassword()">Desbloquear</button>
+        <div class="device-lock-error" id="deviceError">Senha incorreta. Tente novamente.</div>
+    </div>
+</div>
+
+<!-- APP PRINCIPAL -->
+<div id="appRoot" style="display:none">
+
+    <!-- TELA DE BATER PONTO -->
+    <div id="clockScreen" class="clock-screen">
+        <div class="clock-header">
+            <h1>🏢 Mundo Carol</h1>
+            <h2>📅 Ponto Eletrônico</h2>
+            <div class="date-time" id="currentDateTime">Carregando horário...</div>
+        </div>
+
+        <!-- BALÃO DISCRETO DE PENDÊNCIAS (SÓ QUANTIDADE) -->
+        <div id="pendingBalloon" class="pending-balloon" onclick="showManagerModal()" title="Clique para entrar na Gestão e conferir">
+            <div class="pending-balloon-left">
+                <span id="pendingBalloonIcon">⚠️</span>
+                <span id="pendingBalloonText">Pendências para o gestor conferir</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span class="pending-hint">Área do Gestor</span>
+                <span class="pending-count-pill" id="pendingBalloonCount">0</span>
+            </div>
+        </div>
+
+        <div id="dayTypeInfo" class="info-message" style="display:none;"></div>
+        <div class="employee-grid" id="employeeGrid"></div>
+        <button id="managementBtn" class="management-btn">🔐 Gestão do Administrador</button>
+    </div>
+
+    <!-- ÁREA DE GESTÃO -->
+    <div id="managementArea" class="management-area">
+        <div class="management-header">
+            <h2>📊 Painel de Gestão de Ponto</h2>
+            <div class="header-actions">
+                <button id="addEmployeeBtn" class="btn-small success">➕ Novo Funcionário</button>
+                <button id="manageTeamBtn" class="btn-small">👥 Equipe</button>
+                <button id="toggleHolidayBtn" class="btn-small warning">📅 Feriados</button>
+                <button id="testConnectionBtn" class="btn-small purple">🔌 Testar BD</button>
+                <button id="backToClockBtn" class="btn-small secondary">← Voltar ao Ponto</button>
+            </div>
+        </div>
+
+        <div class="toolbar-row">
+            <label for="monthYear" style="font-size:12px;font-weight:700;color:#475569;">Competência:</label>
+            <input type="month" id="monthYear">
+            <button id="updateMonthBtn" class="btn-small">Carregar Mês</button>
+            <span id="serverSyncLabel" style="margin-left:auto;font-size:11px;color:#64748b;font-weight:600;"></span>
+        </div>
+
+        <div id="holidaySection" class="holiday-section" style="display:none;">
+            <strong>📅 Cadastro de Feriados</strong>
+            <div class="holiday-form">
+                <input type="date" id="holidayDate">
+                <input type="text" id="holidayName" placeholder="Nome do feriado (ex: Natal)" style="flex:1;min-width:180px;">
+                <button id="addHolidayBtn" class="btn-small success">+ Adicionar</button>
+            </div>
+            <div id="holidayList" class="holiday-list"></div>
+        </div>
+
+        <div class="tabs" id="tabs"></div>
+        <div id="tabContent"></div>
+    </div>
+
+</div><!-- /appRoot -->
+
+<!-- MODAIS -->
+<div id="employeePasswordModal" class="modal">
+    <div class="modal-content">
+        <h2 id="modalEmployeeName"></h2>
+        <p style="color:#64748b;font-size:13px;">Digite sua senha de 4 dígitos:</p>
+        <input type="password" id="employeePassword" class="pwd-input" maxlength="4" inputmode="numeric" placeholder="****">
+        <div id="employeePasswordError" style="color:#dc2626;font-size:12px;font-weight:600;min-height:18px;"></div>
+        <div class="modal-actions">
+            <button id="btnConfirmClock" onclick="verifyEmployeePassword()" class="success">Confirmar</button>
+            <button onclick="closeEmployeeModal()" class="danger">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<div id="confirmationModal" class="modal">
+    <div class="modal-content" style="max-width:360px;">
+        <h2 id="confirmationTitle">Aviso</h2>
+        <div id="confirmationMessage" style="margin:12px 0;font-size:14px;"></div>
+        <button onclick="closeConfirmationModal()" style="width:100%;">OK</button>
+    </div>
+</div>
+
+<div id="validationModal" class="modal">
+    <div class="modal-content" style="max-width:540px;">
+        <h2>⚠️ Pendências Encontradas</h2>
+        <p id="validationSubtitle" style="font-size:13px;color:#475569;margin-bottom:8px;">Corrija antes de imprimir a folha oficial:</p>
+        <div id="missingDaysList" class="missing-days-list"></div>
+        <button onclick="closeValidationModal()" class="warning" style="width:100%;">Entendi</button>
+    </div>
+</div>
+
+<div id="printPasswordModal" class="modal">
+    <div class="modal-content" style="max-width:360px;">
+        <h2>🖨️ Imprimir Parcial (até hoje)</h2>
+        <p style="font-size:13px;color:#64748b;">Digite a senha de autorização:</p>
+        <input type="password" id="printPassword" class="pwd-input" maxlength="4" inputmode="numeric" placeholder="****">
+        <div id="printPasswordError" style="color:#dc2626;font-size:12px;font-weight:600;min-height:18px;"></div>
+        <div class="modal-actions">
+            <button onclick="verifyPrintPassword()" class="success">Confirmar</button>
+            <button onclick="closePrintPasswordModal()" class="danger">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<div id="logsModal" class="modal">
+    <div class="modal-content" style="max-width:560px;">
+        <h2>📋 Intervenções do Gestor</h2>
+        <div id="logsList" class="logs-list"></div>
+        <button onclick="closeLogsModal()" class="secondary" style="width:100%;">Fechar</button>
+    </div>
+</div>
+
+<div id="fakeManagerModal" class="fake-modal">
+    <div class="fake-modal-content" style="max-width:360px;">
+        <h3>🔐 Acesso do Gestor</h3>
+        <p style="font-size:13px;color:#64748b;margin-bottom:6px;">Digite a senha administrativa:</p>
+        <input type="password" id="managerPassword" class="pwd-input" maxlength="4" inputmode="numeric" placeholder="****">
+        <div id="managerPasswordError" style="color:#dc2626;font-size:12px;font-weight:600;min-height:18px;"></div>
+        <div class="modal-actions">
+            <button onclick="verifyManagerPassword()" class="success">Entrar</button>
+            <button onclick="closeFakeModal()" class="danger">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<div id="employeeModal" class="modal">
+    <div class="modal-content" style="max-width:460px;">
+        <h2 id="employeeModalTitle">Funcionários</h2>
+        <div id="employeeModalBody"></div>
+    </div>
+</div>
+
+<div id="sqlTestModal" class="modal">
+    <div class="modal-content" style="max-width:500px;">
+        <h2>🔧 Teste de Banco de Dados</h2>
+        <div id="sqlTestResult"></div>
+        <button onclick="closeSqlTestModal()" style="width:100%;">Fechar</button>
+    </div>
+</div>
+
+<script>
+/* ============================================================
+   VERSÃO E LIBERAÇÃO DO DISPOSITIVO
+   ============================================================ */
+const APP_VERSION = 'v3.0';
+const VERSION_KEY = 'mundoCarol_app_version';
+const DEVICE_PASSWORD = 'dan8301';
+const DEVICE_STORAGE_KEY = 'mundoCarol_device_unlocked';
+const CHECKED_STORAGE_KEY = 'mundoCarol_conferencias_v1';
+
+function verificarVersao() {
+    try {
+        const versaoSalva = localStorage.getItem(VERSION_KEY);
+        if (versaoSalva !== APP_VERSION) {
+            const unlocked = localStorage.getItem(DEVICE_STORAGE_KEY);
+            const checked = localStorage.getItem(CHECKED_STORAGE_KEY);
+            sessionStorage.clear();
+            localStorage.clear();
+            if (unlocked) localStorage.setItem(DEVICE_STORAGE_KEY, unlocked);
+            if (checked) localStorage.setItem(CHECKED_STORAGE_KEY, checked);
+            localStorage.setItem(VERSION_KEY, APP_VERSION);
+        }
+    } catch (e) {}
+}
+
+function isMobileDevice() {
+    const ua = navigator.userAgent || navigator.vendor || window.opera || '';
+    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+    const isMobilePlatform = navigator.userAgentData && navigator.userAgentData.mobile === true;
+    return isMobileUA || isMobilePlatform;
+}
+
+function isDeviceUnlocked() {
+    try { return localStorage.getItem(DEVICE_STORAGE_KEY) === 'yes'; } catch (e) { return false; }
+}
+
+function verifyDevicePassword() {
+    const input = document.getElementById('devicePassword');
+    const err = document.getElementById('deviceError');
+    if (input.value === DEVICE_PASSWORD) {
+        try { localStorage.setItem(DEVICE_STORAGE_KEY, 'yes'); } catch (e) {}
+        document.getElementById('deviceLock').classList.remove('show');
+        iniciarApp();
+    } else {
+        err.classList.add('show');
+        input.value = '';
+        input.focus();
+        setTimeout(() => err.classList.remove('show'), 3000);
+    }
+}
+
+/* ============================================================
+   SUPABASE E ESTADO GLOBAL
+   ============================================================ */
+const SB_URL = 'https://cwtinzjbjffilxuglufw.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3dGluempiamZmaWx4dWdsdWZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MDY1OTgsImV4cCI6MjA5NTk4MjU5OH0.zlPbCUYrEZm3vxxZEosDu5Ym-ljJIWHQjLroi44ZAkU';
+const sbClient = supabase.createClient(SB_URL, SB_KEY);
+
+let employees = [];
+let holidays = [];
+let recordsByEmp = {}; // Cache do mês atual carregado: { [empId]: { [dateKey]: record } }
+let activeTab = 'pending'; // 'pending' | 'overview' | index numérico
+let pendingFilterCat = 'all';
+let pendingFilterEmp = 'all';
+let sheetFilterMode = 'all'; // 'all' | 'pending' | 'gestor'
+let currentMonthYear = '';
+let selectedEmployee = null;
+let pendingPrintData = null;
+let isClocking = false;
+let confirmTimer = null;
+
+/* ============================================================
+   UTILITÁRIOS DE TEMPO E FORMATAÇÃO
+   ============================================================ */
+function toDateKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function timeToMinutes(t) {
+    if (!t) return 0;
+    const [h, m] = t.split(':').map(Number);
+    return (h * 60) + m;
+}
+
+function minutesToTime(min) {
+    const sign = min < 0 ? '-' : '';
+    const abs = Math.abs(Math.round(min));
+    return `${sign}${Math.floor(abs / 60)}:${String(abs % 60).padStart(2, '0')}`;
+}
+
+function minutesToDecimal(min) {
+    return (min / 60).toFixed(2);
+}
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+async function getServerTime() {
+    try {
+        const { data, error } = await sbClient.rpc('get_server_time');
+        if (!error && data) {
+            const d = new Date(data);
+            if (!isNaN(d.getTime()) && d.getFullYear() >= 2020) {
+                return { date: d, fromServer: true };
+            }
+        }
+    } catch (e) {}
+    return { date: new Date(), fromServer: false };
+}
+
+/* ============================================================
+   CONFERÊNCIAS DO GESTOR (PERSISTIDAS POR ASSINATURA DO DIA)
+   ============================================================ */
+function getCheckedMap() {
+    try {
+        return JSON.parse(localStorage.getItem(CHECKED_STORAGE_KEY) || '{}');
+    } catch (e) {
+        return {};
+    }
+}
+
+function getDaySignature(rec, obsVal) {
+    return `${rec.entrada || ''}|${rec.saida_almoco || ''}|${rec.volta_almoco || ''}|${rec.saida || ''}|${obsVal || ''}`;
+}
+
+function isDayChecked(empId, dateKey, rec, obsVal) {
+    const map = getCheckedMap();
+    const key = `${empId}_${dateKey}`;
+    return map[key] === getDaySignature(rec, obsVal);
+}
+
+async function markDayChecked(empId, dateKey) {
+    const rec = (recordsByEmp[empId] && recordsByEmp[empId][dateKey]) || {};
+    const [y, m, d] = dateKey.split('-').map(Number);
+    const dow = new Date(y, m - 1, d).getDay();
+    const isHol = holidays.some(h => h.data === dateKey);
+    const obsVal = resolveEffectiveObs(rec, dow, isHol);
+
+    const map = getCheckedMap();
+    map[`${empId}_${dateKey}`] = getDaySignature(rec, obsVal);
+    try { localStorage.setItem(CHECKED_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+
+    const emp = employees.find(e => e.id == empId);
+    await registrarLogGestor(empId, emp?.nome || 'Funcionário', dateKey, 'Conferência', 'Pendente', 'Conferido OK');
+    renderManagementContent();
+}
+
+function unmarkDayChecked(empId, dateKey) {
+    const map = getCheckedMap();
+    delete map[`${empId}_${dateKey}`];
+    try { localStorage.setItem(CHECKED_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
+    renderManagementContent();
+}
+
+/* ============================================================
+   MODAIS E MENSAGENS
+   ============================================================ */
+function showMessage(msg, title = 'Aviso', autoCloseMs = 2200) {
+    const modal = document.getElementById('confirmationModal');
+    document.getElementById('confirmationTitle').textContent = title;
+    document.getElementById('confirmationMessage').innerHTML = msg;
+    modal.style.display = 'flex';
+    if (confirmTimer) clearTimeout(confirmTimer);
+    if (autoCloseMs > 0) {
+        confirmTimer = setTimeout(() => { modal.style.display = 'none'; }, autoCloseMs);
+    }
+}
+function closeConfirmationModal() {
+    if (confirmTimer) clearTimeout(confirmTimer);
+    document.getElementById('confirmationModal').style.display = 'none';
+}
+function closeValidationModal() { document.getElementById('validationModal').style.display = 'none'; }
+function closeSqlTestModal() { document.getElementById('sqlTestModal').style.display = 'none'; }
+function closeEmployeeModalGestor() { document.getElementById('employeeModal').style.display = 'none'; }
+function closeLogsModal() { document.getElementById('logsModal').style.display = 'none'; }
+function closeEmployeeModal() {
+    document.getElementById('employeePasswordModal').style.display = 'none';
+    document.getElementById('employeePassword').value = '';
+    document.getElementById('employeePasswordError').textContent = '';
+}
+function closePrintPasswordModal() {
+    document.getElementById('printPasswordModal').style.display = 'none';
+    document.getElementById('printPassword').value = '';
+    document.getElementById('printPasswordError').textContent = '';
+    pendingPrintData = null;
+}
+function closeFakeModal() {
+    document.getElementById('fakeManagerModal').style.display = 'none';
+    document.getElementById('managerPassword').value = '';
+    document.getElementById('managerPasswordError').textContent = '';
+}
+
+/* ============================================================
+   CARREGAMENTO DO SUPABASE
+   ============================================================ */
+async function loadEmployees() {
+    const { data, error } = await sbClient.from('funcionarios').select('*').order('nome');
+    if (error) {
+        console.error('Erro ao carregar funcionários:', error);
+        return [];
+    }
+    employees = (data || []).filter(e => e.ativo !== false);
+    return employees;
+}
+
+async function loadAllEmployees() {
+    const { data, error } = await sbClient.from('funcionarios').select('*').order('nome');
+    return error ? [] : (data || []);
+}
+
+async function loadHolidays() {
+    const { data, error } = await sbClient.from('feriados').select('*').order('data');
+    if (error) {
+        console.error('Erro ao carregar feriados:', error);
+        return [];
+    }
+    holidays = data || [];
+    return holidays;
+}
+
+// Carrega TODO o mês de TODOS os funcionários em 1 única consulta
+async function loadMonthAllRecords(year, month) {
+    const lastDay = new Date(year, month, 0).getDate();
+    const start = `${year}-${String(month).padStart(2, '0')}-01`;
+    const end = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+
+    const { data, error } = await sbClient
+        .from('registros_ponto')
+        .select('*')
+        .gte('data', start)
+        .lte('data', end);
+
+    if (error) {
+        console.error('Erro ao carregar registros do mês:', error);
+        return {};
+    }
+
+    const grouped = {};
+    (data || []).forEach(r => {
+        if (!grouped[r.funcionario_id]) grouped[r.funcionario_id] = {};
+        grouped[r.funcionario_id][r.data] = r;
+    });
+    recordsByEmp = grouped;
+    return grouped;
+}
+
+async function loadRecords(empId, month, year) {
+    const lastDay = new Date(year, month, 0).getDate();
+    const start = `${year}-${String(month).padStart(2, '0')}-01`;
+    const end = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+    const { data, error } = await sbClient
+        .from('registros_ponto')
+        .select('*')
+        .eq('funcionario_id', empId)
+        .gte('data', start)
+        .lte('data', end);
+
+    if (error) return {};
+    const records = {};
+    (data || []).forEach(r => { records[r.data] = r; });
+    return records;
+}
+
+async function registrarLogGestor(funcionarioId, funcionarioNome, dataAlteracao, campo, valorAntigo, valorNovo) {
+    try {
+        await sbClient.from('logs_gestor').insert({
+            funcionario_id: funcionarioId,
+            funcionario_nome: funcionarioNome,
+            data_registro: new Date().toISOString(),
+            data_alteracao: dataAlteracao,
+            campo: campo,
+            valor_antigo: valorAntigo || null,
+            valor_novo: valorNovo || null
+        });
+    } catch (e) {}
+}
+
+async function saveRecord(empId, date, field, val, isManager) {
+    try {
+        const { data: existingList, error: selectError } = await sbClient
+            .from('registros_ponto')
+            .select('*')
+            .eq('funcionario_id', empId)
+            .eq('data', date)
+            .order('id', { ascending: true });
+
+        if (selectError) throw selectError;
+        const existing = (existingList && existingList.length > 0) ? existingList[0] : null;
+        const valorAntigo = existing ? (existing[field] || null) : null;
+        const novoValor = val || null;
+
+        if (existing && valorAntigo === novoValor) return true;
+
+        let savedRow = null;
+        if (existing) {
+            const updateData = {
+                [field]: novoValor,
+                marcado_por: isManager ? 'gestor' : 'funcionario',
+                manager_intervention: Boolean(isManager || existing.manager_intervention)
+            };
+            const { data: updated, error: updateError } = await sbClient
+                .from('registros_ponto')
+                .update(updateData)
+                .eq('id', existing.id)
+                .select()
+                .single();
+            if (updateError) throw updateError;
+            savedRow = updated;
+        } else {
+            const insertData = {
+                funcionario_id: empId,
+                data: date,
+                entrada: null,
+                saida_almoco: null,
+                volta_almoco: null,
+                saida: null,
+                observacao: null,
+                marcado_por: isManager ? 'gestor' : 'funcionario',
+                manager_intervention: Boolean(isManager)
+            };
+            insertData[field] = novoValor;
+            const { data: inserted, error: insertError } = await sbClient
+                .from('registros_ponto')
+                .insert(insertData)
+                .select()
+                .single();
+            if (insertError) throw insertError;
+            savedRow = inserted;
+        }
+
+        if (!recordsByEmp[empId]) recordsByEmp[empId] = {};
+        recordsByEmp[empId][date] = savedRow;
+
+        if (isManager && valorAntigo !== novoValor) {
+            const funcionario = employees.find(e => e.id == empId);
+            const nomeCampo = {
+                entrada: 'Entrada',
+                saida_almoco: 'Saída Almoço',
+                volta_almoco: 'Volta Almoço',
+                saida: 'Saída',
+                observacao: 'Observação'
+            }[field] || field;
+            await registrarLogGestor(empId, funcionario?.nome || 'Funcionário', date, nomeCampo, valorAntigo, novoValor);
+        }
+        return true;
+    } catch (error) {
+        console.error('Erro ao salvar registro:', error);
+        showMessage(`❌ Erro ao salvar: ${escapeHtml(error.message)}`, 'Erro', 3500);
+        return false;
+    }
+}
+
+/* ============================================================
+   REGRAS DE CÁLCULO E ANÁLISE DE PENDÊNCIAS
+   ============================================================ */
+function resolveEffectiveObs(rec, dow, isHoliday) {
+    const temHorario = Boolean(rec.entrada || rec.saida_almoco || rec.volta_almoco || rec.saida);
+    let obsVal = rec.observacao || '';
+    if (dow === 0 && temHorario && !obsVal && !isHoliday) obsVal = 'domingo-trabalhado';
+    if (isHoliday && !obsVal) obsVal = temHorario ? 'feriado-trabalhado' : 'feriado-descanso';
+    return obsVal;
+}
+
+function calculateWorked(ent, sAlm, vAlm, sai) {
+    if (!ent || !sai) return { worked: 0, autoLunchDeducted: false, lunchMinutes: 0 };
+    let eMin = timeToMinutes(ent);
+    let sMin = timeToMinutes(sai);
+    if (sMin < eMin) sMin += 1440;
+
+    let worked = sMin - eMin;
+    let autoLunchDeducted = false;
+    let lunchMinutes = 0;
+
+    if (sAlm && vAlm) {
+        let outMin = timeToMinutes(sAlm);
+        let inMin = timeToMinutes(vAlm);
+        if (inMin < outMin) inMin += 1440;
+        lunchMinutes = Math.max(0, inMin - outMin);
+        worked -= lunchMinutes;
+    } else if (worked > 360) {
+        worked -= 60;
+        autoLunchDeducted = true;
+    }
+
+    return { worked: Math.max(0, worked), autoLunchDeducted, lunchMinutes };
+}
+
+function calculateDayBalance(worked, dow, isHoliday, obs, skipBalanceForUnclosedDay = false) {
+    const noPenaltyObs = ['nao-trabalhava', 'falta', 'folga', 'atestado', 'ferias'];
+    if (noPenaltyObs.includes(obs)) return { balance: 0, bank: 0, extra: 0 };
+    if (skipBalanceForUnclosedDay && worked === 0) return { balance: 0, bank: 0, extra: 0 };
+
+    // Domingo trabalhado = 100% Hora Extra
+    if (dow === 0) {
+        if (worked > 0) return { balance: worked, bank: 0, extra: worked };
+        return { balance: 0, bank: 0, extra: 0 };
+    }
+
+    // Feriado
+    if (isHoliday) {
+        if (obs === 'feriado-descanso' || worked === 0) return { balance: 0, bank: 0, extra: 0 };
+        const diff = worked - 480;
+        if (diff <= 0) return { balance: 0, bank: 0, extra: 0 };
+        const bank = Math.min(diff, 120);
+        const extra = Math.max(0, diff - 120);
+        return { balance: diff, bank, extra };
+    }
+
+    // Sábado (4h) e Seg-Sex (8h)
+    const baseHour = (dow === 6) ? 240 : 480;
+    const diff = worked - baseHour;
+    if (diff > 0) {
+        const bank = Math.min(diff, 120);
+        const extra = Math.max(0, diff - 120);
+        return { balance: diff, bank, extra };
+    }
+    return { balance: diff, bank: diff, extra: 0 };
+}
+
+function hasTimeSequenceError(rec) {
+    const { entrada, saida_almoco, volta_almoco, saida } = rec;
+    const e = entrada ? timeToMinutes(entrada) : null;
+    const sa = saida_almoco ? timeToMinutes(saida_almoco) : null;
+    const va = volta_almoco ? timeToMinutes(volta_almoco) : null;
+    const s = saida ? timeToMinutes(saida) : null;
+
+    if (e !== null && sa !== null && sa < e) return 'Saída almoço anterior à entrada';
+    if (sa !== null && va !== null && va < sa) return 'Volta almoço anterior à saída almoço';
+    if (va !== null && s !== null && s < va) return 'Saída anterior à volta almoço';
+    if (e !== null && s !== null && s < e) return 'Saída anterior à entrada';
+    return null;
+}
+
+function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
+    const [year, month, day] = dateKey.split('-').map(Number);
+    const dow = new Date(year, month - 1, day).getDay();
+    const isHoliday = holidays.some(h => h.data === dateKey);
+    const obsVal = resolveEffectiveObs(rec, dow, isHoliday);
+    const isFuture = dateKey > todayKey;
+    const isToday = dateKey === todayKey;
+
+    const temEntrada = Boolean(rec.entrada);
+    const temSaidaAlm = Boolean(rec.saida_almoco);
+    const temVoltaAlm = Boolean(rec.volta_almoco);
+    const temSaida = Boolean(rec.saida);
+    const temQualquerHorario = temEntrada || temSaidaAlm || temVoltaAlm || temSaida;
+
+    const { worked, autoLunchDeducted, lunchMinutes } = calculateWorked(rec.entrada, rec.saida_almoco, rec.volta_almoco, rec.saida);
+    const skipBalance = isFuture || (isToday && !temSaida);
+    const { balance, bank, extra } = calculateDayBalance(worked, dow, isHoliday, obsVal, skipBalance);
+
+    const obsJustificadas = ['nao-trabalhava', 'folga', 'falta', 'atestado', 'ferias', 'feriado-descanso'];
+    let issue = null; // { category, reason, severity }
+
+    if (!isFuture && !obsJustificadas.includes(obsVal)) {
+        const seqErr = hasTimeSequenceError(rec);
+        if (seqErr) {
+            issue = { category: 'erro', reason: `Horário incorreto: ${seqErr}` };
+        } else if ((temSaidaAlm && !temVoltaAlm) || (!temSaidaAlm && temVoltaAlm)) {
+            if (!isToday || temSaida) {
+                issue = {
+                    category: 'erro',
+                    reason: temSaidaAlm ? 'Saída de almoço marcada sem volta do almoço' : 'Volta do almoço marcada sem saída de almoço'
+                };
+            }
+        } else if (!isToday && temQualquerHorario && (!temEntrada || !temSaida)) {
+            issue = {
+                category: 'erro',
+                reason: !temEntrada ? 'Falta marcar Entrada' : 'Falta marcar Saída do expediente'
+            };
+        } else if (!isToday && !temQualquerHorario && dow !== 0 && !isHoliday) {
+            issue = {
+                category: 'sem_registro',
+                reason: 'Esqueceu de bater o ponto (dia útil sem registro e sem justificativa)'
+            };
+        } else if (!isToday && temEntrada && temSaida) {
+            // Checagens de desvio / almoço incomum / hora extra / atraso
+            if (worked > 840) {
+                issue = { category: 'erro', reason: `Jornada muito longa (${minutesToTime(worked)}) — conferir horários` };
+            } else if (temSaidaAlm && temVoltaAlm && (lunchMinutes < 20 || lunchMinutes > 150)) {
+                issue = { category: 'saldo_diferente', reason: `Intervalo de almoço incomum (${lunchMinutes} min) | Saldo: ${minutesToTime(balance)}` };
+            } else if (dow === 0 || isHoliday) {
+                issue = { category: 'saldo_diferente', reason: `${dow === 0 ? 'Domingo' : 'Feriado'} trabalhado (${minutesToTime(worked)} trab. / Saldo ${minutesToTime(balance)})` };
+            } else if (autoLunchDeducted) {
+                issue = { category: 'saldo_diferente', reason: `Sem batida de almoço (descontado 1h auto.) | Saldo: ${minutesToTime(balance)}` };
+            } else if (Math.abs(balance) > 10) {
+                const sinal = balance > 0 ? `+${minutesToTime(balance)} acima` : `${minutesToTime(balance)} abaixo`;
+                issue = { category: 'saldo_diferente', reason: `Saldo diferente do normal (${sinal} da jornada)` };
+            }
+        }
+    }
+
+    const checked = issue ? isDayChecked(emp.id, dateKey, rec, obsVal) : false;
+
+    return {
+        emp, dateKey, day, dow, isHoliday, obsVal, rec,
+        worked, autoLunchDeducted, lunchMinutes,
+        balance, bank, extra,
+        isFuture, isToday,
+        issue, checked
+    };
+}
+
+function collectMonthAnalysis(year, month, todayKey, upToTodayOnly = false) {
+    const days = new Date(year, month, 0).getDate();
+    const byEmployee = {};
+    const allIssues = [];
+
+    for (const emp of employees) {
+        const empRecords = recordsByEmp[emp.id] || {};
+        const dayResults = [];
+        let totalHoras = 0, totalBancoPos = 0, totalBancoNeg = 0, totalExtras = 0;
+        let faltas = 0, folgas = 0, feriadosTrab = 0, feriadosDesc = 0;
+        let openIssuesCount = 0;
+
+        for (let d = 1; d <= days; d++) {
+            const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            if (upToTodayOnly && dateKey > todayKey) break;
+
+            const rec = empRecords[dateKey] || {};
+            const info = analyzeEmployeeDay(emp, dateKey, rec, todayKey);
+            dayResults.push(info);
+
+            totalHoras += info.worked;
+            if (info.bank > 0) totalBancoPos += info.bank;
+            else if (info.bank < 0) totalBancoNeg += Math.abs(info.bank);
+            totalExtras += info.extra;
+
+            if (info.obsVal === 'falta') faltas++;
+            if (info.obsVal === 'folga') folgas++;
+            if (info.obsVal === 'feriado-trabalhado') feriadosTrab++;
+            if (info.obsVal === 'feriado-descanso') feriadosDesc++;
+
+            if (info.issue) {
+                allIssues.push(info);
+                if (!info.checked) openIssuesCount++;
+            }
+        }
+
+        byEmployee[emp.id] = {
+            emp,
+            days: dayResults,
+            totalHoras,
+            totalBancoPos,
+            totalBancoNeg,
+            totalExtras,
+            saldoFinal: totalBancoPos - totalBancoNeg,
+            faltas,
+            folgas,
+            feriadosTrab,
+            feriadosDesc,
+            openIssuesCount
+        };
+    }
+
+    return { byEmployee, allIssues };
+}
+
+/* ============================================================
+   TELA INICIAL DO PONTO
+   ============================================================ */
+async function renderEmployeeGrid() {
+    const grid = document.getElementById('employeeGrid');
+    if (!grid) return;
+
+    const { date: now, fromServer } = await getServerTime();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const todayKey = toDateKey(now);
+
+    await Promise.all([loadEmployees(), loadHolidays(), loadMonthAllRecords(year, month)]);
+
+    // Atualiza relógio
+    const dateElem = document.getElementById('currentDateTime');
+    if (dateElem) {
+        const badge = fromServer
+            ? '<span class="server-badge server-ok">Horário Oficial</span>'
+            : '<span class="server-badge server-local">Horário Local</span>';
+        dateElem.innerHTML = `${now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}${badge}`;
+    }
+
+    // Atualiza balão discreto de pendências (apenas quantidade)
+    const { allIssues } = collectMonthAnalysis(year, month, todayKey);
+    const openPending = allIssues.filter(i => !i.checked).length;
+    const balloon = document.getElementById('pendingBalloon');
+    const balloonText = document.getElementById('pendingBalloonText');
+    const balloonIcon = document.getElementById('pendingBalloonIcon');
+    const balloonCount = document.getElementById('pendingBalloonCount');
+
+    if (openPending > 0) {
+        balloon.className = 'pending-balloon has-pending';
+        balloonIcon.textContent = '⚠️';
+        balloonText.textContent = openPending === 1 ? '1 pendência para o gestor conferir' : `${openPending} pendências para o gestor conferir`;
+        balloonCount.textContent = openPending;
+    } else {
+        balloon.className = 'pending-balloon no-pending';
+        balloonIcon.textContent = '✅';
+        balloonText.textContent = 'Nenhuma pendência no mês atual';
+        balloonCount.textContent = '0';
+    }
+
+    // Info do dia
+    const dow = now.getDay();
+    const isHoliday = holidays.some(h => h.data === todayKey);
+    const dayTypeInfo = document.getElementById('dayTypeInfo');
+    dayTypeInfo.style.display = 'block';
+    if (dow === 0) {
+        dayTypeInfo.innerHTML = '📅 <strong>Domingo:</strong> Dia de descanso (caso trabalhe, conta 100% hora extra).';
+        dayTypeInfo.style.background = '#fef2f2';
+        dayTypeInfo.style.color = '#991b1b';
+    } else if (isHoliday || dow === 6) {
+        dayTypeInfo.innerHTML = '📌 <strong>Dia Especial:</strong> Sábado base 4h · Feriado base 8h (só conta excedente).';
+        dayTypeInfo.style.background = '#fffbeb';
+        dayTypeInfo.style.color = '#92400e';
+    } else {
+        dayTypeInfo.innerHTML = '📌 <strong>Dia útil normal:</strong> Entrada → Saída Almoço → Volta Almoço → Saída';
+        dayTypeInfo.style.background = '#eff6ff';
+        dayTypeInfo.style.color = '#1e40af';
+    }
+
+    grid.innerHTML = '';
+    for (const emp of employees) {
+        const empRecords = recordsByEmp[emp.id] || {};
+        const today = empRecords[todayKey] || {};
+        const nome = emp.nome.split(' ')[0];
+
+        let status = '', sClass = '';
+        if (dow === 0 && !today.entrada) {
+            status = '✅ Domingo';
+            sClass = 'status-complete';
+        } else if (today.entrada && today.saida_almoco && today.volta_almoco && today.saida) {
+            status = '✅ Completo';
+            sClass = 'status-complete';
+        } else if (today.entrada && today.saida && !today.saida_almoco) {
+            status = '✅ Encerrado';
+            sClass = 'status-complete';
+        } else if (today.entrada) {
+            status = '🟡 Em andamento';
+            sClass = 'status-incomplete';
+        } else {
+            status = '⚪ Pendente';
+            sClass = 'status-none';
+        }
+
+        const card = document.createElement('div');
+        card.className = 'employee-card';
+        card.innerHTML = `
+            <div class="employee-info">
+                <h3>${escapeHtml(nome)}</h3>
+                <div class="clock-preview">
+                    <span>⏰ ${today.entrada || '--:--'}</span>
+                    <span>🍽️ ${today.saida_almoco || '--:--'}</span>
+                    <span>🍽️ ${today.volta_almoco || '--:--'}</span>
+                    <span>🏠 ${today.saida || '--:--'}</span>
+                </div>
+            </div>
+            <div class="status-badge ${sClass}">${status}</div>
+        `;
+        card.onclick = () => {
+            selectedEmployee = emp;
+            document.getElementById('modalEmployeeName').textContent = `👤 ${nome}`;
+            document.getElementById('employeePassword').value = '';
+            document.getElementById('employeePasswordError').textContent = '';
+            document.getElementById('employeePasswordModal').style.display = 'flex';
+            setTimeout(() => document.getElementById('employeePassword').focus(), 80);
+        };
+        grid.appendChild(card);
+    }
+}
+
+async function verifyEmployeePassword() {
+    if (isClocking || !selectedEmployee) return;
+    const pwd = document.getElementById('employeePassword').value;
+    if (pwd !== selectedEmployee.senha) {
+        document.getElementById('employeePasswordError').textContent = 'Senha incorreta!';
+        document.getElementById('employeePassword').value = '';
+        document.getElementById('employeePassword').focus();
+        return;
+    }
+
+    isClocking = true;
+    const btn = document.getElementById('btnConfirmClock');
+    if (btn) btn.disabled = true;
+
+    try {
+        closeEmployeeModal();
+        await markClock(selectedEmployee);
+    } finally {
+        isClocking = false;
+        if (btn) btn.disabled = false;
+    }
+}
+
+async function markClock(employee) {
+    const { date: t } = await getServerTime();
+    const dateKey = toDateKey(t);
+    const now = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
+
+    const records = await loadRecords(employee.id, t.getMonth() + 1, t.getFullYear());
+    const today = records[dateKey] || {};
+
+    let field = '', name = '';
+    if (!today.entrada) { field = 'entrada'; name = 'Entrada'; }
+    else if (!today.saida_almoco) { field = 'saida_almoco'; name = 'Saída para Almoço'; }
+    else if (!today.volta_almoco) { field = 'volta_almoco'; name = 'Volta do Almoço'; }
+    else if (!today.saida) { field = 'saida'; name = 'Saída'; }
+    else {
+        showMessage('⚠️ Todas as marcações de hoje já foram registradas!', 'Ponto Completo');
+        return;
+    }
+
+    const ok = await saveRecord(employee.id, dateKey, field, now, false);
+    if (ok) {
+        showMessage(`✅ <strong>${name}</strong> registrada às <strong>${now}</strong>!`, 'Ponto Registrado');
+        await renderEmployeeGrid();
+    }
+}
+
+/* ============================================================
+   ACESSO E NAVEGAÇÃO DA GESTÃO
+   ============================================================ */
+function showManagerModal() {
+    document.getElementById('fakeManagerModal').style.display = 'flex';
+    document.getElementById('managerPassword').value = '';
+    document.getElementById('managerPasswordError').textContent = '';
+    setTimeout(() => document.getElementById('managerPassword').focus(), 80);
+}
+
+function verifyManagerPassword() {
+    const pwd = document.getElementById('managerPassword').value;
+    if (pwd === '8301') {
+        closeFakeModal();
+        openManagementArea();
+    } else {
+        document.getElementById('managerPasswordError').textContent = 'Senha de gestor incorreta!';
+        document.getElementById('managerPassword').value = '';
+        document.getElementById('managerPassword').focus();
+    }
+}
+
+async function openManagementArea() {
+    document.getElementById('clockScreen').style.display = 'none';
+    document.getElementById('managementArea').style.display = 'block';
+
+    const { date: now, fromServer } = await getServerTime();
+    document.getElementById('serverSyncLabel').textContent = fromServer ? '🟢 Horário oficial sincronizado' : '🟡 Usando horário local';
+
+    if (!currentMonthYear) {
+        currentMonthYear = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+    document.getElementById('monthYear').value = currentMonthYear;
+    activeTab = 'pending';
+
+    await refreshManagementData();
+}
+
+async function refreshManagementData() {
+    const [year, month] = currentMonthYear.split('-').map(Number);
+    await Promise.all([loadEmployees(), loadHolidays(), loadMonthAllRecords(year, month)]);
+    renderHolidayList();
+    renderManagementContent();
+}
+
+function backToClock() {
+    document.getElementById('managementArea').style.display = 'none';
+    document.getElementById('clockScreen').style.display = 'block';
+    renderEmployeeGrid();
+}
+
+async function getTodayKeyAsync() {
+    const { date } = await getServerTime();
+    return toDateKey(date);
+}
+
+/* ============================================================
+   RENDERIZAÇÃO DA GESTÃO (ABAS, PENDÊNCIAS, VISÃO GERAL, FOLHA)
+   ============================================================ */
+async function renderManagementContent() {
+    const [year, month] = currentMonthYear.split('-').map(Number);
+    const todayKey = await getTodayKeyAsync();
+    const analysis = collectMonthAnalysis(year, month, todayKey);
+    const openTotal = analysis.allIssues.filter(i => !i.checked).length;
+
+    renderTabs(analysis, openTotal);
+
+    if (activeTab === 'pending') {
+        renderPendingTab(analysis);
+    } else if (activeTab === 'overview') {
+        renderOverviewTab(analysis, year, month);
+    } else {
+        await renderEmployeeTab(activeTab, analysis, year, month);
+    }
+}
+
+function renderTabs(analysis, openTotal) {
+    const div = document.getElementById('tabs');
+    let html = `
+        <div class="tab tab-pending ${activeTab === 'pending' ? 'active' : ''}" onclick="switchTab('pending')">
+            ⚠️ Pendências <span class="tab-badge">${openTotal}</span>
+        </div>
+        <div class="tab ${activeTab === 'overview' ? 'active' : ''}" onclick="switchTab('overview')">
+            📊 Visão Geral
+        </div>
+    `;
+
+    employees.forEach((emp, i) => {
+        const empStats = analysis.byEmployee[emp.id];
+        const pend = empStats ? empStats.openIssuesCount : 0;
+        const firstName = emp.nome.split(' ')[0];
+        html += `
+            <div class="tab ${activeTab === i ? 'active' : ''}" onclick="switchTab(${i})">
+                ${escapeHtml(firstName)}
+                ${pend > 0 ? `<span class="tab-badge" style="background:#dc2626;color:#fff;">${pend}</span>` : ''}
+            </div>
+        `;
+    });
+
+    div.innerHTML = html;
+}
+
+window.switchTab = function (tab) {
+    activeTab = tab;
+    renderManagementContent();
+};
+
+/* ---------- ABA 1: LISTA DE PENDÊNCIAS DO GESTOR ---------- */
+function renderPendingTab(analysis) {
+    const { allIssues } = analysis;
+    const catLabels = {
+        erro: 'Erro / Incompleto',
+        sem_registro: 'Esqueceu de bater',
+        saldo_diferente: 'Saldo diferente'
+    };
+
+    const openCount = allIssues.filter(i => !i.checked).length;
+    const errCount = allIssues.filter(i => !i.checked && i.issue.category === 'erro').length;
+    const missCount = allIssues.filter(i => !i.checked && i.issue.category === 'sem_registro').length;
+    const diffCount = allIssues.filter(i => !i.checked && i.issue.category === 'saldo_diferente').length;
+    const checkedCount = allIssues.filter(i => i.checked).length;
+
+    let filtered = allIssues.filter(item => {
+        if (pendingFilterEmp !== 'all' && String(item.emp.id) !== String(pendingFilterEmp)) return false;
+        if (pendingFilterCat === 'checked') return item.checked;
+        if (pendingFilterCat === 'all') return !item.checked;
+        return !item.checked && item.issue.category === pendingFilterCat;
+    });
+
+    // Ordena erros primeiro, depois sem registro, depois saldo diferente, mais recente primeiro
+    const priority = { erro: 0, sem_registro: 1, saldo_diferente: 2 };
+    filtered.sort((a, b) => {
+        const pa = priority[a.issue.category] ?? 9;
+        const pb = priority[b.issue.category] ?? 9;
+        if (pa !== pb) return pa - pb;
+        return b.dateKey.localeCompare(a.dateKey);
+    });
+
+    const empOptions = employees.map(e =>
+        `<option value="${e.id}" ${String(pendingFilterEmp) === String(e.id) ? 'selected' : ''}>${escapeHtml(e.nome)}</option>`
+    ).join('');
+
+    let html = `
+        <div class="pending-filters">
+            <button class="filter-pill ${pendingFilterCat === 'all' ? 'active' : ''}" onclick="setPendingFilter('all')">Em aberto (${openCount})</button>
+            <button class="filter-pill ${pendingFilterCat === 'erro' ? 'active' : ''}" onclick="setPendingFilter('erro')">🔴 Erros/Incompletos (${errCount})</button>
+            <button class="filter-pill ${pendingFilterCat === 'sem_registro' ? 'active' : ''}" onclick="setPendingFilter('sem_registro')">🟠 Sem registro (${missCount})</button>
+            <button class="filter-pill ${pendingFilterCat === 'saldo_diferente' ? 'active' : ''}" onclick="setPendingFilter('saldo_diferente')">🟡 Saldo diferente (${diffCount})</button>
+            <button class="filter-pill ${pendingFilterCat === 'checked' ? 'active' : ''}" onclick="setPendingFilter('checked')">✅ Conferidos (${checkedCount})</button>
+            <select onchange="setPendingEmpFilter(this.value)">
+                <option value="all">Todos os funcionários</option>
+                ${empOptions}
+            </select>
+        </div>
+    `;
+
+    if (filtered.length === 0) {
+        html += `
+            <div class="card-panel" style="text-align:center;padding:30px;">
+                <div style="font-size:32px;">✅</div>
+                <h3 style="margin:8px 0 4px;">Nenhuma pendência neste filtro</h3>
+                <p style="color:#64748b;font-size:13px;">Tudo conferido por aqui.</p>
+            </div>`;
+    } else {
+        html += `<div class="pending-list">`;
+        for (const item of filtered) {
+            const empIdx = employees.findIndex(e => e.id === item.emp.id);
+            const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][item.dow];
+            const dateBr = `${String(item.day).padStart(2, '0')}/${item.dateKey.split('-')[1]} (${dayName})`;
+            const r = item.rec;
+            const timesStr = `Ent: ${r.entrada || '--:--'} | Alm: ${r.saida_almoco || '--:--'} - ${r.volta_almoco || '--:--'} | Sai: ${r.saida || '--:--'}`;
+
+            html += `
+                <div class="pending-card cat-${item.issue.category} ${item.checked ? 'is-checked' : ''}">
+                    <div class="pending-main">
+                        <div class="pending-top">
+                            <span class="pending-emp">${escapeHtml(item.emp.nome)}</span>
+                            <span class="pending-date">${dateBr}</span>
+                            <span class="cat-tag ${item.checked ? 'conferido' : item.issue.category}">
+                                ${item.checked ? '✅ Conferido' : catLabels[item.issue.category]}
+                            </span>
+                        </div>
+                        <div class="pending-reason">${escapeHtml(item.issue.reason)}</div>
+                        <div class="pending-times">${timesStr} • H.T.: ${minutesToTime(item.worked)} • Saldo: ${minutesToTime(item.balance)}</div>
+                    </div>
+                    <div class="pending-actions">
+                        <button class="btn-small" onclick="goToEmployeeDay(${empIdx}, '${item.dateKey}')">✏️ Corrigir / Abrir</button>
+                        ${!item.checked && item.issue.category !== 'erro' ? `
+                            <button class="btn-small success" onclick="markDayChecked(${item.emp.id}, '${item.dateKey}')">✅ Conferido</button>
+                        ` : ''}
+                        ${item.checked ? `
+                            <button class="btn-small secondary" onclick="unmarkDayChecked(${item.emp.id}, '${item.dateKey}')">↩ Reabrir</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        html += `</div>`;
+    }
+
+    document.getElementById('tabContent').innerHTML = html;
+}
+
+window.setPendingFilter = function (cat) {
+    pendingFilterCat = cat;
+    renderManagementContent();
+};
+
+window.setPendingEmpFilter = function (empId) {
+    pendingFilterEmp = empId;
+    renderManagementContent();
+};
+
+window.goToEmployeeDay = async function (empIdx, dateKey) {
+    if (empIdx < 0) return;
+    sheetFilterMode = 'all';
+    activeTab = empIdx;
+    await renderManagementContent();
+    setTimeout(() => {
+        const rowEl = document.getElementById(`row-${empIdx}-${dateKey}`);
+        if (rowEl) {
+            rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            rowEl.classList.add('row-highlight');
+            setTimeout(() => rowEl.classList.remove('row-highlight'), 2500);
+        }
+    }, 80);
+};
+
+/* ---------- ABA 2: VISÃO GERAL DA EQUIPE ---------- */
+function renderOverviewTab(analysis, year, month) {
+    let rowsHtml = '';
+    for (let i = 0; i < employees.length; i++) {
+        const emp = employees[i];
+        const st = analysis.byEmployee[emp.id];
+        rowsHtml += `
+            <tr>
+                <td style="text-align:left;font-weight:700;padding-left:10px;">${escapeHtml(emp.nome)}</td>
+                <td>${minutesToTime(st.totalHoras)}</td>
+                <td class="positive">${minutesToTime(st.totalBancoPos)}</td>
+                <td class="negative">${minutesToTime(-st.totalBancoNeg)}</td>
+                <td class="positive">${minutesToTime(st.totalExtras)}</td>
+                <td class="${st.saldoFinal >= 0 ? 'positive' : 'negative'}" style="font-weight:800;">${minutesToTime(st.saldoFinal)}</td>
+                <td>${st.faltas}</td>
+                <td>${st.folgas}</td>
+                <td>
+                    ${st.openIssuesCount > 0
+                        ? `<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-weight:700;">${st.openIssuesCount} pend.</span>`
+                        : `<span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:700;">OK</span>`}
+                </td>
+                <td>
+                    <button class="btn-xs" onclick="switchTab(${i})">Abrir Folha</button>
+                </td>
+            </tr>
+        `;
+    }
+
+    document.getElementById('tabContent').innerHTML = `
+        <div class="card-panel">
+            <h3 style="margin-bottom:4px;">📊 Resumo da Equipe (${String(month).padStart(2, '0')}/${year})</h3>
+            <p style="font-size:12px;color:#64748b;margin-bottom:10px;">Cálculo apurado até a data de hoje (dias futuros não negativam o saldo).</p>
+            <div class="table-wrapper">
+                <table class="timesheet-table" style="min-width:740px;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left;padding-left:10px;">Funcionário</th>
+                            <th>Total Horas</th>
+                            <th>Banco (+)</th>
+                            <th>Banco (-)</th>
+                            <th>H. Extras</th>
+                            <th>Saldo Final</th>
+                            <th>Faltas</th>
+                            <th>Folgas</th>
+                            <th>Pendências</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rowsHtml || '<tr><td colspan="10">Nenhum funcionário ativo.</td></tr>'}</tbody>
+                </table>
+            </div>
+        </div>
+    `;
+}
+
+/* ---------- ABA 3+: FOLHA INDIVIDUAL DO FUNCIONÁRIO ---------- */
+async function renderEmployeeTab(idx, analysis, year, month) {
+    const emp = employees[idx];
+    if (!emp) return;
+    const st = analysis.byEmployee[emp.id];
+    const logs = await loadGestorLogs(emp.id, year, month);
+
+    const visibleDays = st.days.filter(info => {
+        if (sheetFilterMode === 'pending') return info.issue && !info.checked;
+        if (sheetFilterMode === 'gestor') return info.rec.manager_intervention;
+        return true;
+    });
+
+    const rowsHtml = visibleDays.map(info => buildEmployeeRowHtml(idx, info)).join('');
+
+    const html = `
+        <div class="jornada-bar">
+            <div>
+                <strong>👤 ${escapeHtml(emp.nome)}</strong> ·
+                Seg-Sex: <strong>${emp.jornada_seg_sex_entrada || '--:--'} às ${emp.jornada_seg_sex_saida || '--:--'}</strong> (base 8h) ·
+                Sáb: <strong>${emp.jornada_sabado_entrada || '--:--'} às ${emp.jornada_sabado_saida || '--:--'}</strong> (base 4h)
+            </div>
+            <div style="font-size:11px;color:#475569;">Use ⚡ para preencher horário padrão · ✕ para "Não trabalhava"</div>
+        </div>
+
+        <div class="summary-grid" id="summary-emp-${emp.id}">
+            ${buildSummaryGridHtml(st, logs.length, emp.id, year, month)}
+        </div>
+
+        <div class="sheet-filters">
+            <button class="filter-pill ${sheetFilterMode === 'all' ? 'active' : ''}" onclick="setSheetFilter('all')">Todos os dias (${st.days.length})</button>
+            <button class="filter-pill ${sheetFilterMode === 'pending' ? 'active' : ''}" onclick="setSheetFilter('pending')">⚠️ Só Pendências (${st.openIssuesCount})</button>
+            <button class="filter-pill ${sheetFilterMode === 'gestor' ? 'active' : ''}" onclick="setSheetFilter('gestor')">✏️ Alterados pelo Gestor</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="timesheet-table">
+                <thead>
+                    <tr>
+                        <th>Data</th><th>Dia</th><th>Ent</th><th>Sai Alm</th><th>Vol Alm</th><th>Sai</th>
+                        <th>H.T.</th><th>Saldo</th><th>Observação</th><th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-emp-${idx}">
+                    ${rowsHtml || '<tr><td colspan="10" style="padding:20px;color:#64748b;">Nenhum dia corresponde ao filtro selecionado.</td></tr>'}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="print-btn-container">
+            <button onclick="validateAndPrint(${emp.id}, ${year}, ${month}, false, false)" class="success">🖨️ Imprimir Mês Fechado</button>
+            <button onclick="requestPrintAtual(${emp.id}, ${year}, ${month})" class="warning">🖨️ Imprimir Atual (até hoje)</button>
+            <button onclick="validateAndPrint(${emp.id}, ${year}, ${month}, true, false)" class="secondary">🖨️ Impressão Teste</button>
+            <button onclick="exportEmployeeCSV(${emp.id}, ${year}, ${month})" class="teal">📥 Exportar Excel (CSV)</button>
+        </div>
+    `;
+
+    document.getElementById('tabContent').innerHTML = html;
+}
+
+function buildEmployeeRowHtml(idx, info) {
+    const { day, dow, isHoliday, obsVal, rec, worked, autoLunchDeducted, balance, issue, checked, dateKey } = info;
+    const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][dow];
+    const monthStr = dateKey.split('-')[1];
+
+    let rowClass = '';
+    if (obsVal === 'nao-trabalhava') rowClass = 'nao-trabalhava-row';
+    else if (isHoliday) rowClass = 'holiday-row';
+    else if (dow === 0) rowClass = 'sunday-row';
+    else if (dow === 6) rowClass = 'saturday-row';
+    if (issue && !checked && issue.category === 'erro') rowClass += ' row-inconsistente';
+
+    const isNaoTrab = obsVal === 'nao-trabalhava';
+    const hasSeqErr = Boolean(hasTimeSequenceError(rec));
+    const lunchErr = Boolean((rec.saida_almoco && !rec.volta_almoco) || (!rec.saida_almoco && rec.volta_almoco));
+
+    return `
+        <tr id="row-${idx}-${dateKey}" class="${rowClass}">
+            <td>${String(day).padStart(2, '0')}/${monthStr}${rec.manager_intervention ? ' <span title="Alterado pelo gestor">*</span>' : ''}</td>
+            <td>${dayName}</td>
+            <td><input type="time" class="time-input ${hasSeqErr ? 'time-input-error' : ''}" id="entrada-${idx}-${day}" value="${rec.entrada || ''}" onchange="saveField(${idx}, ${day}, 'entrada')"></td>
+            <td><input type="time" class="time-input ${lunchErr ? 'time-input-error' : ''}" id="saida_almoco-${idx}-${day}" value="${rec.saida_almoco || ''}" onchange="saveField(${idx}, ${day}, 'saida_almoco')"></td>
+            <td><input type="time" class="time-input ${lunchErr ? 'time-input-error' : ''}" id="volta_almoco-${idx}-${day}" value="${rec.volta_almoco || ''}" onchange="saveField(${idx}, ${day}, 'volta_almoco')"></td>
+            <td><input type="time" class="time-input ${hasSeqErr ? 'time-input-error' : ''}" id="saida-${idx}-${day}" value="${rec.saida || ''}" onchange="saveField(${idx}, ${day}, 'saida')"></td>
+            <td>
+                <strong>${minutesToTime(worked)}</strong>
+                ${autoLunchDeducted ? '<span class="row-note">(-1h alm. auto)</span>' : ''}
+            </td>
+            <td class="${balance >= 0 ? 'positive' : 'negative'}" style="font-weight:700;">
+                ${minutesToTime(balance)}
+                ${issue && !checked ? `<span class="row-note" title="${escapeHtml(issue.reason)}">⚠️</span>` : ''}
+            </td>
+            <td>
+                <select id="obs-${idx}-${day}" class="obs-select" onchange="saveObs(${idx}, ${day})">
+                    <option value="" ${!obsVal ? 'selected' : ''}>Normal</option>
+                    <option value="folga" ${obsVal === 'folga' ? 'selected' : ''}>Folga</option>
+                    <option value="falta" ${obsVal === 'falta' ? 'selected' : ''}>Falta</option>
+                    <option value="atestado" ${obsVal === 'atestado' ? 'selected' : ''}>Atestado</option>
+                    <option value="ferias" ${obsVal === 'ferias' ? 'selected' : ''}>Férias</option>
+                    <option value="feriado-trabalhado" ${obsVal === 'feriado-trabalhado' ? 'selected' : ''}>Feriado Trab</option>
+                    <option value="feriado-descanso" ${obsVal === 'feriado-descanso' ? 'selected' : ''}>Feriado Desc</option>
+                    <option value="domingo-trabalhado" ${obsVal === 'domingo-trabalhado' ? 'selected' : ''}>Domingo Trab</option>
+                    <option value="nao-trabalhava" ${obsVal === 'nao-trabalhava' ? 'selected' : ''}>Não Trabalhava</option>
+                </select>
+            </td>
+            <td>
+                <div style="display:flex;gap:4px;justify-content:center;">
+                    <button class="btn-fill-std" onclick="fillStandardHours(${idx}, ${day})" title="Preencher horário padrão do cadastro">⚡</button>
+                    <button class="btn-nao-trabalhava ${isNaoTrab ? 'active' : ''}" onclick="toggleNaoTrabalhava(${idx}, ${day})" title="Marcar/desmarcar Não Trabalhava">✕</button>
+                </div>
+            </td>
+        </tr>
+    `;
+}
+
+function buildSummaryGridHtml(st, totalIntervencoes, empId, year, month) {
+    return `
+        <div class="summary-item"><div>📊 Total Horas</div><div class="summary-value">${minutesToTime(st.totalHoras)}</div><div class="summary-small">${minutesToDecimal(st.totalHoras)}h</div></div>
+        <div class="summary-item"><div>🏦 Banco Positivo</div><div class="summary-value positive">${minutesToTime(st.totalBancoPos)}</div><div class="summary-small">${minutesToDecimal(st.totalBancoPos)}h</div></div>
+        <div class="summary-item"><div>📉 Banco Negativo</div><div class="summary-value negative">${minutesToTime(-st.totalBancoNeg)}</div><div class="summary-small">${minutesToDecimal(-st.totalBancoNeg)}h</div></div>
+        <div class="summary-item"><div>⭐ Horas Extras</div><div class="summary-value positive">${minutesToTime(st.totalExtras)}</div><div class="summary-small">${minutesToDecimal(st.totalExtras)}h</div></div>
+        <div class="summary-item"><div>⚖️ Saldo Final</div><div class="summary-value ${st.saldoFinal >= 0 ? 'positive' : 'negative'}">${minutesToTime(st.saldoFinal)}</div><div class="summary-small">${minutesToDecimal(st.saldoFinal)}h</div></div>
+        <div class="summary-item"><div>📅 Faltas / Folgas</div><div class="summary-value">${st.faltas} / ${st.folgas}</div><div class="summary-small">Feriados: ${st.feriadosTrab}T · ${st.feriadosDesc}D</div></div>
+        <div class="summary-item clickable" onclick="showLogsModal(${empId}, ${year}, ${month})">
+            <div>👤 Interv. Gestor</div>
+            <div class="summary-value">${totalIntervencoes}</div>
+            <div class="summary-small">🔍 Ver histórico</div>
+        </div>
+    `;
+}
+
+window.setSheetFilter = function (mode) {
+    sheetFilterMode = mode;
+    renderManagementContent();
+};
+
+// Atualiza apenas a linha editada e os totais, mantendo o foco do teclado ao usar Tab!
+async function updateRowInPlace(idx, day) {
+    const emp = employees[idx];
+    const [year, month] = currentMonthYear.split('-').map(Number);
+    const todayKey = await getTodayKeyAsync();
+    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const analysis = collectMonthAnalysis(year, month, todayKey);
+    const st = analysis.byEmployee[emp.id];
+    const info = st.days.find(d => d.day === day);
+
+    const rowEl = document.getElementById(`row-${idx}-${dateKey}`);
+    if (rowEl && info) {
+        // Atualiza células calculadas e estilos sem destruir os inputs ativos
+        const tds = rowEl.querySelectorAll('td');
+        if (tds[6]) {
+            tds[6].innerHTML = `<strong>${minutesToTime(info.worked)}</strong>${info.autoLunchDeducted ? '<span class="row-note">(-1h alm. auto)</span>' : ''}`;
+        }
+        if (tds[7]) {
+            tds[7].className = info.balance >= 0 ? 'positive' : 'negative';
+            tds[7].innerHTML = `${minutesToTime(info.balance)}${info.issue && !info.checked ? `<span class="row-note" title="${escapeHtml(info.issue.reason)}">⚠️</span>` : ''}`;
+        }
+        const isIncons = info.issue && !info.checked && info.issue.category === 'erro';
+        rowEl.classList.toggle('row-inconsistente', Boolean(isIncons));
+    }
+
+    const summaryEl = document.getElementById(`summary-emp-${emp.id}`);
+    if (summaryEl) {
+        const logs = await loadGestorLogs(emp.id, year, month);
+        summaryEl.innerHTML = buildSummaryGridHtml(st, logs.length, emp.id, year, month);
+    }
+
+    const openTotal = analysis.allIssues.filter(i => !i.checked).length;
+    renderTabs(analysis, openTotal);
+}
+
+window.saveField = async function (idx, day, field) {
+    const emp = employees[idx];
+    const [year, month] = currentMonthYear.split('-').map(Number);
+    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const val = document.getElementById(`${field}-${idx}-${day}`).value;
+
+    const ok = await saveRecord(emp.id, dateKey, field, val || null, true);
+    if (ok) {
+        await updateRowInPlace(idx, day);
+    }
+};
+
+window.saveObs = async function (idx, day) {
+    const emp = employees[idx];
+    const [year, month] = currentMonthYear.split('-').map(Number);
+    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const val = document.getElementById(`obs-${idx}-${day}`).value;
+
+    const ok = await saveRecord(emp.id, dateKey, 'observacao', val, true);
+    if (ok) {
+        renderManagementContent();
+    }
+};
+
+window.toggleNaoTrabalhava = async function (idx, day) {
+    const emp = employees[idx];
+    const [year, month] = currentMonthYear.split('-').map(Number);
+    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const selectEl = document.getElementById(`obs-${idx}-${day}`);
+    const novoValor = (selectEl && selectEl.value === 'nao-trabalhava') ? '' : 'nao-trabalhava';
+
+    const ok = await saveRecord(emp.id, dateKey, 'observacao', novoValor, true);
+    if (ok) renderManagementContent();
+};
+
+window.fillStandardHours = async function (idx, day) {
+    const emp = employees[idx];
+    const [year, month] = currentMonthYear.split('-').map(Number);
+    const dow = new Date(year, month - 1, day).getDay();
+    if (dow === 0) {
+        showMessage('Domingo não possui horário padrão cadastrado.', 'Aviso');
+        return;
+    }
+
+    const ent = dow === 6 ? emp.jornada_sabado_entrada : emp.jornada_seg_sex_entrada;
+    const sai = dow === 6 ? emp.jornada_sabado_saida : emp.jornada_seg_sex_saida;
+    if (!ent || !sai) {
+        showMessage('Cadastre os horários de referência na ficha do funcionário em 👥 Equipe.', 'Horário não configurado');
+        return;
+    }
+
+    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    await saveRecord(emp.id, dateKey, 'entrada', ent, true);
+    if (dow !== 6) {
+        await saveRecord(emp.id, dateKey, 'saida_almoco', '12:00', true);
+        await saveRecord(emp.id, dateKey, 'volta_almoco', '13:00', true);
+    }
+    await saveRecord(emp.id, dateKey, 'saida', sai, true);
+    renderManagementContent();
+};
+
+/* ============================================================
+   EXPORTAR EXCEL (CSV)
+   ============================================================ */
+function exportEmployeeCSV(empId, year, month) {
+    const emp = employees.find(e => e.id == empId);
+    if (!emp) return;
+    const empRecords = recordsByEmp[emp.id] || {};
+    const days = new Date(year, month, 0).getDate();
+    const todayKey = toDateKey(new Date());
+
+    const lines = [['Data', 'Dia', 'Entrada', 'Saida Almoco', 'Volta Almoco', 'Saida', 'Horas Trabalhadas', 'Saldo', 'Observacao']];
+    for (let d = 1; d <= days; d++) {
+        const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const rec = empRecords[dateKey] || {};
+        const info = analyzeEmployeeDay(emp, dateKey, rec, todayKey);
+        const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][info.dow];
+        const obsTxt = getObservationText(rec, info.dow, info.isHoliday, Boolean(rec.entrada || rec.saida), info.obsVal);
+        lines.push([
+            `${String(d).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`,
+            dayName,
+            rec.entrada || '',
+            rec.saida_almoco || '',
+            rec.volta_almoco || '',
+            rec.saida || '',
+            minutesToTime(info.worked),
+            minutesToTime(info.balance),
+            obsTxt
+        ]);
+    }
+
+    const csv = '\uFEFF' + lines.map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `ponto_${emp.nome.replace(/\s+/g, '_')}_${year}_${String(month).padStart(2, '0')}.csv`;
+    link.click();
+}
+
+/* ============================================================
+   IMPRESSÃO E VALIDAÇÃO
+   ============================================================ */
+function requestPrintAtual(empId, year, month) {
+    pendingPrintData = { empId, year, month };
+    document.getElementById('printPasswordModal').style.display = 'flex';
+    document.getElementById('printPassword').value = '';
+    document.getElementById('printPasswordError').textContent = '';
+    setTimeout(() => document.getElementById('printPassword').focus(), 80);
+}
+
+function verifyPrintPassword() {
+    const pwd = document.getElementById('printPassword').value;
+    if (pwd === '1322') {
+        const data = pendingPrintData;
+        closePrintPasswordModal();
+        if (data) generatePrint(data.empId, data.year, data.month, false, true);
+    } else {
+        document.getElementById('printPasswordError').textContent = 'Senha incorreta!';
+        document.getElementById('printPassword').value = '';
+        document.getElementById('printPassword').focus();
+    }
+}
+
+function getObservationText(rec, dow, isHoliday, temHorario, obsOverride) {
+    const obs = obsOverride !== undefined ? obsOverride : (rec.observacao || '');
+    if (obs === 'nao-trabalhava') return '—';
+    if (obs === 'folga') return 'Folga';
+    if (obs === 'falta') return 'Falta';
+    if (obs === 'atestado') return 'Atestado';
+    if (obs === 'ferias') return 'Férias';
+    if (obs === 'feriado-trabalhado' || (isHoliday && temHorario)) return 'Feriado Trab';
+    if (obs === 'feriado-descanso' || (isHoliday && !temHorario)) return 'Feriado Desc';
+    if (obs === 'domingo-trabalhado' || (dow === 0 && temHorario)) return 'Domingo Trab';
+    if (dow === 0) return 'Descanso (Dom)';
+    return 'Normal';
+}
+
+async function validateAndPrint(empId, year, month, isTest, upToToday) {
+    if (!isTest) {
+        const todayKey = await getTodayKeyAsync();
+        const analysis = collectMonthAnalysis(year, month, todayKey, upToToday);
+        const st = analysis.byEmployee[empId];
+        const blocking = st.days.filter(d => d.issue && (d.issue.category === 'erro' || d.issue.category === 'sem_registro'));
+
+        if (blocking.length > 0) {
+            const html = blocking.map(d => {
+                const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][d.dow];
+                return `<div class="missing-day-item"><strong>${String(d.day).padStart(2, '0')}/${String(month).padStart(2, '0')} (${dayName}):</strong> ${escapeHtml(d.issue.reason)}</div>`;
+            }).join('');
+            document.getElementById('missingDaysList').innerHTML = html;
+            document.getElementById('validationModal').style.display = 'flex';
+            return;
+        }
+    }
+    await generatePrint(empId, year, month, isTest, upToToday);
+}
+
+async function generatePrint(empId, year, month, isTest, upToToday) {
+    const emp = employees.find(e => e.id == empId);
+    if (!emp) return;
+    const todayKey = await getTodayKeyAsync();
+    const analysis = collectMonthAnalysis(year, month, todayKey, upToToday);
+    const st = analysis.byEmployee[empId];
+    const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+    const logsReais = await loadGestorLogs(emp.id, year, month);
+    const totalIntervencoes = logsReais.length;
+
+    const rows = st.days.map(info => {
+        const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][info.dow];
+        const r = info.rec;
+        const temHorario = Boolean(r.entrada || r.saida_almoco || r.volta_almoco || r.saida);
+        const obsText = getObservationText(r, info.dow, info.isHoliday, temHorario, info.obsVal);
+        return `
+            <tr>
+                <td>${String(info.day).padStart(2, '0')}/${String(month).padStart(2, '0')}</td>
+                <td>${dayName}</td>
+                <td>${r.entrada || '—'}</td>
+                <td>${r.saida_almoco || '—'}</td>
+                <td>${r.volta_almoco || '—'}</td>
+                <td>${r.saida || '—'}</td>
+                <td>${minutesToTime(info.worked)}</td>
+                <td>${minutesToTime(info.balance)}</td>
+                <td>${obsText}${r.manager_intervention ? ' *' : ''}</td>
+            </tr>
+        `;
+    }).join('');
+
+    const printTitle = isTest ? 'VISUALIZAÇÃO TESTE' : (upToToday ? 'FOLHA DE PONTO PARCIAL (ATÉ HOJE)' : 'FOLHA DE PONTO');
+    const watermark = isTest ? '<div style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-40deg);font-size:70px;color:rgba(0,0,0,0.08);white-space:nowrap;pointer-events:none;">TESTE</div>' : '';
+
+    const printHtml = `<!DOCTYPE html>
+    <html><head><meta charset="UTF-8"><title>${printTitle} - ${escapeHtml(emp.nome)}</title>
+    <style>
+        body{font-family:'Courier New',monospace;padding:8mm;font-size:9.5pt;position:relative;}
+        @page{size:A4;margin:8mm;}
+        .header{text-align:center;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px;}
+        .info{display:flex;justify-content:space-between;margin-bottom:10px;font-size:9pt;}
+        table{width:100%;border-collapse:collapse;font-size:8.2pt;}
+        th,td{border:1px solid #000;padding:3.5px;text-align:center;}
+        th{background:#f2f2f2;}
+        .summary{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0;}
+        .summary-box{border:1px solid #000;padding:5px;text-align:center;font-size:8.5pt;}
+        .stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0;font-size:8pt;}
+        .stat-item{text-align:center;padding:4px;background:#f4f4f4;border:1px solid #ccc;}
+        .signature{display:flex;justify-content:space-between;margin-top:24px;}
+        .signature-line{width:200px;border-top:1px solid #000;margin:8px auto;}
+        .footer{text-align:center;font-size:7.5pt;margin-top:12px;}
+        .positive{color:#1b5e20;font-weight:bold;}
+        .negative{color:#b71c1c;font-weight:bold;}
+    </style></head><body>
+    ${watermark}
+    <div class="header">
+        <h2 style="margin:0;">MUNDO CAROL</h2>
+        <h3 style="margin:4px 0 0;">${printTitle}</h3>
+    </div>
+    <div class="info">
+        <div><strong>Funcionário:</strong> ${escapeHtml(emp.nome)}<br><strong>CPF:</strong> ${escapeHtml(emp.cpf || '---')}</div>
+        <div><strong>Competência:</strong> ${months[month - 1]}/${year}<br><strong>Jornada Ref:</strong> ${emp.jornada_seg_sex_entrada || '--:--'} às ${emp.jornada_seg_sex_saida || '--:--'}</div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-item"><strong>Faltas</strong><br>${st.faltas}</div>
+        <div class="stat-item"><strong>Folgas</strong><br>${st.folgas}</div>
+        <div class="stat-item"><strong>Feriados Trab</strong><br>${st.feriadosTrab}</div>
+        <div class="stat-item"><strong>Feriados Desc</strong><br>${st.feriadosDesc}</div>
+        <div class="stat-item"><strong>Interv. Gestor</strong><br>${totalIntervencoes}</div>
+    </div>
+    <div class="summary">
+        <div class="summary-box"><strong>Total Horas</strong><br>${minutesToTime(st.totalHoras)}<br><small>${minutesToDecimal(st.totalHoras)}h</small></div>
+        <div class="summary-box"><strong>Banco (+)</strong><br><span class="positive">${minutesToTime(st.totalBancoPos)}</span></div>
+        <div class="summary-box"><strong>Banco (-)</strong><br><span class="negative">${minutesToTime(-st.totalBancoNeg)}</span></div>
+        <div class="summary-box"><strong>Horas Extras</strong><br><span class="positive">${minutesToTime(st.totalExtras)}</span></div>
+        <div class="summary-box"><strong>Saldo Final</strong><br><span class="${st.saldoFinal >= 0 ? 'positive' : 'negative'}">${minutesToTime(st.saldoFinal)}</span></div>
+    </div>
+    <table>
+        <thead><tr><th>Data</th><th>Dia</th><th>Entrada</th><th>Saída Alm</th><th>Volta Alm</th><th>Saída</th><th>H.T.</th><th>Saldo</th><th>Obs</th></tr></thead>
+        <tbody>${rows}</tbody>
+    </table>
+    <div class="signature">
+        <div style="text-align:center;"><div class="signature-line"></div>Assinatura do Funcionário</div>
+        <div style="text-align:center;"><div class="signature-line"></div>Assinatura do Responsável</div>
+    </div>
+    <div class="footer">
+        Seg-Sex: 8h | Sábado: 4h | Feriado Trab: base 8h (só excedente) | Domingo Trab: 100% Extra | * Alterado pelo Gestor<br>
+        Emitido em ${new Date().toLocaleString('pt-BR')}
+    </div>
+    ${!isTest ? '<script>window.onload=function(){window.print();};<\/script>' : ''}
+    </body></html>`;
+
+    const win = window.open('', '_blank');
+    win.document.write(printHtml);
+    win.document.close();
+}
+
+/* ============================================================
+   GERENCIAR FUNCIONÁRIOS, FERIADOS E LOGS
+   ============================================================ */
+async function showEmployeeManager() {
+    const allEmps = await loadAllEmployees();
+    const modal = document.getElementById('employeeModal');
+    const modalBody = document.getElementById('employeeModalBody');
+
+    let html = `<div class="employee-list">`;
+    for (const emp of allEmps) {
+        const active = emp.ativo !== false;
+        html += `
+            <div class="employee-list-item ${active ? '' : 'inactive'}">
+                <div><strong>${escapeHtml(emp.nome)}</strong><br><small style="color:#64748b;">${escapeHtml(emp.cpf || 'Sem CPF')}</small></div>
+                <div style="display:flex;gap:5px;align-items:center;">
+                    <span class="status-badge-employee ${active ? 'active-badge' : 'inactive-badge'}">${active ? 'Ativo' : 'Inativo'}</span>
+                    <button onclick="editEmployee(${emp.id})" class="btn-xs" title="Editar">✏️</button>
+                    <button onclick="toggleEmployeeStatus(${emp.id})" class="btn-xs warning" title="${active ? 'Inativar' : 'Reativar'}">${active ? '🔴' : '🟢'}</button>
+                    <button onclick="deleteEmployee(${emp.id})" class="btn-xs danger" title="Excluir">🗑️</button>
+                </div>
+            </div>
+        `;
+    }
+    html += `</div>
+        <div class="modal-actions" style="margin-top:12px;">
+            <button onclick="showAddEmployeeForm()" class="success">➕ Novo Funcionário</button>
+            <button onclick="closeEmployeeModalGestor()" class="secondary">Fechar</button>
+        </div>`;
+
+    document.getElementById('employeeModalTitle').textContent = '👥 Gerenciar Equipe';
+    modalBody.innerHTML = html;
+    modal.style.display = 'flex';
+}
+
+function showAddEmployeeForm() {
+    document.getElementById('employeeModalTitle').textContent = '➕ Novo Funcionário';
+    document.getElementById('employeeModalBody').innerHTML = `
+        <div class="form-group"><label>Nome Completo</label><input type="text" id="empNome" placeholder="Ex: Bianca Silva"></div>
+        <div class="form-group"><label>CPF</label><input type="text" id="empCpf" placeholder="000.000.000-00"></div>
+        <div class="form-group"><label>Senha (4 dígitos)</label><input type="password" id="empSenha" maxlength="4" placeholder="****"></div>
+        <div class="form-group"><label>Seg-Sex Entrada</label><input type="time" id="empSegSexEntrada" value="08:00"></div>
+        <div class="form-group"><label>Seg-Sex Saída</label><input type="time" id="empSegSexSaida" value="17:00"></div>
+        <div class="form-group"><label>Sábado Entrada</label><input type="time" id="empSabadoEntrada" value="08:00"></div>
+        <div class="form-group"><label>Sábado Saída</label><input type="time" id="empSabadoSaida" value="12:00"></div>
+        <div class="modal-actions">
+            <button onclick="saveNewEmployee()" class="success">Salvar</button>
+            <button onclick="closeEmployeeModalGestor()" class="danger">Cancelar</button>
+        </div>
+    `;
+    document.getElementById('employeeModal').style.display = 'flex';
+}
+
+async function saveNewEmployee() {
+    const nome = document.getElementById('empNome')?.value?.trim();
+    const cpf = document.getElementById('empCpf')?.value?.trim();
+    const senha = document.getElementById('empSenha')?.value?.trim();
+    if (!nome || !senha) {
+        showMessage('❌ Nome e senha são obrigatórios!', 'Erro');
+        return;
+    }
+
+    const { error } = await sbClient.from('funcionarios').insert({
+        nome,
+        cpf,
+        senha,
+        jornada_seg_sex_entrada: document.getElementById('empSegSexEntrada')?.value || null,
+        jornada_seg_sex_saida: document.getElementById('empSegSexSaida')?.value || null,
+        jornada_sabado_entrada: document.getElementById('empSabadoEntrada')?.value || null,
+        jornada_sabado_saida: document.getElementById('empSabadoSaida')?.value || null,
+        ativo: true
+    });
+
+    if (error) {
+        showMessage(`❌ Erro: ${escapeHtml(error.message)}`, 'Erro');
+        return;
+    }
+    closeEmployeeModalGestor();
+    await refreshManagementData();
+    showMessage('✅ Funcionário cadastrado com sucesso!', 'Sucesso');
+}
+
+window.editEmployee = async function (id) {
+    const allEmps = await loadAllEmployees();
+    const emp = allEmps.find(e => e.id === id);
+    if (!emp) return;
+
+    document.getElementById('employeeModalTitle').textContent = '✏️ Editar Funcionário';
+    document.getElementById('employeeModalBody').innerHTML = `
+        <div class="form-group"><label>Nome Completo</label><input type="text" id="empNome" value="${escapeHtml(emp.nome || '')}"></div>
+        <div class="form-group"><label>CPF</label><input type="text" id="empCpf" value="${escapeHtml(emp.cpf || '')}"></div>
+        <div class="form-group"><label>Senha (4 dígitos)</label><input type="password" id="empSenha" value="${escapeHtml(emp.senha || '')}" maxlength="4"></div>
+        <div class="form-group"><label>Seg-Sex Entrada</label><input type="time" id="empSegSexEntrada" value="${emp.jornada_seg_sex_entrada || ''}"></div>
+        <div class="form-group"><label>Seg-Sex Saída</label><input type="time" id="empSegSexSaida" value="${emp.jornada_seg_sex_saida || ''}"></div>
+        <div class="form-group"><label>Sábado Entrada</label><input type="time" id="empSabadoEntrada" value="${emp.jornada_sabado_entrada || ''}"></div>
+        <div class="form-group"><label>Sábado Saída</label><input type="time" id="empSabadoSaida" value="${emp.jornada_sabado_saida || ''}"></div>
+        <div class="modal-actions">
+            <button onclick="updateEmployee(${emp.id})" class="success">Salvar</button>
+            <button onclick="showEmployeeManager()" class="secondary">Voltar</button>
+        </div>
+    `;
+};
+
+async function updateEmployee(id) {
+    const { error } = await sbClient.from('funcionarios').update({
+        nome: document.getElementById('empNome')?.value?.trim(),
+        cpf: document.getElementById('empCpf')?.value?.trim(),
+        senha: document.getElementById('empSenha')?.value?.trim(),
+        jornada_seg_sex_entrada: document.getElementById('empSegSexEntrada')?.value || null,
+        jornada_seg_sex_saida: document.getElementById('empSegSexSaida')?.value || null,
+        jornada_sabado_entrada: document.getElementById('empSabadoEntrada')?.value || null,
+        jornada_sabado_saida: document.getElementById('empSabadoSaida')?.value || null
+    }).eq('id', id);
+
+    if (error) {
+        showMessage(`❌ Erro: ${escapeHtml(error.message)}`, 'Erro');
+        return;
+    }
+    await showEmployeeManager();
+    await refreshManagementData();
+}
+
+async function toggleEmployeeStatus(id) {
+    const allEmps = await loadAllEmployees();
+    const emp = allEmps.find(e => e.id === id);
+    if (!emp) return;
+    const novoStatus = emp.ativo === false;
+    const { error } = await sbClient.from('funcionarios').update({ ativo: novoStatus }).eq('id', id);
+    if (error) {
+        showMessage(`❌ Erro: ${escapeHtml(error.message)}`, 'Erro');
+        return;
+    }
+    await showEmployeeManager();
+    await refreshManagementData();
+}
+
+async function deleteEmployee(id) {
+    if (!confirm('Tem certeza que deseja excluir este funcionário e todos os registros dele?')) return;
+    try {
+        await sbClient.from('logs_gestor').delete().eq('funcionario_id', id);
+        await sbClient.from('registros_ponto').delete().eq('funcionario_id', id);
+        const { error } = await sbClient.from('funcionarios').delete().eq('id', id);
+        if (error) throw error;
+        await showEmployeeManager();
+        await refreshManagementData();
+    } catch (error) {
+        showMessage(`❌ Erro: ${escapeHtml(error.message)}`, 'Erro');
+    }
+}
+
+async function loadGestorLogs(empId, year, month) {
+    const lastDay = new Date(year, month, 0).getDate();
+    const startDate = `${year}-${String(month).padStart(2, '0')}-01`;
+    const endDate = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+    try {
+        const { data, error } = await sbClient
+            .from('logs_gestor')
+            .select('*')
+            .eq('funcionario_id', empId)
+            .gte('data_alteracao', startDate)
+            .lte('data_alteracao', endDate)
+            .order('data_registro', { ascending: false });
+        return error ? [] : (data || []);
+    } catch (e) {
+        return [];
+    }
+}
+
+async function showLogsModal(empId, year, month) {
+    const logs = await loadGestorLogs(empId, year, month);
+    const logsDiv = document.getElementById('logsList');
+    if (logs.length === 0) {
+        logsDiv.innerHTML = '<div style="text-align:center;padding:20px;color:#64748b;">📭 Nenhuma intervenção registrada neste mês.</div>';
+    } else {
+        logsDiv.innerHTML = logs.map(log => `
+            <div class="log-item">
+                <div class="log-date">📅 ${new Date(log.data_registro).toLocaleString('pt-BR')}</div>
+                <div><span class="log-field">${escapeHtml(log.campo)}</span> em ${log.data_alteracao.split('-')[2]}/${log.data_alteracao.split('-')[1]}</div>
+                <div>De: <span class="log-changed">${escapeHtml(log.valor_antigo || '—')}</span> → Para: <span class="log-new">${escapeHtml(log.valor_novo || '—')}</span></div>
+            </div>
+        `).join('');
+    }
+    document.getElementById('logsModal').style.display = 'flex';
+}
+
+function renderHolidayList() {
+    const div = document.getElementById('holidayList');
+    if (!div) return;
+    if (!holidays.length) {
+        div.innerHTML = '<span style="font-size:12px;color:#78350f;">Nenhum feriado cadastrado.</span>';
+        return;
+    }
+    div.innerHTML = holidays.map(h =>
+        `<div class="holiday-tag">${h.data.split('-')[2]}/${h.data.split('-')[1]}/${h.data.split('-')[0]} - ${escapeHtml(h.nome)} <button onclick="deleteHoliday(${Number(h.id) ? h.id : `'${escapeHtml(h.id)}'`}, '${h.data}')">×</button></div>`
+    ).join('');
+}
+
+window.deleteHoliday = async function (id, date) {
+    if (!confirm('Excluir este feriado?')) return;
+    const { error } = await sbClient.from('feriados').delete().eq('id', id);
+    if (error) {
+        showMessage(`❌ Erro: ${escapeHtml(error.message)}`, 'Erro');
+        return;
+    }
+    for (const emp of employees) {
+        const rec = recordsByEmp[emp.id]?.[date];
+        if (rec && (rec.observacao === 'feriado-trabalhado' || rec.observacao === 'feriado-descanso')) {
+            await sbClient.from('registros_ponto').update({ observacao: null }).eq('id', rec.id);
+        }
+    }
+    await refreshManagementData();
+};
+
+async function addHoliday() {
+    const date = document.getElementById('holidayDate').value;
+    const name = document.getElementById('holidayName').value.trim();
+    if (!date || !name) {
+        showMessage('Preencha a data e o nome do feriado.', 'Aviso');
+        return;
+    }
+    const { error } = await sbClient.from('feriados').insert({ data: date, nome: name });
+    if (error) {
+        showMessage(`❌ Erro: ${escapeHtml(error.message)}`, 'Erro');
+        return;
+    }
+    document.getElementById('holidayDate').value = '';
+    document.getElementById('holidayName').value = '';
+    await refreshManagementData();
+    showMessage('✅ Feriado adicionado!', 'Sucesso');
+}
+
+async function testDatabaseConnection() {
+    const resultDiv = document.getElementById('sqlTestResult');
+    resultDiv.innerHTML = '<div style="text-align:center;padding:12px;">🔄 Testando conexão...</div>';
+    document.getElementById('sqlTestModal').style.display = 'flex';
+
+    try {
+        const { error: funcErr } = await sbClient.from('funcionarios').select('id').limit(1);
+        if (funcErr) throw funcErr;
+
+        const { error: logErr } = await sbClient.from('logs_gestor').select('id').limit(1);
+        const { fromServer } = await getServerTime();
+
+        resultDiv.innerHTML = `
+            <div class="test-result test-success">
+                <strong>✅ Conexão estabelecida!</strong><br><br>
+                • Tabela <code>funcionarios</code>: OK<br>
+                • Tabela <code>logs_gestor</code>: ${logErr ? '⚠️ Não encontrada' : 'OK'}<br>
+                • Relógio do servidor (<code>get_server_time</code>): ${fromServer ? 'OK (sincronizado)' : '⚠️ Usando relógio local'}
+            </div>`;
+    } catch (err) {
+        resultDiv.innerHTML = `<div class="test-result test-error"><strong>❌ Erro:</strong> ${escapeHtml(err.message)}</div>`;
+    }
+}
+
+/* ============================================================
+   ATALHOS DE TECLADO (ENTER E ESC) + BOOTSTRAP
+   ============================================================ */
+function bootstrapApp() {
+    document.getElementById('managementBtn')?.addEventListener('click', showManagerModal);
+    document.getElementById('backToClockBtn')?.addEventListener('click', backToClock);
+    document.getElementById('addEmployeeBtn')?.addEventListener('click', showAddEmployeeForm);
+    document.getElementById('manageTeamBtn')?.addEventListener('click', showEmployeeManager);
+    document.getElementById('testConnectionBtn')?.addEventListener('click', testDatabaseConnection);
+    document.getElementById('addHolidayBtn')?.addEventListener('click', addHoliday);
+
+    document.getElementById('updateMonthBtn')?.addEventListener('click', async () => {
+        const val = document.getElementById('monthYear').value;
+        if (val) {
+            currentMonthYear = val;
+            await refreshManagementData();
+        }
+    });
+
+    document.getElementById('toggleHolidayBtn')?.addEventListener('click', () => {
+        const sec = document.getElementById('holidaySection');
+        sec.style.display = sec.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Atalhos Enter nos modais de senha
+    document.getElementById('devicePassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') verifyDevicePassword(); });
+    document.getElementById('employeePassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') verifyEmployeePassword(); });
+    document.getElementById('managerPassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') verifyManagerPassword(); });
+    document.getElementById('printPassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') verifyPrintPassword(); });
+
+    // Esc fecha modais abertos
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            closeEmployeeModal();
+            closeFakeModal();
+            closePrintPasswordModal();
+            closeConfirmationModal();
+            closeValidationModal();
+            closeLogsModal();
+            closeEmployeeModalGestor();
+            closeSqlTestModal();
+        }
+    });
+
+    setInterval(() => {
+        const cs = document.getElementById('clockScreen');
+        if (cs && cs.style.display !== 'none') {
+            renderEmployeeGrid();
+        }
+    }, 60000);
+
+    renderEmployeeGrid();
+}
+
+function iniciarApp() {
+    document.getElementById('appRoot').style.display = 'block';
+    bootstrapApp();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    verificarVersao();
+
+    if (isMobileDevice()) {
+        document.getElementById('mobileBlock').classList.add('show');
+        return;
+    }
+
+    if (!isDeviceUnlocked()) {
+        document.getElementById('deviceLock').classList.add('show');
+        setTimeout(() => document.getElementById('devicePassword')?.focus(), 150);
+        return;
+    }
+
+    iniciarApp();
+});
+</script>
+</body>
+</html>
