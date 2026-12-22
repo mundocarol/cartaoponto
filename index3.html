@@ -24,7 +24,6 @@
             border-radius: 22px;
             padding: 24px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
-            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         .clock-header {
             display: flex;
@@ -36,242 +35,100 @@
             border-bottom: 1px solid #e2e8f0;
             flex-wrap: wrap;
         }
-        .brand-wrap {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+        .brand-wrap { display: flex; align-items: center; gap: 12px; }
         .brand-logo {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
+            width: 46px; height: 46px; border-radius: 14px;
             background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 800;
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; font-weight: 800;
             box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
         }
-        .brand-text h1 {
-            color: #0f172a;
-            font-size: 20px;
-            font-weight: 800;
-            letter-spacing: -0.3px;
-        }
-        .brand-text p {
-            color: #64748b;
-            font-size: 12px;
-            font-weight: 500;
-            margin-top: 2px;
-        }
+        .brand-text h1 { color: #0f172a; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+        .brand-text p { color: #64748b; font-size: 12px; font-weight: 500; margin-top: 2px; }
         .live-clock-box {
-            text-align: right;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 8px 14px;
-            border-radius: 12px;
+            text-align: right; background: #f8fafc; border: 1px solid #e2e8f0;
+            padding: 8px 14px; border-radius: 12px;
         }
         .live-time {
-            font-size: 20px;
-            font-weight: 800;
-            color: #0f172a;
+            font-size: 20px; font-weight: 800; color: #0f172a;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             letter-spacing: 0.5px;
         }
         .live-date {
-            font-size: 11px;
-            color: #64748b;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 6px;
-            margin-top: 2px;
+            font-size: 11px; color: #64748b; font-weight: 600;
+            display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 2px;
         }
-        .server-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            display: inline-block;
-        }
+        .server-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
         .server-dot.ok { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); }
         .server-dot.local { background: #d97706; }
 
         /* BALÃO DISCRETO DE PENDÊNCIAS (APENAS QUANTIDADE) */
         .pending-balloon {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 11px 16px;
-            border-radius: 12px;
-            margin-bottom: 14px;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s;
+            display: none; align-items: center; justify-content: space-between;
+            gap: 10px; padding: 11px 16px; border-radius: 12px;
+            margin-bottom: 14px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
         }
-        .pending-balloon:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-        }
-        .pending-balloon.has-pending {
-            display: flex;
-            background: #fef2f2;
-            border: 1.5px solid #fca5a5;
-            color: #991b1b;
-        }
-        .pending-balloon.no-pending {
-            display: flex;
-            background: #f0fdf4;
-            border: 1.5px solid #bbf7d0;
-            color: #166534;
-        }
-        .pending-balloon-left {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            font-size: 13px;
-            font-weight: 700;
-        }
+        .pending-balloon:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+        .pending-balloon.has-pending { display: flex; background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; }
+        .pending-balloon.no-pending { display: flex; background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #166534; }
+        .pending-balloon-left { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; }
         .pending-count-pill {
-            background: #dc2626;
-            color: #fff;
-            min-width: 28px;
-            height: 26px;
-            padding: 0 9px;
-            border-radius: 999px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 800;
+            background: #dc2626; color: #fff; min-width: 28px; height: 26px; padding: 0 9px;
+            border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 800;
         }
         .pending-balloon.no-pending .pending-count-pill { background: #16a34a; }
         .pending-hint { font-size: 11px; font-weight: 600; opacity: 0.85; }
 
         .info-message {
-            padding: 9px 14px;
-            border-radius: 10px;
-            margin-bottom: 16px;
-            font-size: 12px;
-            text-align: center;
-            font-weight: 600;
-            border: 1px solid transparent;
+            padding: 9px 14px; border-radius: 10px; margin-bottom: 16px;
+            font-size: 12px; text-align: center; font-weight: 600; border: 1px solid transparent;
         }
 
         /* CARDS DOS COLABORADORES */
-        .employee-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
+        .employee-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
         .employee-card {
-            background: #f8fafc;
-            border: 1.5px solid #e2e8f0;
-            color: #0f172a;
-            padding: 14px 16px;
-            border-radius: 14px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
+            background: #f8fafc; border: 1.5px solid #e2e8f0; color: #0f172a;
+            padding: 14px 16px; border-radius: 14px; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center; gap: 14px;
             transition: all 0.16s ease;
         }
         .employee-card:hover {
-            background: #ffffff;
-            border-color: #3b82f6;
-            transform: translateY(-1px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+            background: #ffffff; border-color: #3b82f6;
+            transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
         }
         .employee-card:active { transform: scale(0.99); }
-        .emp-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex: 1;
-            min-width: 0;
-        }
+        .emp-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
         .emp-avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+            width: 42px; height: 42px; border-radius: 12px;
             background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-            color: #fff;
-            font-weight: 800;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            color: #fff; font-weight: 800; font-size: 15px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
-        .employee-info h3 {
-            font-size: 15px;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 6px;
-        }
-        .clock-preview {
-            display: flex;
-            gap: 6px;
-            font-size: 11px;
-            flex-wrap: wrap;
-        }
+        .employee-info h3 { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+        .clock-preview { display: flex; gap: 6px; font-size: 11px; flex-wrap: wrap; }
         .clock-chip {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #475569;
-            padding: 3px 8px;
-            border-radius: 7px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-weight: 600;
+            background: #ffffff; border: 1px solid #cbd5e1; color: #475569;
+            padding: 3px 8px; border-radius: 7px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600;
         }
-        .clock-chip.filled {
-            background: #eff6ff;
-            border-color: #93c5fd;
-            color: #1e40af;
-        }
-        .status-badge {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 6px 12px;
-            border-radius: 999px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
+        .clock-chip.filled { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+        .status-badge { font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
         .status-complete { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
         .status-incomplete { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
         .status-none { background: #e2e8f0; color: #475569; }
 
         .clock-footer {
-            padding-top: 14px;
-            border-top: 1px solid #e2e8f0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
+            padding-top: 14px; border-top: 1px solid #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
         }
-        .clock-footer-note {
-            font-size: 11.5px;
-            color: #64748b;
-            font-weight: 500;
-        }
+        .clock-footer-note { font-size: 11.5px; color: #64748b; font-weight: 500; }
 
         /* BOTÕES */
         button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: 600;
-            font-family: inherit;
-            transition: opacity 0.15s, transform 0.1s;
+            background: #2563eb; color: white; border: none; padding: 10px 16px;
+            border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+            font-family: inherit; transition: opacity 0.15s, transform 0.1s;
         }
         button:hover { opacity: 0.93; }
         button:active { transform: scale(0.98); }
@@ -288,301 +145,195 @@
 
         /* MODAIS */
         .modal, .fake-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.8);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
+            display: none; position: fixed; inset: 0;
+            background: rgba(15, 23, 42, 0.82); z-index: 1000;
+            justify-content: center; align-items: center; padding: 16px;
         }
         .fake-modal { z-index: 2000; }
         .modal-content, .fake-modal-content {
-            background: white;
-            padding: 22px;
-            border-radius: 18px;
-            max-width: 480px;
-            width: 100%;
-            text-align: center;
-            max-height: 90vh;
-            overflow-y: auto;
+            background: white; padding: 22px; border-radius: 18px;
+            max-width: 480px; width: 100%; text-align: center;
+            max-height: 92vh; overflow-y: auto;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
         }
         .modal-content h2, .fake-modal-content h3 { font-size: 18px; margin-bottom: 8px; color: #0f172a; }
         .modal-content input, .modal-content select, .fake-modal-content input {
-            width: 100%;
-            padding: 10px 12px;
-            margin: 8px 0;
-            font-size: 15px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            font-family: inherit;
+            width: 100%; padding: 10px 12px; margin: 8px 0; font-size: 15px;
+            border: 1.5px solid #cbd5e1; border-radius: 10px; font-family: inherit;
         }
         .pwd-input { text-align: center; letter-spacing: 4px; font-size: 18px !important; font-family: monospace !important; }
         .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
         .modal-actions button { width: 100%; }
 
+        /* MODAL POR DIA (RESOLVER FALHA / PENDÊNCIA) */
+        .day-modal-box { max-width: 560px; text-align: left; }
+        .day-modal-alert {
+            border-radius: 12px; padding: 12px 14px; margin: 10px 0 14px;
+            border-left: 5px solid #dc2626; background: #fef2f2;
+        }
+        .day-modal-alert.cat-erro { border-left-color: #dc2626; background: #fef2f2; color: #7f1d1d; }
+        .day-modal-alert.cat-sem_registro { border-left-color: #ea580c; background: #fff7ed; color: #7c2d12; }
+        .day-modal-alert.cat-saldo_diferente { border-left-color: #d97706; background: #fffbeb; color: #78350f; }
+        .day-modal-alert.is-ok { border-left-color: #16a34a; background: #f0fdf4; color: #14532d; }
+        .day-modal-alert-title { font-weight: 800; font-size: 13.5px; margin-bottom: 4px; }
+        .day-modal-alert-guide { font-size: 12.5px; line-height: 1.45; }
+
+        .day-modal-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+            margin-bottom: 10px;
+        }
+        .day-modal-field label {
+            display: block; font-size: 11px; font-weight: 700; color: #475569;
+            margin-bottom: 3px; text-transform: uppercase;
+        }
+        .day-modal-field input, .day-modal-field select {
+            margin: 0 !important; padding: 8px 10px !important; font-size: 14px !important;
+            text-align: center;
+        }
+        .day-modal-preview {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+            padding: 10px 14px; margin: 12px 0; font-size: 13px; font-weight: 700;
+        }
+        .day-modal-btns {
+            display: flex; flex-direction: column; gap: 8px; margin-top: 12px;
+        }
+        .day-modal-btns-row {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+        }
+
         /* ================= ÁREA DE GESTÃO ================= */
         .management-area {
-            display: none;
-            max-width: 1340px;
-            margin: 0 auto;
-            background: #f8fafc;
-            border-radius: 18px;
-            padding: 16px;
+            display: none; max-width: 1340px; margin: 0 auto;
+            background: #f8fafc; border-radius: 18px; padding: 16px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
         }
         .management-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #e2e8f0;
-            flex-wrap: wrap;
-            gap: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap; gap: 10px;
         }
         .management-header h2 { font-size: 20px; font-weight: 800; color: #0f172a; }
         .header-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
         .toolbar-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-            background: #fff;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 12px;
+            display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+            background: #fff; padding: 10px 12px; border-radius: 12px;
+            border: 1px solid #e2e8f0; margin-bottom: 12px;
         }
         .toolbar-row input[type="month"] {
-            padding: 7px 12px;
-            border-radius: 8px;
-            border: 1.5px solid #cbd5e1;
-            font-size: 13px;
-            font-family: inherit;
+            padding: 7px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1;
+            font-size: 13px; font-family: inherit;
         }
 
         /* FERIADOS */
         .holiday-section {
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            padding: 12px;
-            border-radius: 12px;
-            margin-bottom: 12px;
+            background: #fffbeb; border: 1px solid #fde68a;
+            padding: 12px; border-radius: 12px; margin-bottom: 12px;
         }
         .holiday-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-        .holiday-form input {
-            padding: 7px 10px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            font-size: 12px;
-        }
+        .holiday-form input { padding: 7px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; }
         .holiday-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
         .holiday-tag {
-            background: #d97706;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            background: #d97706; color: white; padding: 4px 10px; border-radius: 999px;
+            font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
         }
         .holiday-tag button {
-            background: rgba(0, 0, 0, 0.2);
-            color: #fff;
-            padding: 0 5px;
-            border-radius: 50%;
-            font-size: 12px;
-            line-height: 16px;
+            background: rgba(0, 0, 0, 0.2); color: #fff; padding: 0 5px;
+            border-radius: 50%; font-size: 12px; line-height: 16px;
         }
 
         /* ABAS */
         .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
         .tab {
-            padding: 8px 14px;
-            background: #e2e8f0;
-            color: #334155;
-            border-radius: 10px;
-            font-size: 12.5px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: all 0.15s;
+            padding: 8px 14px; background: #e2e8f0; color: #334155;
+            border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
         }
         .tab:hover { background: #cbd5e1; }
         .tab.active { background: #2563eb; color: white; }
         .tab.tab-pending { background: #fee2e2; color: #991b1b; }
         .tab.tab-pending.active { background: #dc2626; color: #fff; }
-        .tab-badge {
-            background: rgba(0, 0, 0, 0.15);
-            padding: 1px 7px;
-            border-radius: 999px;
-            font-size: 11px;
-        }
+        .tab-badge { background: rgba(0, 0, 0, 0.15); padding: 1px 7px; border-radius: 999px; font-size: 11px; }
         .tab.tab-pending .tab-badge { background: #dc2626; color: #fff; }
         .tab.tab-pending.active .tab-badge { background: #fff; color: #dc2626; }
 
-        /* PAINEL DE PENDÊNCIAS EXPLICATIVAS */
+        /* PAINEL DE PENDÊNCIAS */
         .pending-filters {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            align-items: center;
-            background: #fff;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            margin-bottom: 12px;
+            display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+            background: #fff; padding: 10px 12px; border-radius: 12px;
+            border: 1px solid #e2e8f0; margin-bottom: 12px;
         }
         .filter-pill {
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            background: #f1f5f9;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            cursor: pointer;
+            padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+            background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; cursor: pointer;
         }
         .filter-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
         .pending-filters select {
-            margin-left: auto;
-            padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            font-size: 12px;
+            margin-left: auto; padding: 6px 10px; border-radius: 8px;
+            border: 1px solid #cbd5e1; font-size: 12px;
         }
 
         .pending-list { display: flex; flex-direction: column; gap: 10px; }
         .pending-card {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-left: 5px solid #dc2626;
-            border-radius: 12px;
-            padding: 12px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 14px;
-            flex-wrap: wrap;
+            background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #dc2626;
+            border-radius: 12px; padding: 12px 14px;
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
         }
         .pending-card.cat-erro { border-left-color: #dc2626; background: #fffafa; }
         .pending-card.cat-sem_registro { border-left-color: #ea580c; background: #fffaf5; }
         .pending-card.cat-saldo_diferente { border-left-color: #d97706; background: #fffdf5; }
         .pending-card.is-checked { border-left-color: #16a34a; background: #f0fdf4; opacity: 0.88; }
-
         .pending-main { flex: 1; min-width: 280px; }
-        .pending-top {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 5px;
-        }
+        .pending-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
         .pending-emp { font-weight: 800; font-size: 14.5px; color: #0f172a; }
-        .pending-date {
-            font-size: 12px;
-            font-weight: 700;
-            background: #e2e8f0;
-            color: #1e293b;
-            padding: 2px 8px;
-            border-radius: 6px;
-        }
-        .cat-tag {
-            font-size: 10.5px;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 999px;
-        }
+        .pending-date { font-size: 12px; font-weight: 700; background: #e2e8f0; color: #1e293b; padding: 2px 8px; border-radius: 6px; }
+        .cat-tag { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
         .cat-tag.erro { background: #fee2e2; color: #991b1b; }
         .cat-tag.sem_registro { background: #ffedd5; color: #9a3412; }
         .cat-tag.saldo_diferente { background: #fef3c7; color: #92400e; }
         .cat-tag.conferido { background: #dcfce7; color: #166534; }
-
         .pending-reason { font-size: 13px; color: #0f172a; font-weight: 700; margin-bottom: 5px; }
         .pending-guidance {
-            font-size: 12px;
-            color: #334155;
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 7px 10px;
-            margin-bottom: 6px;
-            line-height: 1.45;
+            font-size: 12px; color: #334155; background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 10px; margin-bottom: 6px; line-height: 1.45;
         }
-        .pending-times {
-            font-size: 11.5px;
-            color: #64748b;
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        }
-        .pending-actions { display: flex; flex-direction: column; gap: 6px; min-width: 165px; }
+        .pending-times { font-size: 11.5px; color: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        .pending-actions { display: flex; flex-direction: column; gap: 6px; min-width: 170px; }
 
-        /* FOLHA INDIVIDUAL */
+        /* FOLHA INDIVIDUAL COM DESTAQUE FORTE PARA DIAS COM FALHA */
         .card-panel {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 12px;
+            background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+            padding: 12px; margin-bottom: 12px;
         }
         .jornada-bar {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            padding: 10px 12px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 12px;
+            background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 12px;
+            border-radius: 10px; margin-bottom: 10px; display: flex;
+            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px;
         }
+        .sheet-legend {
+            display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+            font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 10px;
+        }
+        .legend-pill { display: inline-flex; align-items: center; gap: 5px; }
+        .legend-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(0,0,0,0.2); }
+
         .unsaved-banner {
-            display: none;
-            background: #fef3c7;
-            border: 1.5px solid #f59e0b;
-            color: #92400e;
-            padding: 9px 14px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            font-size: 12.5px;
-            font-weight: 700;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            display: none; background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
+            padding: 9px 14px; border-radius: 10px; margin-bottom: 10px; font-size: 12.5px;
+            font-weight: 700; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
         }
         .unsaved-banner.show { display: flex; }
 
-        .sheet-filters {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-            align-items: center;
-            margin-bottom: 10px;
-        }
+        .sheet-filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
 
         .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
-            gap: 8px;
-            margin-bottom: 12px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 8px; margin-bottom: 12px;
         }
         .summary-item {
-            background: #fff;
-            padding: 10px 8px;
-            border-radius: 10px;
-            text-align: center;
-            border: 1px solid #e2e8f0;
-            font-size: 11px;
+            background: #fff; padding: 10px 8px; border-radius: 10px;
+            text-align: center; border: 1px solid #e2e8f0; font-size: 11px;
         }
         .summary-item.clickable { cursor: pointer; border-color: #93c5fd; background: #eff6ff; }
         .summary-item.clickable:hover { background: #dbeafe; }
@@ -591,37 +342,35 @@
         .positive { color: #16a34a; }
         .negative { color: #dc2626; }
 
-        .table-wrapper {
-            overflow-x: auto;
-            background: #fff;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-        }
-        .timesheet-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 11.5px;
-            min-width: 900px;
-        }
+        .table-wrapper { overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .timesheet-table { width: 100%; border-collapse: collapse; font-size: 11.5px; min-width: 960px; }
         .timesheet-table th {
-            background: #f1f5f9;
-            color: #334155;
-            font-weight: 700;
-            padding: 8px 5px;
-            border-bottom: 2px solid #cbd5e1;
-            text-align: center;
-            position: sticky;
-            top: 0;
+            background: #f1f5f9; color: #334155; font-weight: 700; padding: 8px 5px;
+            border-bottom: 2px solid #cbd5e1; text-align: center; position: sticky; top: 0;
         }
-        .timesheet-table td {
-            border-bottom: 1px solid #e2e8f0;
-            padding: 5px 4px;
-            text-align: center;
-        }
-        .sunday-row { background-color: #fef2f2; }
+        .timesheet-table td { border-bottom: 1px solid #e2e8f0; padding: 6px 4px; text-align: center; }
+
+        .sunday-row { background-color: #f8fafc; color: #475569; }
         .holiday-row { background-color: #fffbeb; }
-        .nao-trabalhava-row { background-color: #f1f5f9; opacity: 0.68; }
-        .row-inconsistente { background-color: #fef3c7 !important; }
+        .nao-trabalhava-row { background-color: #f1f5f9; opacity: 0.65; }
+
+        /* DESTAQUE VISUAL FORTE PARA LINHAS COM PENDÊNCIA / FALHA */
+        .row-issue-erro {
+            background-color: #fee2e2 !important;
+            box-shadow: inset 6px 0 0 #dc2626;
+        }
+        .row-issue-sem_registro {
+            background-color: #ffedd5 !important;
+            box-shadow: inset 6px 0 0 #ea580c;
+        }
+        .row-issue-saldo_diferente {
+            background-color: #fef3c7 !important;
+            box-shadow: inset 6px 0 0 #d97706;
+        }
+        .row-issue-checked {
+            background-color: #f0fdf4 !important;
+            box-shadow: inset 5px 0 0 #16a34a;
+        }
         .row-dirty {
             background-color: #dbeafe !important;
             outline: 2px solid #2563eb;
@@ -629,26 +378,27 @@
         .row-highlight { outline: 3px solid #7c3aed; background-color: #ede9fe !important; }
 
         .time-input {
-            width: 82px;
-            text-align: center;
+            width: 82px; text-align: center;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            padding: 4px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 11.5px;
-            background: #fff;
+            padding: 4px; border: 1px solid #cbd5e1; border-radius: 6px;
+            font-size: 11.5px; background: #fff;
         }
-        .time-input-error { border-color: #dc2626 !important; background-color: #fee2e2 !important; }
+        .time-input-error { border-color: #dc2626 !important; background-color: #fff5f5 !important; }
         .obs-select {
-            font-size: 11px;
-            padding: 4px;
-            border-radius: 6px;
-            border: 1px solid #cbd5e1;
-            background: #fff;
-            min-width: 112px;
+            font-size: 11px; padding: 4px; border-radius: 6px;
+            border: 1px solid #cbd5e1; background: #fff; min-width: 112px;
         }
         .row-note { font-size: 9.5px; color: #b45309; font-weight: 700; display: block; margin-top: 2px; }
         .extra-2x-tag { font-size: 9.5px; color: #7c3aed; font-weight: 700; display: block; margin-top: 2px; }
+
+        .btn-resolve-issue {
+            padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 800;
+            display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+        }
+        .btn-resolve-erro { background: #dc2626; color: #fff; }
+        .btn-resolve-sem_registro { background: #ea580c; color: #fff; }
+        .btn-resolve-saldo_diferente { background: #d97706; color: #fff; }
+        .btn-resolve-checked { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
 
         .btn-nao-trabalhava {
             width: 24px; height: 24px; border-radius: 6px; font-size: 11px; font-weight: 700;
@@ -657,44 +407,23 @@
         }
         .btn-nao-trabalhava.active { background: #dc2626; color: white; border-color: #b91c1c; }
         .btn-save-row {
-            padding: 4px 9px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            background: #16a34a;
-            color: #fff;
-            display: none;
-            align-items: center;
-            gap: 3px;
+            padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700;
+            background: #16a34a; color: #fff; display: none; align-items: center; gap: 3px;
         }
         .row-dirty .btn-save-row { display: inline-flex; }
         .btn-undo-row {
-            padding: 4px 7px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            background: #64748b;
-            color: #fff;
-            display: none;
+            padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+            background: #64748b; color: #fff; display: none;
         }
         .row-dirty .btn-undo-row { display: inline-flex; }
 
-        .print-btn-container {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 14px;
-        }
+        .print-btn-container { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
 
         /* LISTAS NOS MODAIS */
         .employee-list { max-height: 320px; overflow-y: auto; text-align: left; }
         .employee-list-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 8px;
-            border-bottom: 1px solid #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 8px; border-bottom: 1px solid #e2e8f0;
         }
         .employee-list-item.inactive { opacity: 0.55; background: #f8fafc; }
         .status-badge-employee { font-size: 10px; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
@@ -712,13 +441,8 @@
         .log-new { color: #16a34a; font-weight: 700; }
 
         .missing-days-list {
-            max-height: 280px;
-            overflow-y: auto;
-            text-align: left;
-            margin: 10px 0;
-            padding: 8px;
-            background: #f8fafc;
-            border-radius: 8px;
+            max-height: 280px; overflow-y: auto; text-align: left;
+            margin: 10px 0; padding: 8px; background: #f8fafc; border-radius: 8px;
         }
         .missing-day-item { padding: 5px 2px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
 
@@ -728,16 +452,10 @@
 
         /* BLOQUEIO MOBILE RIGOROSO + DEVICE LOCK */
         .mobile-block {
-            display: none;
-            position: fixed;
-            inset: 0;
+            display: none; position: fixed; inset: 0;
             background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-            color: white;
-            z-index: 99999;
-            justify-content: center;
-            align-items: center;
-            padding: 24px;
-            text-align: center;
+            color: white; z-index: 99999; justify-content: center; align-items: center;
+            padding: 24px; text-align: center;
         }
         .mobile-block.show { display: flex; }
         .mobile-block-content { max-width: 440px; }
@@ -745,49 +463,27 @@
         .mobile-block h1 { font-size: 23px; font-weight: 800; margin-bottom: 12px; }
         .mobile-block p { font-size: 14px; line-height: 1.6; opacity: 0.95; margin-bottom: 12px; }
         .mobile-block .alert-box {
-            background: rgba(239, 68, 68, 0.18);
-            border: 1px solid rgba(239, 68, 68, 0.45);
-            padding: 16px;
-            border-radius: 12px;
-            margin: 18px 0;
-            font-size: 13px;
-            text-align: left;
-            line-height: 1.5;
+            background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.45);
+            padding: 16px; border-radius: 12px; margin: 18px 0; font-size: 13px; text-align: left; line-height: 1.5;
         }
 
         .device-lock {
-            display: none;
-            position: fixed;
-            inset: 0;
+            display: none; position: fixed; inset: 0;
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            z-index: 99998;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            z-index: 99998; justify-content: center; align-items: center; padding: 20px;
         }
         .device-lock.show { display: flex; }
         .device-lock-box {
-            background: white;
-            color: #1e293b;
-            padding: 34px 28px;
-            border-radius: 20px;
-            max-width: 400px;
-            width: 100%;
-            text-align: center;
+            background: white; color: #1e293b; padding: 34px 28px; border-radius: 20px;
+            max-width: 400px; width: 100%; text-align: center;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
         }
         .device-lock-box .icon { font-size: 40px; margin-bottom: 12px; }
         .device-lock-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
         .device-lock-box p { color: #64748b; font-size: 13px; margin-bottom: 18px; }
         .device-lock-box input {
-            width: 100%;
-            padding: 12px;
-            border: 1.5px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: 16px;
-            text-align: center;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
+            width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+            font-size: 16px; text-align: center; letter-spacing: 2px; margin-bottom: 12px;
         }
         .device-lock-box button { width: 100%; padding: 12px; font-size: 14px; }
         .device-lock-error { color: #dc2626; font-size: 13px; margin-top: 10px; display: none; font-weight: 600; }
@@ -857,7 +553,6 @@
         </div>
 
         <div id="dayTypeInfo" class="info-message" style="display:none;"></div>
-
         <div class="employee-grid" id="employeeGrid"></div>
 
         <div class="clock-footer">
@@ -902,7 +597,68 @@
 
 </div><!-- /appRoot -->
 
-<!-- MODAIS -->
+<!-- MODAL POR DIA (CONFERÊNCIA / CORREÇÃO INDIVIDUAL DO GESTOR) -->
+<div id="dayIssueModal" class="modal">
+    <div class="modal-content day-modal-box">
+        <h2 id="dmTitle">Conferência do Dia</h2>
+        <div id="dmAlertBox" class="day-modal-alert">
+            <div class="day-modal-alert-title" id="dmReason"></div>
+            <div class="day-modal-alert-guide" id="dmGuidance"></div>
+        </div>
+
+        <div class="day-modal-grid">
+            <div class="day-modal-field">
+                <label>Entrada</label>
+                <input type="time" id="dmEntrada" oninput="updateDayModalPreview()">
+            </div>
+            <div class="day-modal-field">
+                <label>Saída Almoço</label>
+                <input type="time" id="dmSaidaAlm" oninput="updateDayModalPreview()">
+            </div>
+            <div class="day-modal-field">
+                <label>Volta Almoço</label>
+                <input type="time" id="dmVoltaAlm" oninput="updateDayModalPreview()">
+            </div>
+            <div class="day-modal-field">
+                <label>Saída Final</label>
+                <input type="time" id="dmSaida" oninput="updateDayModalPreview()">
+            </div>
+        </div>
+
+        <div class="day-modal-field" style="margin-bottom:4px;">
+            <label>Observação / Tipo do Dia</label>
+            <select id="dmObs" onchange="updateDayModalPreview()">
+                <option value="">Normal (meta 8:24)</option>
+                <option value="folga">Folga</option>
+                <option value="falta">Falta</option>
+                <option value="atestado">Atestado</option>
+                <option value="ferias">Férias</option>
+                <option value="feriado-trabalhado">Feriado Trabalhado (2× Extra)</option>
+                <option value="feriado-descanso">Feriado Descanso</option>
+                <option value="domingo-trabalhado">Domingo Trabalhado (2× Extra)</option>
+                <option value="nao-trabalhava">Não Trabalhava</option>
+            </select>
+        </div>
+
+        <div class="day-modal-preview">
+            <span>Horas Trab.: <strong id="dmPrevHT">0:00</strong></span>
+            <span>Saldo / HE: <strong id="dmPrevBal">0:00</strong></span>
+        </div>
+
+        <div id="dmErrorMsg" style="color:#dc2626;font-size:12px;font-weight:700;min-height:16px;"></div>
+
+        <div class="day-modal-btns">
+            <div class="day-modal-btns-row">
+                <button id="dmSaveBtn" class="success" onclick="saveFromDayModal()">💾 Salvar Correção</button>
+                <button id="dmIgnoreBtn" class="warning" onclick="ignoreFromDayModal()">✅ Ignorar (Dar OK)</button>
+            </div>
+            <button id="dmReopenBtn" class="secondary" style="display:none;" onclick="reopenFromDayModal()">↩ Reabrir Alerta deste Dia</button>
+            <button class="secondary" onclick="closeDayIssueModal()">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<!-- DEMAIS MODAIS -->
 <div id="employeePasswordModal" class="modal">
     <div class="modal-content">
         <h2 id="modalEmployeeName"></h2>
@@ -986,15 +742,15 @@
 /* ============================================================
    CONSTANTES E REGRAS DO NEGÓCIO
    ============================================================ */
-const APP_VERSION = 'v3.2';
+const APP_VERSION = 'v3.3';
 const VERSION_KEY = 'mundoCarol_app_version';
 const DEVICE_PASSWORD = 'dan8301';
 const DEVICE_STORAGE_KEY = 'mundoCarol_device_unlocked';
 const CHECKED_STORAGE_KEY = 'mundoCarol_conferencias_v1';
 
-// Escala 5x2: todos os dias úteis (inclusive Sábado) têm 8:24 = 504 minutos
-const DAILY_BASE_MINUTES = 504; // 8:24
-// Tolerância para não gerar pendência de conferência: até ±30 minutos no dia
+// Escala 5x2: 8:24 por dia útil = 504 minutos
+const DAILY_BASE_MINUTES = 504;
+// Tolerância para pendência diária: ±30 min
 const PENDING_TOLERANCE_MINUTES = 30;
 // Não considerar pendências antes de Dezembro/2026
 const MIN_PENDING_DATE = '2026-12-01';
@@ -1007,6 +763,7 @@ let employees = [];
 let holidays = [];
 let recordsByEmp = {};
 let draftRows = {};
+let dayModalContext = null; // { empId, empIdx, dateKey, info }
 
 let activeTab = 'pending';
 let pendingFilterCat = 'all';
@@ -1047,7 +804,6 @@ function isMobileDevice() {
     const minScreenDim = Math.min(window.screen.width || 9999, window.screen.height || 9999);
     const isSmallViewport = window.innerWidth < 760;
 
-    // Bloqueia se for UA mobile/tablet, pointer primário touch em tela < 1024px, ou tela física de celular
     if (isMobileUA || isMobileClientHint) return true;
     if (isCoarsePointer && (minScreenDim < 900 || isSmallViewport)) return true;
     if (hasTouch && minScreenDim < 650) return true;
@@ -1162,7 +918,7 @@ async function getTodayKeyAsync() {
 }
 
 /* ============================================================
-   CONFERÊNCIAS DO GESTOR
+   CONFERÊNCIAS DO GESTOR (IGNORAR / DAR OK)
    ============================================================ */
 function getCheckedMap() {
     try { return JSON.parse(localStorage.getItem(CHECKED_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
@@ -1189,7 +945,7 @@ async function markDayChecked(empId, dateKey) {
     try { localStorage.setItem(CHECKED_STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
 
     const emp = employees.find(e => e.id == empId);
-    await registrarLogGestor(empId, emp?.nome || 'Funcionário', dateKey, 'Conferência', 'Pendente', 'Conferido OK');
+    await registrarLogGestor(empId, emp?.nome || 'Funcionário', dateKey, 'Conferência', 'Pendente', 'Ignorado / OK');
     renderManagementContent();
 }
 
@@ -1221,6 +977,10 @@ function closeValidationModal() { document.getElementById('validationModal').sty
 function closeSqlTestModal() { document.getElementById('sqlTestModal').style.display = 'none'; }
 function closeEmployeeModalGestor() { document.getElementById('employeeModal').style.display = 'none'; }
 function closeLogsModal() { document.getElementById('logsModal').style.display = 'none'; }
+function closeDayIssueModal() {
+    document.getElementById('dayIssueModal').style.display = 'none';
+    dayModalContext = null;
+}
 function closeEmployeeModal() {
     document.getElementById('employeePasswordModal').style.display = 'none';
     document.getElementById('employeePassword').value = '';
@@ -1484,10 +1244,9 @@ function calculateDayBalance(worked, dow, isHoliday, obs, skipBalanceForUnclosed
         return { balance: doubleExtra, bank: 0, extra: doubleExtra, isDoubleExtra: true };
     }
 
-    // Qualquer dia útil (Segunda a Sábado na escala 5x2): base 8:24 (504 min)
+    // Escala 5x2 (Segunda a Sábado): base 8:24 (504 min)
     const diff = worked - DAILY_BASE_MINUTES;
     if (diff > 0) {
-        // Até 2h (120 min) vai para Banco de Horas; acima disso vai para Hora Extra
         const bank = Math.min(diff, 120);
         const extra = Math.max(0, diff - 120);
         return { balance: diff, bank, extra, isDoubleExtra: false };
@@ -1531,76 +1290,84 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
     const obsJustificadas = ['nao-trabalhava', 'folga', 'falta', 'atestado', 'ferias', 'feriado-descanso'];
     let issue = null;
 
-    // Pendências só são geradas a partir de Dezembro/2026 (2026-12-01)
     if (!beforeMinPendingDate && !isFuture && !obsJustificadas.includes(obsVal)) {
         const seqErr = hasTimeSequenceError(rec);
         if (seqErr) {
             issue = {
                 category: 'erro',
+                canIgnore: false,
                 reason: `Horários fora de ordem: ${seqErr}.`,
-                guidance: 'O que fazer: Clique em "Corrigir na Folha", ajuste os horários na ordem certa e clique em 💾 Salvar.'
+                guidance: 'O que corrigir: Ajuste os horários na ordem cronológica correta e clique em Salvar Correção.'
             };
         } else if (temSaidaAlm && !temVoltaAlm) {
             if (!isToday || temSaida) {
                 issue = {
                     category: 'erro',
-                    reason: `Registrou Saída para Almoço (${rec.saida_almoco}), mas não registrou Volta do Almoço.`,
-                    guidance: 'O que fazer: Preencha a Volta do Almoço ou apague a Saída Almoço se não houve intervalo, depois clique em 💾 Salvar.'
+                    canIgnore: false,
+                    reason: `Registrou Saída para Almoço (${rec.saida_almoco}), mas falta a Volta do Almoço.`,
+                    guidance: 'O que corrigir: Preencha a Volta do Almoço (ou apague a Saída Almoço se não houve intervalo) e clique em Salvar Correção.'
                 };
             }
         } else if (!temSaidaAlm && temVoltaAlm) {
             issue = {
                 category: 'erro',
+                canIgnore: false,
                 reason: `Registrou Volta do Almoço (${rec.volta_almoco}), mas falta a Saída para Almoço.`,
-                guidance: 'O que fazer: Preencha a Saída para Almoço ou apague a Volta do Almoço se não houve intervalo, depois clique em 💾 Salvar.'
+                guidance: 'O que corrigir: Preencha a Saída para Almoço (ou apague a Volta do Almoço se não houve intervalo) e clique em Salvar Correção.'
             };
         } else if (!isToday && temQualquerHorario && (!temEntrada || !temSaida)) {
             issue = {
                 category: 'erro',
+                canIgnore: false,
                 reason: !temEntrada
-                    ? 'Há marcações no dia, mas faltou bater a Entrada.'
+                    ? 'Há marcações no dia, mas faltou a Entrada.'
                     : `Bateu Entrada (${rec.entrada}), mas esqueceu de bater a Saída final.`,
-                guidance: 'O que fazer: Confirme com o funcionário o horário faltante, preencha na folha e clique em 💾 Salvar.'
+                guidance: 'O que corrigir: Preencha o horário faltante e clique em Salvar Correção (ou mude o tipo para Folga/Falta se aplicável).'
             };
         } else if (!isToday && !temQualquerHorario && dow !== 0 && !isHoliday) {
             issue = {
                 category: 'sem_registro',
+                canIgnore: true,
                 reason: 'Dia sem batida de ponto e sem justificativa (escala 5x2).',
-                guidance: 'O que fazer: Se era uma das 2 folgas da semana, selecione "Folga" e clique em 💾 Salvar. Se faltou ou trabalhou, lance Falta/Atestado ou os horários.'
+                guidance: 'O que fazer: Se era uma das 2 folgas da semana, mude o Tipo do Dia para "Folga" e clique em Salvar Correção. Se faltou ou trabalhou, lance Falta/Atestado ou os horários.'
             };
         } else if (!isToday && temEntrada && temSaida) {
             if (worked > 840) {
                 issue = {
                     category: 'erro',
-                    reason: `Jornada muito alta (${minutesToTime(worked)} trabalhadas) — possível erro de digitação ou batida esquecida.`,
-                    guidance: 'O que fazer: Confira se o horário de Saída ou Volta do Almoço está correto.'
+                    canIgnore: true,
+                    reason: `Jornada muito alta (${minutesToTime(worked)} trabalhadas) — possível erro de digitação.`,
+                    guidance: 'O que fazer: Confira a Saída ou Volta do Almoço. Se o funcionário realmente trabalhou tudo isso, clique em Ignorar (Dar OK).'
                 };
             } else if (missingLunch) {
                 issue = {
                     category: 'saldo_diferente',
+                    canIgnore: true,
                     reason: `Trabalhou ${minutesToTime(worked)} (> 6h) sem batida de almoço (não há desconto automático).`,
-                    guidance: `O que fazer: Se fez intervalo, lance Saída/Volta Almoço. Se trabalhou direto sem intervalo, clique em "✅ Conferido (Ignorar)". (Saldo: ${minutesToTime(balance)})`
+                    guidance: 'O que fazer: Se fez intervalo, lance Saída e Volta do Almoço e clique em Salvar Correção. Se trabalhou direto sem almoço, clique em Ignorar (Dar OK).'
                 };
             } else if (temSaidaAlm && temVoltaAlm && (lunchMinutes < 25 || lunchMinutes > 150)) {
                 issue = {
                     category: 'saldo_diferente',
+                    canIgnore: true,
                     reason: `Intervalo de almoço incomum (${lunchMinutes} min). Saldo do dia: ${minutesToTime(balance)}.`,
-                    guidance: 'O que fazer: Confira se o intervalo foi realmente esse. Se estiver correto, clique em "✅ Conferido (Ignorar)".'
+                    guidance: 'O que fazer: Confira se o intervalo foi esse mesmo. Se estiver certo, clique em Ignorar (Dar OK).'
                 };
             } else if (dow === 0 || isHoliday) {
                 const tipoDia = dow === 0 ? 'Domingo' : 'Feriado';
                 issue = {
                     category: 'saldo_diferente',
-                    reason: `Trabalho em ${tipoDia}: ${minutesToTime(worked)} trabalhadas, contando em dobro = ${minutesToTime(extra)} de Hora Extra.`,
-                    guidance: 'O que fazer: Confira se os horários estão certos para pagamento em dobro. Se estiver tudo OK, clique em "✅ Conferido (Ignorar)".'
+                    canIgnore: true,
+                    reason: `Trabalho em ${tipoDia}: ${minutesToTime(worked)} trabalhadas (em dobro = ${minutesToTime(extra)} de Hora Extra).`,
+                    guidance: 'O que fazer: Confira se os horários estão certos para pagamento em dobro. Se estiver tudo OK, clique em Ignorar (Dar OK).'
                 };
             } else if (Math.abs(balance) > PENDING_TOLERANCE_MINUTES) {
-                // Só gera falha se extrapolar 30 min para mais ou para menos
                 const diffTxt = balance > 0 ? `+${minutesToTime(balance)} acima` : `${minutesToTime(balance)} abaixo`;
                 issue = {
                     category: 'saldo_diferente',
+                    canIgnore: true,
                     reason: `Diferença maior que 30 min da jornada de 8:24: trabalhou ${minutesToTime(worked)} (${diffTxt}).`,
-                    guidance: 'O que fazer: Se o funcionário realmente cumpriu esse horário, clique em "✅ Conferido (Ignorar)". Se houve esquecimento ou erro, clique em "Corrigir na Folha".'
+                    guidance: 'O que fazer: Se o horário está correto, clique em Ignorar (Dar OK). Se houve esquecimento ou erro, ajuste os horários acima e clique em Salvar Correção.'
                 };
             }
         }
@@ -1688,7 +1455,6 @@ async function renderEmployeeGrid() {
 
     await Promise.all([loadEmployees(), loadHolidays(), loadMonthAllRecords(year, month)]);
 
-    // Balão de pendências (somente quantidade, sem revelar detalhes)
     const { allIssues } = collectMonthAnalysis(year, month, todayKey);
     const openPending = allIssues.filter(i => !i.checked).length;
     const balloon = document.getElementById('pendingBalloon');
@@ -1834,7 +1600,7 @@ async function markClock(employee) {
 }
 
 /* ============================================================
-   GESTÃO (NAVEGAÇÃO E PROTEÇÃO CONTRA SAÍDA SEM SALVAR)
+   GESTÃO (NAVEGAÇÃO + MODAL POR DIA)
    ============================================================ */
 function hasUnsavedDrafts() {
     return Object.keys(draftRows).length > 0;
@@ -1947,7 +1713,120 @@ window.switchTab = function (tab) {
     renderManagementContent();
 };
 
-/* ---------- ABA 1: PENDÊNCIAS EXPLICATIVAS ---------- */
+/* ---------- MODAL POR DIA (CONFERÊNCIA E CORREÇÃO) ---------- */
+window.openDayIssueModal = async function (empId, dateKey) {
+    const emp = employees.find(e => e.id == empId);
+    if (!emp) return;
+
+    const todayKey = await getTodayKeyAsync();
+    const rec = (recordsByEmp[empId] && recordsByEmp[empId][dateKey]) || {};
+    const info = analyzeEmployeeDay(emp, dateKey, rec, todayKey);
+    const dayName = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'][info.dow];
+    const [y, m, d] = dateKey.split('-');
+
+    dayModalContext = { empId, dateKey, info };
+
+    document.getElementById('dmTitle').textContent = `📅 ${d}/${m}/${y} (${dayName}) — ${emp.nome}`;
+    document.getElementById('dmErrorMsg').textContent = '';
+
+    const alertBox = document.getElementById('dmAlertBox');
+    const reasonEl = document.getElementById('dmReason');
+    const guideEl = document.getElementById('dmGuidance');
+    const ignoreBtn = document.getElementById('dmIgnoreBtn');
+    const reopenBtn = document.getElementById('dmReopenBtn');
+
+    if (info.issue) {
+        if (info.checked) {
+            alertBox.className = 'day-modal-alert is-ok';
+            reasonEl.textContent = `✅ Pendência já ignorada/conferida: ${info.issue.reason}`;
+            guideEl.textContent = 'Se quiser corrigir algum horário abaixo e salvar, o dia será atualizado normalmente.';
+            ignoreBtn.style.display = 'none';
+            reopenBtn.style.display = 'block';
+        } else {
+            alertBox.className = `day-modal-alert cat-${info.issue.category}`;
+            reasonEl.textContent = `⚠️ Falha encontrada: ${info.issue.reason}`;
+            guideEl.textContent = info.issue.guidance;
+            ignoreBtn.style.display = info.issue.canIgnore ? 'block' : 'none';
+            reopenBtn.style.display = 'none';
+        }
+    } else {
+        alertBox.className = 'day-modal-alert is-ok';
+        reasonEl.textContent = '✅ Dia sem falhas pendentes';
+        guideEl.textContent = 'Você pode ajustar os horários ou o tipo do dia abaixo e clicar em Salvar Correção.';
+        ignoreBtn.style.display = 'none';
+        reopenBtn.style.display = 'none';
+    }
+
+    document.getElementById('dmEntrada').value = rec.entrada || '';
+    document.getElementById('dmSaidaAlm').value = rec.saida_almoco || '';
+    document.getElementById('dmVoltaAlm').value = rec.volta_almoco || '';
+    document.getElementById('dmSaida').value = rec.saida || '';
+    document.getElementById('dmObs').value = info.obsVal || '';
+
+    updateDayModalPreview();
+    document.getElementById('dayIssueModal').style.display = 'flex';
+};
+
+window.updateDayModalPreview = function () {
+    if (!dayModalContext) return;
+    const { info } = dayModalContext;
+    const ent = document.getElementById('dmEntrada').value;
+    const sa = document.getElementById('dmSaidaAlm').value;
+    const va = document.getElementById('dmVoltaAlm').value;
+    const sai = document.getElementById('dmSaida').value;
+    const obs = document.getElementById('dmObs').value;
+
+    const { worked } = calculateWorked(ent, sa, va, sai);
+    const { balance, isDoubleExtra } = calculateDayBalance(worked, info.dow, info.isHoliday, obs, false);
+
+    document.getElementById('dmPrevHT').textContent = minutesToTime(worked);
+    const balEl = document.getElementById('dmPrevBal');
+    balEl.textContent = minutesToTime(balance) + (isDoubleExtra ? ' (2× Extra)' : '');
+    balEl.className = balance >= 0 ? 'positive' : 'negative';
+    document.getElementById('dmErrorMsg').textContent = '';
+};
+
+window.saveFromDayModal = async function () {
+    if (!dayModalContext) return;
+    const { empId, dateKey } = dayModalContext;
+
+    const values = {
+        entrada: document.getElementById('dmEntrada').value || '',
+        saida_almoco: document.getElementById('dmSaidaAlm').value || '',
+        volta_almoco: document.getElementById('dmVoltaAlm').value || '',
+        saida: document.getElementById('dmSaida').value || '',
+        observacao: document.getElementById('dmObs').value || ''
+    };
+
+    const seqErr = hasTimeSequenceError(values);
+    if (seqErr) {
+        document.getElementById('dmErrorMsg').textContent = `❌ ${seqErr}.`;
+        return;
+    }
+
+    const ok = await saveManagerRowToDb(empId, dateKey, values);
+    if (ok) {
+        delete draftRows[`${empId}_${dateKey}`];
+        closeDayIssueModal();
+        await renderManagementContent();
+    }
+};
+
+window.ignoreFromDayModal = async function () {
+    if (!dayModalContext) return;
+    const { empId, dateKey } = dayModalContext;
+    closeDayIssueModal();
+    await markDayChecked(empId, dateKey);
+};
+
+window.reopenFromDayModal = function () {
+    if (!dayModalContext) return;
+    const { empId, dateKey } = dayModalContext;
+    closeDayIssueModal();
+    unmarkDayChecked(empId, dateKey);
+};
+
+/* ---------- ABA 1: RESUMO GLOBAL DE PENDÊNCIAS ---------- */
 function renderPendingTab(analysis) {
     const { allIssues } = analysis;
     const catLabels = {
@@ -1987,7 +1866,7 @@ function renderPendingTab(analysis) {
             <button class="filter-pill ${pendingFilterCat === 'erro' ? 'active' : ''}" onclick="setPendingFilter('erro')">🔴 Erros/Incompletos (${errCount})</button>
             <button class="filter-pill ${pendingFilterCat === 'sem_registro' ? 'active' : ''}" onclick="setPendingFilter('sem_registro')">🟠 Sem registro (${missCount})</button>
             <button class="filter-pill ${pendingFilterCat === 'saldo_diferente' ? 'active' : ''}" onclick="setPendingFilter('saldo_diferente')">🟡 Saldo &gt; 30min (${diffCount})</button>
-            <button class="filter-pill ${pendingFilterCat === 'checked' ? 'active' : ''}" onclick="setPendingFilter('checked')">✅ Conferidos (${checkedCount})</button>
+            <button class="filter-pill ${pendingFilterCat === 'checked' ? 'active' : ''}" onclick="setPendingFilter('checked')">✅ Ignorados/OK (${checkedCount})</button>
             <select onchange="setPendingEmpFilter(this.value)">
                 <option value="all">Todos os funcionários</option>
                 ${empOptions}
@@ -2020,7 +1899,7 @@ function renderPendingTab(analysis) {
                             <span class="pending-emp">${escapeHtml(item.emp.nome)}</span>
                             <span class="pending-date">${dateBr}</span>
                             <span class="cat-tag ${item.checked ? 'conferido' : item.issue.category}">
-                                ${item.checked ? '✅ Conferido' : catLabels[item.issue.category]}
+                                ${item.checked ? '✅ Ignorado / OK' : catLabels[item.issue.category]}
                             </span>
                         </div>
                         <div class="pending-reason">${escapeHtml(item.issue.reason)}</div>
@@ -2028,13 +1907,8 @@ function renderPendingTab(analysis) {
                         <div class="pending-times">${timesStr} • Trab.: ${minutesToTime(item.worked)} • Saldo/HE: ${minutesToTime(item.balance)}</div>
                     </div>
                     <div class="pending-actions">
-                        <button class="btn-small" onclick="goToEmployeeDay(${empIdx}, '${item.dateKey}')">✏️ Corrigir na Folha</button>
-                        ${!item.checked && item.issue.category !== 'erro' ? `
-                            <button class="btn-small success" onclick="markDayChecked(${item.emp.id}, '${item.dateKey}')">✅ Conferido (Ignorar)</button>
-                        ` : ''}
-                        ${item.checked ? `
-                            <button class="btn-small secondary" onclick="unmarkDayChecked(${item.emp.id}, '${item.dateKey}')">↩ Reabrir</button>
-                        ` : ''}
+                        <button class="btn-small" onclick="openDayIssueModal(${item.emp.id}, '${item.dateKey}')">🔍 Corrigir / Ignorar</button>
+                        <button class="btn-small secondary" onclick="goToEmployeeDay(${empIdx}, '${item.dateKey}')">📄 Ver no Cartão</button>
                     </div>
                 </div>
             `;
@@ -2092,7 +1966,7 @@ function renderOverviewTab(analysis, year, month) {
                         ? `<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-weight:700;">${st.openIssuesCount} pend.</span>`
                         : `<span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:700;">OK</span>`}
                 </td>
-                <td><button class="btn-xs" onclick="switchTab(${i})">Abrir Folha</button></td>
+                <td><button class="btn-xs" onclick="switchTab(${i})">Abrir Cartão</button></td>
             </tr>
         `;
     }
@@ -2101,7 +1975,7 @@ function renderOverviewTab(analysis, year, month) {
         <div class="card-panel">
             <h3 style="margin-bottom:4px;">📊 Resumo da Equipe (${String(month).padStart(2, '0')}/${year})</h3>
             <p style="font-size:12px;color:#64748b;margin-bottom:10px;">
-                Escala 5x2: jornada base de <strong>8:24/dia</strong> (sem horário fixo de entrada/saída) · Domingos e Feriados trabalhados: <strong>em dobro (2×) em Hora Extra</strong> · Sem almoço automático.
+                Escala 5x2: jornada base de <strong>8:24/dia</strong> · Domingos e Feriados trabalhados: <strong>em dobro (2×) em Hora Extra</strong> · Sem almoço automático.
             </p>
             <div class="table-wrapper">
                 <table class="timesheet-table" style="min-width:740px;">
@@ -2126,7 +2000,7 @@ function renderOverviewTab(analysis, year, month) {
     `;
 }
 
-/* ---------- ABA 3+: FOLHA INDIVIDUAL COM SALVAMENTO MANUAL ---------- */
+/* ---------- ABA 3+: CARTÃO INDIVIDUAL DO FUNCIONÁRIO ---------- */
 async function renderEmployeeTab(idx, analysis, year, month) {
     const emp = employees[idx];
     if (!emp) return;
@@ -2145,9 +2019,16 @@ async function renderEmployeeTab(idx, analysis, year, month) {
         <div class="jornada-bar">
             <div>
                 <strong>👤 ${escapeHtml(emp.nome)}</strong> ·
-                Escala <strong>5x2</strong> · Meta diária: <strong>8:24</strong> (sem horário exato fixo) · 2 folgas na semana
+                Escala <strong>5x2</strong> · Meta diária: <strong>8:24</strong> · 2 folgas na semana
             </div>
-            <div style="font-size:11px;color:#1e40af;font-weight:600;">🔒 Alterações NÃO salvam sozinhas — clique em 💾 Salvar na linha</div>
+            <div style="font-size:11px;color:#1e40af;font-weight:600;">🔒 Clique em ⚠️ Resolver nos dias destacados ou em 💾 Salvar após editar</div>
+        </div>
+
+        <div class="sheet-legend">
+            <span class="legend-pill"><span class="legend-swatch" style="background:#fee2e2;border-color:#dc2626"></span> Erro / Batida incompleta</span>
+            <span class="legend-pill"><span class="legend-swatch" style="background:#ffedd5;border-color:#ea580c"></span> Dia sem registro</span>
+            <span class="legend-pill"><span class="legend-swatch" style="background:#fef3c7;border-color:#d97706"></span> Saldo &gt; 30min / Almoço / Dom-Fer</span>
+            <span class="legend-pill"><span class="legend-swatch" style="background:#f0fdf4;border-color:#16a34a"></span> Ignorado / OK</span>
         </div>
 
         <div class="unsaved-banner ${hasUnsavedDrafts() ? 'show' : ''}" id="unsavedBanner">
@@ -2160,7 +2041,7 @@ async function renderEmployeeTab(idx, analysis, year, month) {
 
         <div class="sheet-filters">
             <button class="filter-pill ${sheetFilterMode === 'all' ? 'active' : ''}" onclick="setSheetFilter('all')">Todos os dias (${st.days.length})</button>
-            <button class="filter-pill ${sheetFilterMode === 'pending' ? 'active' : ''}" onclick="setSheetFilter('pending')">⚠️ Só Pendências (${st.openIssuesCount})</button>
+            <button class="filter-pill ${sheetFilterMode === 'pending' ? 'active' : ''}" onclick="setSheetFilter('pending')">⚠️ Só Falhas (${st.openIssuesCount})</button>
             <button class="filter-pill ${sheetFilterMode === 'gestor' ? 'active' : ''}" onclick="setSheetFilter('gestor')">✏️ Alterados pelo Gestor</button>
         </div>
 
@@ -2169,7 +2050,7 @@ async function renderEmployeeTab(idx, analysis, year, month) {
                 <thead>
                     <tr>
                         <th>Data</th><th>Dia</th><th>Ent</th><th>Sai Alm</th><th>Vol Alm</th><th>Sai</th>
-                        <th>H.T.</th><th>Saldo / HE</th><th>Observação</th><th>Ações</th>
+                        <th>H.T.</th><th>Saldo / HE</th><th>Observação</th><th>Ações / Falha</th>
                     </tr>
                 </thead>
                 <tbody id="tbody-emp-${idx}">
@@ -2204,15 +2085,29 @@ function buildEmployeeRowHtml(idx, info) {
     };
 
     let rowClass = '';
-    if (currentVals.observacao === 'nao-trabalhava') rowClass = 'nao-trabalhava-row';
-    else if (isHoliday) rowClass = 'holiday-row';
-    else if (dow === 0) rowClass = 'sunday-row';
-    if (issue && !checked && issue.category === 'erro') rowClass += ' row-inconsistente';
+    if (issue) {
+        rowClass = checked ? 'row-issue-checked' : `row-issue-${issue.category}`;
+    } else if (currentVals.observacao === 'nao-trabalhava') {
+        rowClass = 'nao-trabalhava-row';
+    } else if (isHoliday) {
+        rowClass = 'holiday-row';
+    } else if (dow === 0) {
+        rowClass = 'sunday-row';
+    }
     if (draft) rowClass += ' row-dirty';
 
     const isNaoTrab = currentVals.observacao === 'nao-trabalhava';
     const hasSeqErr = Boolean(hasTimeSequenceError(currentVals));
     const lunchErr = Boolean((currentVals.saida_almoco && !currentVals.volta_almoco) || (!currentVals.saida_almoco && currentVals.volta_almoco));
+
+    let issueBtnHtml = '';
+    if (issue) {
+        if (checked) {
+            issueBtnHtml = `<button class="btn-resolve-issue btn-resolve-checked" onclick="openDayIssueModal(${emp.id}, '${dateKey}')" title="Clique para rever ou reabrir">✅ Ignorado</button>`;
+        } else {
+            issueBtnHtml = `<button class="btn-resolve-issue btn-resolve-${issue.category}" onclick="openDayIssueModal(${emp.id}, '${dateKey}')" title="${escapeHtml(issue.reason)}">⚠️ Resolver</button>`;
+        }
+    }
 
     return `
         <tr id="row-${idx}-${dateKey}" class="${rowClass}">
@@ -2229,7 +2124,6 @@ function buildEmployeeRowHtml(idx, info) {
             <td id="cell-bal-${idx}-${day}" class="${balance >= 0 ? 'positive' : 'negative'}" style="font-weight:700;">
                 ${minutesToTime(balance)}
                 ${isDoubleExtra ? '<span class="extra-2x-tag">2× Extra</span>' : ''}
-                ${issue && !checked && !isDoubleExtra ? `<span class="row-note" title="${escapeHtml(issue.reason)}">⚠️</span>` : ''}
             </td>
             <td>
                 <select id="obs-${idx}-${day}" class="obs-select" onchange="onRowEdit(${idx}, ${day})">
@@ -2246,6 +2140,7 @@ function buildEmployeeRowHtml(idx, info) {
             </td>
             <td>
                 <div style="display:flex;gap:4px;justify-content:center;align-items:center;">
+                    ${issueBtnHtml}
                     <button class="btn-save-row" onclick="saveRowManual(${idx}, ${day})" title="Salvar alterações desta linha">💾 Salvar</button>
                     <button class="btn-undo-row" onclick="undoRowDraft(${idx}, ${day})" title="Desfazer alterações">↩</button>
                     <button id="btn-nt-${idx}-${day}" class="btn-nao-trabalhava ${isNaoTrab ? 'active' : ''}" onclick="toggleNaoTrabalhavaDraft(${idx}, ${day})" title="Marcar Não Trabalhava (depois clique em Salvar)">✕</button>
@@ -2278,7 +2173,6 @@ window.setSheetFilter = function (mode) {
     renderManagementContent();
 };
 
-// Edição local — NÃO salva automaticamente, e atualiza bordas e preview em tempo real
 window.onRowEdit = function (idx, day) {
     const emp = employees[idx];
     const [year, month] = currentMonthYear.split('-').map(Number);
@@ -2320,7 +2214,6 @@ window.onRowEdit = function (idx, day) {
         rowEl?.classList.remove('row-dirty');
     }
 
-    // Atualiza bordas vermelhas imediatamente
     const hasSeqErr = Boolean(hasTimeSequenceError(draftObj));
     const lunchErr = Boolean((saida_almoco && !volta_almoco) || (!saida_almoco && volta_almoco));
     elEnt?.classList.toggle('time-input-error', hasSeqErr);
@@ -2328,7 +2221,6 @@ window.onRowEdit = function (idx, day) {
     elSa?.classList.toggle('time-input-error', lunchErr);
     elVa?.classList.toggle('time-input-error', lunchErr);
 
-    // Preview instantâneo de H.T. e Saldo na linha
     const { worked, missingLunch } = calculateWorked(entrada, saida_almoco, volta_almoco, saida);
     const { balance, isDoubleExtra } = calculateDayBalance(worked, dow, isHoliday, observacao, false);
 
@@ -2476,7 +2368,7 @@ async function validateAndPrint(empId, year, month, isTest, upToToday) {
         const todayKey = await getTodayKeyAsync();
         const analysis = collectMonthAnalysis(year, month, todayKey, upToToday);
         const st = analysis.byEmployee[empId];
-        const blocking = st.days.filter(d => d.issue && (d.issue.category === 'erro' || d.issue.category === 'sem_registro'));
+        const blocking = st.days.filter(d => d.issue && !d.checked && (d.issue.category === 'erro' || d.issue.category === 'sem_registro'));
 
         if (blocking.length > 0) {
             const html = blocking.map(d => {
@@ -2589,7 +2481,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
 }
 
 /* ============================================================
-   GERENCIAR FUNCIONÁRIOS (SEM HORÁRIO EXATO FIXO)
+   GERENCIAR FUNCIONÁRIOS, FERIADOS E LOGS
    ============================================================ */
 async function showEmployeeManager() {
     const allEmps = await loadAllEmployees();
@@ -2629,7 +2521,7 @@ function showAddEmployeeForm() {
         <div class="form-group"><label>CPF</label><input type="text" id="empCpf" placeholder="000.000.000-00"></div>
         <div class="form-group"><label>Senha (4 dígitos)</label><input type="password" id="empSenha" maxlength="4" placeholder="****"></div>
         <p style="font-size:12px;color:#64748b;text-align:left;margin-bottom:8px;">
-            Jornada padrão automática: Escala 5x2 (8:24 por dia útil).
+            Jornada padrão: Escala 5x2 (8:24 por dia útil).
         </p>
         <div class="modal-actions">
             <button onclick="saveNewEmployee()" class="success">Salvar</button>
@@ -2648,10 +2540,7 @@ async function saveNewEmployee() {
         return;
     }
 
-    const { error } = await sbClient.from('funcionarios').insert({
-        nome, cpf, senha, ativo: true
-    });
-
+    const { error } = await sbClient.from('funcionarios').insert({ nome, cpf, senha, ativo: true });
     if (error) {
         showMessage(`❌ Erro: ${escapeHtml(error.message)}`, 'Erro');
         return;
@@ -2857,6 +2746,7 @@ function bootstrapApp() {
 
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
+            closeDayIssueModal();
             closeEmployeeModal();
             closeFakeModal();
             closePrintPasswordModal();
