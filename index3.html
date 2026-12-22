@@ -49,7 +49,7 @@
         .server-ok { background: #dcfce7; color: #166534; }
         .server-local { background: #fef3c7; color: #92400e; }
 
-        /* BALÃO DE PENDÊNCIAS NO TOPO (SEM REVELAR DETALHES) */
+        /* BALÃO DE PENDÊNCIAS NO TOPO (SÓ QUANTIDADE, SEM REVELAR DETALHES) */
         .pending-balloon {
             display: none;
             align-items: center;
@@ -94,14 +94,8 @@
             font-size: 13px;
             font-weight: 800;
         }
-        .pending-balloon.no-pending .pending-count-pill {
-            background: #16a34a;
-        }
-        .pending-hint {
-            font-size: 11px;
-            font-weight: 600;
-            opacity: 0.8;
-        }
+        .pending-balloon.no-pending .pending-count-pill { background: #16a34a; }
+        .pending-hint { font-size: 11px; font-weight: 600; opacity: 0.8; }
 
         .info-message {
             padding: 9px 12px;
@@ -152,7 +146,7 @@
         .status-incomplete { background: #f59e0b; color: #111827; }
         .status-none { background: rgba(255, 255, 255, 0.25); color: #fff; }
 
-        /* BOTÕES GERAIS */
+        /* BOTÕES */
         button {
             background: #2563eb;
             color: white;
@@ -215,10 +209,10 @@
         .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
         .modal-actions button { width: 100%; }
 
-        /* ================= ÁREA DE GESTÃO PROFISSIONAL ================= */
+        /* ================= ÁREA DE GESTÃO ================= */
         .management-area {
             display: none;
-            max-width: 1280px;
+            max-width: 1340px;
             margin: 0 auto;
             background: #f8fafc;
             border-radius: 18px;
@@ -293,7 +287,7 @@
             line-height: 16px;
         }
 
-        /* ABAS DE NAVEGAÇÃO */
+        /* ABAS */
         .tabs {
             display: flex;
             flex-wrap: wrap;
@@ -326,7 +320,7 @@
         .tab.tab-pending .tab-badge { background: #dc2626; color: #fff; }
         .tab.tab-pending.active .tab-badge { background: #fff; color: #dc2626; }
 
-        /* PAINEL DE PENDÊNCIAS DO GESTOR */
+        /* PAINEL DE PENDÊNCIAS EXPLICATIVAS */
         .pending-filters {
             display: flex;
             gap: 8px;
@@ -348,11 +342,7 @@
             border: 1px solid #cbd5e1;
             cursor: pointer;
         }
-        .filter-pill.active {
-            background: #0f172a;
-            color: #fff;
-            border-color: #0f172a;
-        }
+        .filter-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
         .pending-filters select {
             margin-left: auto;
             padding: 6px 10px;
@@ -361,39 +351,39 @@
             font-size: 12px;
         }
 
-        .pending-list { display: flex; flex-direction: column; gap: 8px; }
+        .pending-list { display: flex; flex-direction: column; gap: 10px; }
         .pending-card {
             background: #fff;
             border: 1px solid #e2e8f0;
             border-left: 5px solid #dc2626;
-            border-radius: 10px;
-            padding: 10px 14px;
+            border-radius: 12px;
+            padding: 12px 14px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 14px;
             flex-wrap: wrap;
         }
         .pending-card.cat-erro { border-left-color: #dc2626; background: #fffafa; }
         .pending-card.cat-sem_registro { border-left-color: #ea580c; background: #fffaf5; }
         .pending-card.cat-saldo_diferente { border-left-color: #d97706; background: #fffdf5; }
-        .pending-card.is-checked { border-left-color: #16a34a; background: #f0fdf4; opacity: 0.85; }
+        .pending-card.is-checked { border-left-color: #16a34a; background: #f0fdf4; opacity: 0.88; }
 
-        .pending-main { flex: 1; min-width: 260px; }
+        .pending-main { flex: 1; min-width: 280px; }
         .pending-top {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
-        .pending-emp { font-weight: 800; font-size: 14px; color: #0f172a; }
+        .pending-emp { font-weight: 800; font-size: 14.5px; color: #0f172a; }
         .pending-date {
             font-size: 12px;
             font-weight: 700;
             background: #e2e8f0;
             color: #1e293b;
-            padding: 2px 7px;
+            padding: 2px 8px;
             border-radius: 6px;
         }
         .cat-tag {
@@ -407,15 +397,25 @@
         .cat-tag.saldo_diferente { background: #fef3c7; color: #92400e; }
         .cat-tag.conferido { background: #dcfce7; color: #166534; }
 
-        .pending-reason { font-size: 13px; color: #334155; font-weight: 600; margin-bottom: 4px; }
+        .pending-reason { font-size: 13px; color: #0f172a; font-weight: 700; margin-bottom: 5px; }
+        .pending-guidance {
+            font-size: 12px;
+            color: #334155;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
         .pending-times {
             font-size: 11.5px;
             color: #64748b;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         }
-        .pending-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .pending-actions { display: flex; flex-direction: column; gap: 6px; min-width: 155px; }
 
-        /* TABELA VISÃO GERAL E FOLHA */
+        /* FOLHA INDIVIDUAL & CONTROLE DE ALTERAÇÕES NÃO SALVAS */
         .card-panel {
             background: #fff;
             border: 1px solid #e2e8f0;
@@ -428,7 +428,7 @@
             border: 1px solid #bfdbfe;
             padding: 10px 12px;
             border-radius: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -436,6 +436,23 @@
             gap: 8px;
             font-size: 12px;
         }
+        .unsaved-banner {
+            display: none;
+            background: #fef3c7;
+            border: 1.5px solid #f59e0b;
+            color: #92400e;
+            padding: 9px 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .unsaved-banner.show { display: flex; }
+
         .sheet-filters {
             display: flex;
             gap: 6px;
@@ -446,7 +463,7 @@
 
         .summary-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
             gap: 8px;
             margin-bottom: 12px;
         }
@@ -475,7 +492,7 @@
             width: 100%;
             border-collapse: collapse;
             font-size: 11.5px;
-            min-width: 820px;
+            min-width: 920px;
         }
         .timesheet-table th {
             background: #f1f5f9;
@@ -492,16 +509,19 @@
             padding: 5px 4px;
             text-align: center;
         }
-        .timesheet-table tr:hover { background: #f8fafc; }
         .sunday-row { background-color: #fef2f2; }
         .saturday-row { background-color: #eff6ff; }
         .holiday-row { background-color: #fffbeb; }
-        .nao-trabalhava-row { background-color: #f1f5f9; opacity: 0.65; }
+        .nao-trabalhava-row { background-color: #f1f5f9; opacity: 0.68; }
         .row-inconsistente { background-color: #fef3c7 !important; }
-        .row-highlight { outline: 3px solid #2563eb; background-color: #dbeafe !important; }
+        .row-dirty {
+            background-color: #dbeafe !important;
+            outline: 2px solid #2563eb;
+        }
+        .row-highlight { outline: 3px solid #7c3aed; background-color: #ede9fe !important; }
 
         .time-input {
-            width: 84px;
+            width: 82px;
             text-align: center;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             padding: 4px;
@@ -517,38 +537,44 @@
             border-radius: 6px;
             border: 1px solid #cbd5e1;
             background: #fff;
-            min-width: 105px;
+            min-width: 108px;
         }
         .row-note { font-size: 9.5px; color: #b45309; font-weight: 700; display: block; margin-top: 2px; }
+        .extra-2x-tag { font-size: 9.5px; color: #7c3aed; font-weight: 700; display: block; margin-top: 2px; }
 
         .btn-nao-trabalhava {
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 0;
-            border: 1px solid #cbd5e1;
-            background: #f1f5f9;
-            color: #64748b;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            width: 24px; height: 24px; border-radius: 6px; font-size: 11px; font-weight: 700;
+            padding: 0; border: 1px solid #cbd5e1; background: #f1f5f9; color: #64748b;
+            display: inline-flex; align-items: center; justify-content: center;
         }
         .btn-nao-trabalhava.active { background: #dc2626; color: white; border-color: #b91c1c; }
         .btn-fill-std {
-            width: 24px;
-            height: 24px;
+            width: 24px; height: 24px; border-radius: 6px; font-size: 11px; padding: 0;
+            background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        .btn-save-row {
+            padding: 4px 8px;
             border-radius: 6px;
             font-size: 11px;
-            padding: 0;
-            background: #e0f2fe;
-            color: #0369a1;
-            border: 1px solid #bae6fd;
-            display: inline-flex;
+            font-weight: 700;
+            background: #16a34a;
+            color: #fff;
+            display: none;
             align-items: center;
-            justify-content: center;
+            gap: 3px;
         }
+        .row-dirty .btn-save-row { display: inline-flex; }
+        .btn-undo-row {
+            padding: 4px 7px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #64748b;
+            color: #fff;
+            display: none;
+        }
+        .row-dirty .btn-undo-row { display: inline-flex; }
 
         .print-btn-container {
             display: flex;
@@ -591,7 +617,7 @@
             background: #f8fafc;
             border-radius: 8px;
         }
-        .missing-day-item { padding: 4px 2px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
+        .missing-day-item { padding: 5px 2px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
 
         .test-result { margin: 12px 0; padding: 12px; border-radius: 10px; font-size: 12px; text-align: left; }
         .test-success { background: #dcfce7; color: #166534; }
@@ -703,14 +729,14 @@
             <div class="date-time" id="currentDateTime">Carregando horário...</div>
         </div>
 
-        <!-- BALÃO DISCRETO DE PENDÊNCIAS (SÓ QUANTIDADE) -->
+        <!-- BALÃO DISCRETO DE PENDÊNCIAS (APENAS QUANTIDADE) -->
         <div id="pendingBalloon" class="pending-balloon" onclick="showManagerModal()" title="Clique para entrar na Gestão e conferir">
             <div class="pending-balloon-left">
                 <span id="pendingBalloonIcon">⚠️</span>
                 <span id="pendingBalloonText">Pendências para o gestor conferir</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-                <span class="pending-hint">Área do Gestor</span>
+                <span class="pending-hint">Gestão</span>
                 <span class="pending-count-pill" id="pendingBalloonCount">0</span>
             </div>
         </div>
@@ -779,7 +805,7 @@
 </div>
 
 <div id="validationModal" class="modal">
-    <div class="modal-content" style="max-width:540px;">
+    <div class="modal-content" style="max-width:560px;">
         <h2>⚠️ Pendências Encontradas</h2>
         <p id="validationSubtitle" style="font-size:13px;color:#475569;margin-bottom:8px;">Corrija antes de imprimir a folha oficial:</p>
         <div id="missingDaysList" class="missing-days-list"></div>
@@ -838,14 +864,40 @@
 
 <script>
 /* ============================================================
-   VERSÃO E LIBERAÇÃO DO DISPOSITIVO
+   CONSTANTES E REGRAS DE JORNADA
    ============================================================ */
-const APP_VERSION = 'v3.0';
+const APP_VERSION = 'v3.1';
 const VERSION_KEY = 'mundoCarol_app_version';
 const DEVICE_PASSWORD = 'dan8301';
 const DEVICE_STORAGE_KEY = 'mundoCarol_device_unlocked';
 const CHECKED_STORAGE_KEY = 'mundoCarol_conferencias_v1';
 
+// Jornada diária: 8h24m = 504 minutos (Seg-Sex) | Sábado: 4h = 240 minutos
+const DAILY_BASE_SEG_SEX = 504; // 8:24
+const DAILY_BASE_SABADO = 240;  // 4:00
+
+const SB_URL = 'https://cwtinzjbjffilxuglufw.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3dGluempiamZmaWx4dWdsdWZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MDY1OTgsImV4cCI6MjA5NTk4MjU5OH0.zlPbCUYrEZm3vxxZEosDu5Ym-ljJIWHQjLroi44ZAkU';
+const sbClient = supabase.createClient(SB_URL, SB_KEY);
+
+let employees = [];
+let holidays = [];
+let recordsByEmp = {};
+let draftRows = {}; // Rascunhos pendentes de salvamento manual: { "empId_dateKey": { entrada, saida_almoco, volta_almoco, saida, observacao } }
+
+let activeTab = 'pending';
+let pendingFilterCat = 'all';
+let pendingFilterEmp = 'all';
+let sheetFilterMode = 'all';
+let currentMonthYear = '';
+let selectedEmployee = null;
+let pendingPrintData = null;
+let isClocking = false;
+let confirmTimer = null;
+
+/* ============================================================
+   SEGURANÇA E INICIALIZAÇÃO DE DISPOSITIVO
+   ============================================================ */
 function verificarVersao() {
     try {
         const versaoSalva = localStorage.getItem(VERSION_KEY);
@@ -886,26 +938,6 @@ function verifyDevicePassword() {
         setTimeout(() => err.classList.remove('show'), 3000);
     }
 }
-
-/* ============================================================
-   SUPABASE E ESTADO GLOBAL
-   ============================================================ */
-const SB_URL = 'https://cwtinzjbjffilxuglufw.supabase.co';
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3dGluempiamZmaWx4dWdsdWZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MDY1OTgsImV4cCI6MjA5NTk4MjU5OH0.zlPbCUYrEZm3vxxZEosDu5Ym-ljJIWHQjLroi44ZAkU';
-const sbClient = supabase.createClient(SB_URL, SB_KEY);
-
-let employees = [];
-let holidays = [];
-let recordsByEmp = {}; // Cache do mês atual carregado: { [empId]: { [dateKey]: record } }
-let activeTab = 'pending'; // 'pending' | 'overview' | index numérico
-let pendingFilterCat = 'all';
-let pendingFilterEmp = 'all';
-let sheetFilterMode = 'all'; // 'all' | 'pending' | 'gestor'
-let currentMonthYear = '';
-let selectedEmployee = null;
-let pendingPrintData = null;
-let isClocking = false;
-let confirmTimer = null;
 
 /* ============================================================
    UTILITÁRIOS DE TEMPO E FORMATAÇÃO
@@ -949,15 +981,16 @@ async function getServerTime() {
     return { date: new Date(), fromServer: false };
 }
 
+async function getTodayKeyAsync() {
+    const { date } = await getServerTime();
+    return toDateKey(date);
+}
+
 /* ============================================================
-   CONFERÊNCIAS DO GESTOR (PERSISTIDAS POR ASSINATURA DO DIA)
+   CONFERÊNCIAS DO GESTOR
    ============================================================ */
 function getCheckedMap() {
-    try {
-        return JSON.parse(localStorage.getItem(CHECKED_STORAGE_KEY) || '{}');
-    } catch (e) {
-        return {};
-    }
+    try { return JSON.parse(localStorage.getItem(CHECKED_STORAGE_KEY) || '{}'); } catch (e) { return {}; }
 }
 
 function getDaySignature(rec, obsVal) {
@@ -966,8 +999,7 @@ function getDaySignature(rec, obsVal) {
 
 function isDayChecked(empId, dateKey, rec, obsVal) {
     const map = getCheckedMap();
-    const key = `${empId}_${dateKey}`;
-    return map[key] === getDaySignature(rec, obsVal);
+    return map[`${empId}_${dateKey}`] === getDaySignature(rec, obsVal);
 }
 
 async function markDayChecked(empId, dateKey) {
@@ -994,9 +1026,9 @@ function unmarkDayChecked(empId, dateKey) {
 }
 
 /* ============================================================
-   MODAIS E MENSAGENS
+   MODAIS E AVISOS
    ============================================================ */
-function showMessage(msg, title = 'Aviso', autoCloseMs = 2200) {
+function showMessage(msg, title = 'Aviso', autoCloseMs = 2400) {
     const modal = document.getElementById('confirmationModal');
     document.getElementById('confirmationTitle').textContent = title;
     document.getElementById('confirmationMessage').innerHTML = msg;
@@ -1032,14 +1064,11 @@ function closeFakeModal() {
 }
 
 /* ============================================================
-   CARREGAMENTO DO SUPABASE
+   SUPABASE (LEITURA E ESCRITA)
    ============================================================ */
 async function loadEmployees() {
     const { data, error } = await sbClient.from('funcionarios').select('*').order('nome');
-    if (error) {
-        console.error('Erro ao carregar funcionários:', error);
-        return [];
-    }
+    if (error) return [];
     employees = (data || []).filter(e => e.ativo !== false);
     return employees;
 }
@@ -1051,15 +1080,11 @@ async function loadAllEmployees() {
 
 async function loadHolidays() {
     const { data, error } = await sbClient.from('feriados').select('*').order('data');
-    if (error) {
-        console.error('Erro ao carregar feriados:', error);
-        return [];
-    }
+    if (error) return [];
     holidays = data || [];
     return holidays;
 }
 
-// Carrega TODO o mês de TODOS os funcionários em 1 única consulta
 async function loadMonthAllRecords(year, month) {
     const lastDay = new Date(year, month, 0).getDate();
     const start = `${year}-${String(month).padStart(2, '0')}-01`;
@@ -1071,11 +1096,7 @@ async function loadMonthAllRecords(year, month) {
         .gte('data', start)
         .lte('data', end);
 
-    if (error) {
-        console.error('Erro ao carregar registros do mês:', error);
-        return {};
-    }
-
+    if (error) return {};
     const grouped = {};
     (data || []).forEach(r => {
         if (!grouped[r.funcionario_id]) grouped[r.funcionario_id] = {};
@@ -1116,7 +1137,8 @@ async function registrarLogGestor(funcionarioId, funcionarioNome, dataAlteracao,
     } catch (e) {}
 }
 
-async function saveRecord(empId, date, field, val, isManager) {
+// Salva uma única batida do funcionário na tela do relógio
+async function saveClockPunch(empId, date, field, val) {
     try {
         const { data: existingList, error: selectError } = await sbClient
             .from('registros_ponto')
@@ -1124,75 +1146,113 @@ async function saveRecord(empId, date, field, val, isManager) {
             .eq('funcionario_id', empId)
             .eq('data', date)
             .order('id', { ascending: true });
-
         if (selectError) throw selectError;
-        const existing = (existingList && existingList.length > 0) ? existingList[0] : null;
-        const valorAntigo = existing ? (existing[field] || null) : null;
-        const novoValor = val || null;
 
-        if (existing && valorAntigo === novoValor) return true;
-
-        let savedRow = null;
+        const existing = existingList && existingList[0] ? existingList[0] : null;
         if (existing) {
-            const updateData = {
-                [field]: novoValor,
-                marcado_por: isManager ? 'gestor' : 'funcionario',
-                manager_intervention: Boolean(isManager || existing.manager_intervention)
-            };
-            const { data: updated, error: updateError } = await sbClient
+            const { data: updated, error: updErr } = await sbClient
                 .from('registros_ponto')
-                .update(updateData)
+                .update({ [field]: val, marcado_por: 'funcionario' })
                 .eq('id', existing.id)
                 .select()
                 .single();
-            if (updateError) throw updateError;
-            savedRow = updated;
+            if (updErr) throw updErr;
+            if (!recordsByEmp[empId]) recordsByEmp[empId] = {};
+            recordsByEmp[empId][date] = updated;
         } else {
-            const insertData = {
-                funcionario_id: empId,
-                data: date,
-                entrada: null,
-                saida_almoco: null,
-                volta_almoco: null,
-                saida: null,
-                observacao: null,
-                marcado_por: isManager ? 'gestor' : 'funcionario',
-                manager_intervention: Boolean(isManager)
-            };
-            insertData[field] = novoValor;
-            const { data: inserted, error: insertError } = await sbClient
+            const { data: inserted, error: insErr } = await sbClient
                 .from('registros_ponto')
-                .insert(insertData)
+                .insert({
+                    funcionario_id: empId,
+                    data: date,
+                    [field]: val,
+                    marcado_por: 'funcionario',
+                    manager_intervention: false
+                })
                 .select()
                 .single();
-            if (insertError) throw insertError;
+            if (insErr) throw insErr;
+            if (!recordsByEmp[empId]) recordsByEmp[empId] = {};
+            recordsByEmp[empId][date] = inserted;
+        }
+        return true;
+    } catch (err) {
+        showMessage(`❌ Erro ao registrar ponto: ${escapeHtml(err.message)}`, 'Erro', 3500);
+        return false;
+    }
+}
+
+// Salva a linha inteira manualmente quando o gestor clica em "Salvar"
+async function saveManagerRowToDb(empId, dateKey, newValues) {
+    try {
+        const { data: existingList, error: selectError } = await sbClient
+            .from('registros_ponto')
+            .select('*')
+            .eq('funcionario_id', empId)
+            .eq('data', dateKey)
+            .order('id', { ascending: true });
+        if (selectError) throw selectError;
+
+        const existing = existingList && existingList[0] ? existingList[0] : null;
+        const fields = ['entrada', 'saida_almoco', 'volta_almoco', 'saida', 'observacao'];
+        const payload = {
+            entrada: newValues.entrada || null,
+            saida_almoco: newValues.saida_almoco || null,
+            volta_almoco: newValues.volta_almoco || null,
+            saida: newValues.saida || null,
+            observacao: newValues.observacao || null,
+            marcado_por: 'gestor',
+            manager_intervention: true
+        };
+
+        let savedRow = null;
+        if (existing) {
+            const { data: updated, error: updErr } = await sbClient
+                .from('registros_ponto')
+                .update(payload)
+                .eq('id', existing.id)
+                .select()
+                .single();
+            if (updErr) throw updErr;
+            savedRow = updated;
+        } else {
+            const { data: inserted, error: insErr } = await sbClient
+                .from('registros_ponto')
+                .insert(Object.assign({ funcionario_id: empId, data: dateKey }, payload))
+                .select()
+                .single();
+            if (insErr) throw insErr;
             savedRow = inserted;
         }
 
         if (!recordsByEmp[empId]) recordsByEmp[empId] = {};
-        recordsByEmp[empId][date] = savedRow;
+        recordsByEmp[empId][dateKey] = savedRow;
 
-        if (isManager && valorAntigo !== novoValor) {
-            const funcionario = employees.find(e => e.id == empId);
-            const nomeCampo = {
-                entrada: 'Entrada',
-                saida_almoco: 'Saída Almoço',
-                volta_almoco: 'Volta Almoço',
-                saida: 'Saída',
-                observacao: 'Observação'
-            }[field] || field;
-            await registrarLogGestor(empId, funcionario?.nome || 'Funcionário', date, nomeCampo, valorAntigo, novoValor);
+        // Registra logs apenas dos campos realmente alterados
+        const emp = employees.find(e => e.id == empId);
+        const labels = {
+            entrada: 'Entrada',
+            saida_almoco: 'Saída Almoço',
+            volta_almoco: 'Volta Almoço',
+            saida: 'Saída',
+            observacao: 'Observação'
+        };
+        for (const f of fields) {
+            const oldV = existing ? (existing[f] || null) : null;
+            const newV = payload[f];
+            if (oldV !== newV) {
+                await registrarLogGestor(empId, emp?.nome || 'Funcionário', dateKey, labels[f], oldV, newV);
+            }
         }
         return true;
-    } catch (error) {
-        console.error('Erro ao salvar registro:', error);
-        showMessage(`❌ Erro ao salvar: ${escapeHtml(error.message)}`, 'Erro', 3500);
+    } catch (err) {
+        showMessage(`❌ Erro ao salvar linha: ${escapeHtml(err.message)}`, 'Erro', 3500);
         return false;
     }
 }
 
 /* ============================================================
-   REGRAS DE CÁLCULO E ANÁLISE DE PENDÊNCIAS
+   REGRAS DE CÁLCULO (SEM ALMOÇO AUTO, 8:24/DIA, DOM/FER EM DOBRO)
    ============================================================ */
 function resolveEffectiveObs(rec, dow, isHoliday) {
     const temHorario = Boolean(rec.entrada || rec.saida_almoco || rec.volta_almoco || rec.saida);
@@ -1203,13 +1263,13 @@ function resolveEffectiveObs(rec, dow, isHoliday) {
 }
 
 function calculateWorked(ent, sAlm, vAlm, sai) {
-    if (!ent || !sai) return { worked: 0, autoLunchDeducted: false, lunchMinutes: 0 };
+    if (!ent || !sai) return { worked: 0, lunchMinutes: 0, missingLunch: false };
+
     let eMin = timeToMinutes(ent);
     let sMin = timeToMinutes(sai);
     if (sMin < eMin) sMin += 1440;
 
     let worked = sMin - eMin;
-    let autoLunchDeducted = false;
     let lunchMinutes = 0;
 
     if (sAlm && vAlm) {
@@ -1218,57 +1278,64 @@ function calculateWorked(ent, sAlm, vAlm, sai) {
         if (inMin < outMin) inMin += 1440;
         lunchMinutes = Math.max(0, inMin - outMin);
         worked -= lunchMinutes;
-    } else if (worked > 360) {
-        worked -= 60;
-        autoLunchDeducted = true;
     }
 
-    return { worked: Math.max(0, worked), autoLunchDeducted, lunchMinutes };
+    const missingLunch = (!sAlm && !vAlm && worked > 360);
+    return { worked: Math.max(0, worked), lunchMinutes, missingLunch };
 }
 
 function calculateDayBalance(worked, dow, isHoliday, obs, skipBalanceForUnclosedDay = false) {
     const noPenaltyObs = ['nao-trabalhava', 'falta', 'folga', 'atestado', 'ferias'];
-    if (noPenaltyObs.includes(obs)) return { balance: 0, bank: 0, extra: 0 };
-    if (skipBalanceForUnclosedDay && worked === 0) return { balance: 0, bank: 0, extra: 0 };
+    if (noPenaltyObs.includes(obs)) {
+        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
+    }
+    if (skipBalanceForUnclosedDay && worked === 0) {
+        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
+    }
 
-    // Domingo trabalhado = 100% Hora Extra
+    // Domingo trabalhado: em dobro (2x), sempre como Hora Extra
     if (dow === 0) {
-        if (worked > 0) return { balance: worked, bank: 0, extra: worked };
-        return { balance: 0, bank: 0, extra: 0 };
+        if (worked > 0) {
+            const doubleExtra = worked * 2;
+            return { balance: doubleExtra, bank: 0, extra: doubleExtra, isDoubleExtra: true };
+        }
+        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
     }
 
-    // Feriado
+    // Feriado trabalhado: em dobro (2x), sempre como Hora Extra
     if (isHoliday) {
-        if (obs === 'feriado-descanso' || worked === 0) return { balance: 0, bank: 0, extra: 0 };
-        const diff = worked - 480;
-        if (diff <= 0) return { balance: 0, bank: 0, extra: 0 };
-        const bank = Math.min(diff, 120);
-        const extra = Math.max(0, diff - 120);
-        return { balance: diff, bank, extra };
+        if (obs === 'feriado-descanso' || worked === 0) {
+            return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
+        }
+        const doubleExtra = worked * 2;
+        return { balance: doubleExtra, bank: 0, extra: doubleExtra, isDoubleExtra: true };
     }
 
-    // Sábado (4h) e Seg-Sex (8h)
-    const baseHour = (dow === 6) ? 240 : 480;
-    const diff = worked - baseHour;
+    // Dias úteis: Seg-Sex 8:24 (504 min) | Sábado 4:00 (240 min)
+    // Extrapolou -> saldo positivo | Faltou -> saldo negativo
+    const baseMinutes = (dow === 6) ? DAILY_BASE_SABADO : DAILY_BASE_SEG_SEX;
+    const diff = worked - baseMinutes;
+
     if (diff > 0) {
+        // Até 2h (120 min) vai para Banco de Horas; acima disso vai para Hora Extra
         const bank = Math.min(diff, 120);
         const extra = Math.max(0, diff - 120);
-        return { balance: diff, bank, extra };
+        return { balance: diff, bank, extra, isDoubleExtra: false };
     }
-    return { balance: diff, bank: diff, extra: 0 };
+
+    return { balance: diff, bank: diff, extra: 0, isDoubleExtra: false };
 }
 
 function hasTimeSequenceError(rec) {
-    const { entrada, saida_almoco, volta_almoco, saida } = rec;
-    const e = entrada ? timeToMinutes(entrada) : null;
-    const sa = saida_almoco ? timeToMinutes(saida_almoco) : null;
-    const va = volta_almoco ? timeToMinutes(volta_almoco) : null;
-    const s = saida ? timeToMinutes(saida) : null;
+    const e = rec.entrada ? timeToMinutes(rec.entrada) : null;
+    const sa = rec.saida_almoco ? timeToMinutes(rec.saida_almoco) : null;
+    const va = rec.volta_almoco ? timeToMinutes(rec.volta_almoco) : null;
+    const s = rec.saida ? timeToMinutes(rec.saida) : null;
 
-    if (e !== null && sa !== null && sa < e) return 'Saída almoço anterior à entrada';
-    if (sa !== null && va !== null && va < sa) return 'Volta almoço anterior à saída almoço';
-    if (va !== null && s !== null && s < va) return 'Saída anterior à volta almoço';
-    if (e !== null && s !== null && s < e) return 'Saída anterior à entrada';
+    if (e !== null && sa !== null && sa < e) return 'Saída do almoço está antes da Entrada';
+    if (sa !== null && va !== null && va < sa) return 'Volta do almoço está antes da Saída do almoço';
+    if (va !== null && s !== null && s < va) return 'Saída final está antes da Volta do almoço';
+    if (e !== null && s !== null && s < e) return 'Saída final está antes da Entrada';
     return null;
 }
 
@@ -1286,47 +1353,83 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
     const temSaida = Boolean(rec.saida);
     const temQualquerHorario = temEntrada || temSaidaAlm || temVoltaAlm || temSaida;
 
-    const { worked, autoLunchDeducted, lunchMinutes } = calculateWorked(rec.entrada, rec.saida_almoco, rec.volta_almoco, rec.saida);
+    const { worked, lunchMinutes, missingLunch } = calculateWorked(rec.entrada, rec.saida_almoco, rec.volta_almoco, rec.saida);
     const skipBalance = isFuture || (isToday && !temSaida);
-    const { balance, bank, extra } = calculateDayBalance(worked, dow, isHoliday, obsVal, skipBalance);
+    const { balance, bank, extra, isDoubleExtra } = calculateDayBalance(worked, dow, isHoliday, obsVal, skipBalance);
 
     const obsJustificadas = ['nao-trabalhava', 'folga', 'falta', 'atestado', 'ferias', 'feriado-descanso'];
-    let issue = null; // { category, reason, severity }
+    let issue = null; // { category, reason, guidance }
 
     if (!isFuture && !obsJustificadas.includes(obsVal)) {
         const seqErr = hasTimeSequenceError(rec);
         if (seqErr) {
-            issue = { category: 'erro', reason: `Horário incorreto: ${seqErr}` };
-        } else if ((temSaidaAlm && !temVoltaAlm) || (!temSaidaAlm && temVoltaAlm)) {
+            issue = {
+                category: 'erro',
+                reason: `Horários fora de ordem: ${seqErr}.`,
+                guidance: 'O que fazer: Clique em "Corrigir na Folha", ajuste os horários na ordem certa e clique em Salvar.'
+            };
+        } else if (temSaidaAlm && !temVoltaAlm) {
             if (!isToday || temSaida) {
                 issue = {
                     category: 'erro',
-                    reason: temSaidaAlm ? 'Saída de almoço marcada sem volta do almoço' : 'Volta do almoço marcada sem saída de almoço'
+                    reason: `Registrou Saída para Almoço (${rec.saida_almoco}), mas não registrou Volta do Almoço.`,
+                    guidance: 'O que fazer: Verifique o horário que voltou e preencha a Volta do Almoço (ou apague a Saída Almoço se não houve intervalo).'
                 };
             }
+        } else if (!temSaidaAlm && temVoltaAlm) {
+            issue = {
+                category: 'erro',
+                reason: `Registrou Volta do Almoço (${rec.volta_almoco}), mas falta a Saída para Almoço.`,
+                guidance: 'O que fazer: Preencha a Saída para Almoço ou apague a Volta do Almoço se não houve intervalo.'
+            };
         } else if (!isToday && temQualquerHorario && (!temEntrada || !temSaida)) {
             issue = {
                 category: 'erro',
-                reason: !temEntrada ? 'Falta marcar Entrada' : 'Falta marcar Saída do expediente'
+                reason: !temEntrada
+                    ? 'Há marcações no dia, mas faltou bater a Entrada.'
+                    : `Bateu Entrada (${rec.entrada}), mas esqueceu de bater a Saída final.`,
+                guidance: 'O que fazer: Confirme com o funcionário o horário faltante, preencha na folha e clique em Salvar.'
             };
         } else if (!isToday && !temQualquerHorario && dow !== 0 && !isHoliday) {
             issue = {
                 category: 'sem_registro',
-                reason: 'Esqueceu de bater o ponto (dia útil sem registro e sem justificativa)'
+                reason: 'Dia útil sem nenhuma batida de ponto e sem justificativa lançada.',
+                guidance: 'O que fazer: Se trabalhou, lance os horários (ou use ⚡). Se não trabalhou, selecione Folga, Falta, Atestado, Férias ou Não Trabalhava e clique em Salvar.'
             };
         } else if (!isToday && temEntrada && temSaida) {
-            // Checagens de desvio / almoço incomum / hora extra / atraso
             if (worked > 840) {
-                issue = { category: 'erro', reason: `Jornada muito longa (${minutesToTime(worked)}) — conferir horários` };
-            } else if (temSaidaAlm && temVoltaAlm && (lunchMinutes < 20 || lunchMinutes > 150)) {
-                issue = { category: 'saldo_diferente', reason: `Intervalo de almoço incomum (${lunchMinutes} min) | Saldo: ${minutesToTime(balance)}` };
+                issue = {
+                    category: 'erro',
+                    reason: `Jornada muito alta (${minutesToTime(worked)} trabalhadas) — possível erro de digitação ou batida esquecida.`,
+                    guidance: 'O que fazer: Confira se o horário de Saída ou Volta do Almoço está correto.'
+                };
+            } else if (missingLunch) {
+                issue = {
+                    category: 'saldo_diferente',
+                    reason: `Trabalhou ${minutesToTime(worked)} (> 6h) sem batida de almoço. Não foi feito desconto automático de intervalo.`,
+                    guidance: `O que fazer: Se fez almoço, lance Saída e Volta do Almoço. Se realmente trabalhou direto sem intervalo, clique em "Conferido" para ignorar este aviso. (Saldo atual: ${minutesToTime(balance)})`
+                };
+            } else if (temSaidaAlm && temVoltaAlm && (lunchMinutes < 25 || lunchMinutes > 150)) {
+                issue = {
+                    category: 'saldo_diferente',
+                    reason: `Intervalo de almoço incomum (${lunchMinutes} min). Saldo do dia: ${minutesToTime(balance)}.`,
+                    guidance: 'O que fazer: Confira se o intervalo foi realmente esse. Se estiver certo, clique em "Conferido" para dispensar.'
+                };
             } else if (dow === 0 || isHoliday) {
-                issue = { category: 'saldo_diferente', reason: `${dow === 0 ? 'Domingo' : 'Feriado'} trabalhado (${minutesToTime(worked)} trab. / Saldo ${minutesToTime(balance)})` };
-            } else if (autoLunchDeducted) {
-                issue = { category: 'saldo_diferente', reason: `Sem batida de almoço (descontado 1h auto.) | Saldo: ${minutesToTime(balance)}` };
-            } else if (Math.abs(balance) > 10) {
-                const sinal = balance > 0 ? `+${minutesToTime(balance)} acima` : `${minutesToTime(balance)} abaixo`;
-                issue = { category: 'saldo_diferente', reason: `Saldo diferente do normal (${sinal} da jornada)` };
+                const tipoDia = dow === 0 ? 'Domingo' : 'Feriado';
+                issue = {
+                    category: 'saldo_diferente',
+                    reason: `Trabalho em ${tipoDia}: ${minutesToTime(worked)} trabalhadas, contando em dobro = ${minutesToTime(extra)} de Hora Extra.`,
+                    guidance: 'O que fazer: Confira se os horários estão certos. Se estiver tudo OK para pagar em dobro, clique em "Conferido".'
+                };
+            } else if (balance !== 0) {
+                const baseTxt = dow === 6 ? '4:00' : '8:24';
+                const diffTxt = balance > 0 ? `+${minutesToTime(balance)} acima` : `${minutesToTime(balance)} abaixo`;
+                issue = {
+                    category: 'saldo_diferente',
+                    reason: `Saldo diferente da jornada padrão (${baseTxt}): trabalhou ${minutesToTime(worked)} (${diffTxt}).`,
+                    guidance: 'O que fazer: Se o funcionário realmente entrou/saiu nesse horário, clique em "Conferido" para confirmar o saldo. Se foi esquecimento, clique em "Corrigir na Folha".'
+                };
             }
         }
     }
@@ -1335,8 +1438,8 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
 
     return {
         emp, dateKey, day, dow, isHoliday, obsVal, rec,
-        worked, autoLunchDeducted, lunchMinutes,
-        balance, bank, extra,
+        worked, lunchMinutes, missingLunch,
+        balance, bank, extra, isDoubleExtra,
         isFuture, isToday,
         issue, checked
     };
@@ -1398,7 +1501,7 @@ function collectMonthAnalysis(year, month, todayKey, upToTodayOnly = false) {
 }
 
 /* ============================================================
-   TELA INICIAL DO PONTO
+   TELA PRINCIPAL (BATER PONTO)
    ============================================================ */
 async function renderEmployeeGrid() {
     const grid = document.getElementById('employeeGrid');
@@ -1411,7 +1514,6 @@ async function renderEmployeeGrid() {
 
     await Promise.all([loadEmployees(), loadHolidays(), loadMonthAllRecords(year, month)]);
 
-    // Atualiza relógio
     const dateElem = document.getElementById('currentDateTime');
     if (dateElem) {
         const badge = fromServer
@@ -1420,7 +1522,7 @@ async function renderEmployeeGrid() {
         dateElem.innerHTML = `${now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}${badge}`;
     }
 
-    // Atualiza balão discreto de pendências (apenas quantidade)
+    // Balão de pendências (somente a quantidade, sem detalhes)
     const { allIssues } = collectMonthAnalysis(year, month, todayKey);
     const openPending = allIssues.filter(i => !i.checked).length;
     const balloon = document.getElementById('pendingBalloon');
@@ -1440,21 +1542,24 @@ async function renderEmployeeGrid() {
         balloonCount.textContent = '0';
     }
 
-    // Info do dia
     const dow = now.getDay();
     const isHoliday = holidays.some(h => h.data === todayKey);
     const dayTypeInfo = document.getElementById('dayTypeInfo');
     dayTypeInfo.style.display = 'block';
     if (dow === 0) {
-        dayTypeInfo.innerHTML = '📅 <strong>Domingo:</strong> Dia de descanso (caso trabalhe, conta 100% hora extra).';
+        dayTypeInfo.innerHTML = '📅 <strong>Domingo:</strong> Descanso semanal. Se trabalhar, conta em dobro como Hora Extra.';
         dayTypeInfo.style.background = '#fef2f2';
         dayTypeInfo.style.color = '#991b1b';
-    } else if (isHoliday || dow === 6) {
-        dayTypeInfo.innerHTML = '📌 <strong>Dia Especial:</strong> Sábado base 4h · Feriado base 8h (só conta excedente).';
+    } else if (isHoliday) {
+        dayTypeInfo.innerHTML = '🎉 <strong>Feriado:</strong> Descanso. Se trabalhar, conta em dobro como Hora Extra.';
         dayTypeInfo.style.background = '#fffbeb';
         dayTypeInfo.style.color = '#92400e';
+    } else if (dow === 6) {
+        dayTypeInfo.innerHTML = '📌 <strong>Sábado:</strong> Jornada de 4:00 · Registre suas batidas normalmente.';
+        dayTypeInfo.style.background = '#eff6ff';
+        dayTypeInfo.style.color = '#1e40af';
     } else {
-        dayTypeInfo.innerHTML = '📌 <strong>Dia útil normal:</strong> Entrada → Saída Almoço → Volta Almoço → Saída';
+        dayTypeInfo.innerHTML = '📌 <strong>Dia útil (8:24):</strong> Entrada → Saída Almoço → Volta Almoço → Saída';
         dayTypeInfo.style.background = '#eff6ff';
         dayTypeInfo.style.color = '#1e40af';
     }
@@ -1466,8 +1571,8 @@ async function renderEmployeeGrid() {
         const nome = emp.nome.split(' ')[0];
 
         let status = '', sClass = '';
-        if (dow === 0 && !today.entrada) {
-            status = '✅ Domingo';
+        if ((dow === 0 || isHoliday) && !today.entrada) {
+            status = dow === 0 ? '✅ Domingo' : '✅ Feriado';
             sClass = 'status-complete';
         } else if (today.entrada && today.saida_almoco && today.volta_almoco && today.saida) {
             status = '✅ Completo';
@@ -1550,7 +1655,7 @@ async function markClock(employee) {
         return;
     }
 
-    const ok = await saveRecord(employee.id, dateKey, field, now, false);
+    const ok = await saveClockPunch(employee.id, dateKey, field, now);
     if (ok) {
         showMessage(`✅ <strong>${name}</strong> registrada às <strong>${now}</strong>!`, 'Ponto Registrado');
         await renderEmployeeGrid();
@@ -1558,8 +1663,17 @@ async function markClock(employee) {
 }
 
 /* ============================================================
-   ACESSO E NAVEGAÇÃO DA GESTÃO
+   GESTÃO (NAVEGAÇÃO E PROTEÇÃO CONTRA SAÍDA SEM SALVAR)
    ============================================================ */
+function hasUnsavedDrafts() {
+    return Object.keys(draftRows).length > 0;
+}
+
+function confirmDiscardDraftsIfAny() {
+    if (!hasUnsavedDrafts()) return true;
+    return confirm(`Você tem ${Object.keys(draftRows).length} linha(s) editada(s) e NÃO salva(s). Deseja sair sem salvar?`);
+}
+
 function showManagerModal() {
     document.getElementById('fakeManagerModal').style.display = 'flex';
     document.getElementById('managerPassword').value = '';
@@ -1590,6 +1704,7 @@ async function openManagementArea() {
         currentMonthYear = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     }
     document.getElementById('monthYear').value = currentMonthYear;
+    draftRows = {};
     activeTab = 'pending';
 
     await refreshManagementData();
@@ -1597,25 +1712,20 @@ async function openManagementArea() {
 
 async function refreshManagementData() {
     const [year, month] = currentMonthYear.split('-').map(Number);
+    draftRows = {};
     await Promise.all([loadEmployees(), loadHolidays(), loadMonthAllRecords(year, month)]);
     renderHolidayList();
     renderManagementContent();
 }
 
 function backToClock() {
+    if (!confirmDiscardDraftsIfAny()) return;
+    draftRows = {};
     document.getElementById('managementArea').style.display = 'none';
     document.getElementById('clockScreen').style.display = 'block';
     renderEmployeeGrid();
 }
 
-async function getTodayKeyAsync() {
-    const { date } = await getServerTime();
-    return toDateKey(date);
-}
-
-/* ============================================================
-   RENDERIZAÇÃO DA GESTÃO (ABAS, PENDÊNCIAS, VISÃO GERAL, FOLHA)
-   ============================================================ */
 async function renderManagementContent() {
     const [year, month] = currentMonthYear.split('-').map(Number);
     const todayKey = await getTodayKeyAsync();
@@ -1660,17 +1770,19 @@ function renderTabs(analysis, openTotal) {
 }
 
 window.switchTab = function (tab) {
+    if (tab !== activeTab && !confirmDiscardDraftsIfAny()) return;
+    draftRows = {};
     activeTab = tab;
     renderManagementContent();
 };
 
-/* ---------- ABA 1: LISTA DE PENDÊNCIAS DO GESTOR ---------- */
+/* ---------- ABA 1: PENDÊNCIAS COM EXPLICAÇÃO ---------- */
 function renderPendingTab(analysis) {
     const { allIssues } = analysis;
     const catLabels = {
         erro: 'Erro / Incompleto',
         sem_registro: 'Esqueceu de bater',
-        saldo_diferente: 'Saldo diferente'
+        saldo_diferente: 'Saldo / Conferência'
     };
 
     const openCount = allIssues.filter(i => !i.checked).length;
@@ -1686,7 +1798,6 @@ function renderPendingTab(analysis) {
         return !item.checked && item.issue.category === pendingFilterCat;
     });
 
-    // Ordena erros primeiro, depois sem registro, depois saldo diferente, mais recente primeiro
     const priority = { erro: 0, sem_registro: 1, saldo_diferente: 2 };
     filtered.sort((a, b) => {
         const pa = priority[a.issue.category] ?? 9;
@@ -1704,7 +1815,7 @@ function renderPendingTab(analysis) {
             <button class="filter-pill ${pendingFilterCat === 'all' ? 'active' : ''}" onclick="setPendingFilter('all')">Em aberto (${openCount})</button>
             <button class="filter-pill ${pendingFilterCat === 'erro' ? 'active' : ''}" onclick="setPendingFilter('erro')">🔴 Erros/Incompletos (${errCount})</button>
             <button class="filter-pill ${pendingFilterCat === 'sem_registro' ? 'active' : ''}" onclick="setPendingFilter('sem_registro')">🟠 Sem registro (${missCount})</button>
-            <button class="filter-pill ${pendingFilterCat === 'saldo_diferente' ? 'active' : ''}" onclick="setPendingFilter('saldo_diferente')">🟡 Saldo diferente (${diffCount})</button>
+            <button class="filter-pill ${pendingFilterCat === 'saldo_diferente' ? 'active' : ''}" onclick="setPendingFilter('saldo_diferente')">🟡 Saldo/Conferência (${diffCount})</button>
             <button class="filter-pill ${pendingFilterCat === 'checked' ? 'active' : ''}" onclick="setPendingFilter('checked')">✅ Conferidos (${checkedCount})</button>
             <select onchange="setPendingEmpFilter(this.value)">
                 <option value="all">Todos os funcionários</option>
@@ -1718,7 +1829,7 @@ function renderPendingTab(analysis) {
             <div class="card-panel" style="text-align:center;padding:30px;">
                 <div style="font-size:32px;">✅</div>
                 <h3 style="margin:8px 0 4px;">Nenhuma pendência neste filtro</h3>
-                <p style="color:#64748b;font-size:13px;">Tudo conferido por aqui.</p>
+                <p style="color:#64748b;font-size:13px;">Todos os tópicos foram corrigidos ou conferidos.</p>
             </div>`;
     } else {
         html += `<div class="pending-list">`;
@@ -1740,15 +1851,16 @@ function renderPendingTab(analysis) {
                             </span>
                         </div>
                         <div class="pending-reason">${escapeHtml(item.issue.reason)}</div>
-                        <div class="pending-times">${timesStr} • H.T.: ${minutesToTime(item.worked)} • Saldo: ${minutesToTime(item.balance)}</div>
+                        <div class="pending-guidance">💡 ${escapeHtml(item.issue.guidance)}</div>
+                        <div class="pending-times">${timesStr} • Trab.: ${minutesToTime(item.worked)} • Saldo/Extra: ${minutesToTime(item.balance)}</div>
                     </div>
                     <div class="pending-actions">
-                        <button class="btn-small" onclick="goToEmployeeDay(${empIdx}, '${item.dateKey}')">✏️ Corrigir / Abrir</button>
+                        <button class="btn-small" onclick="goToEmployeeDay(${empIdx}, '${item.dateKey}')">✏️ Corrigir na Folha</button>
                         ${!item.checked && item.issue.category !== 'erro' ? `
-                            <button class="btn-small success" onclick="markDayChecked(${item.emp.id}, '${item.dateKey}')">✅ Conferido</button>
+                            <button class="btn-small success" onclick="markDayChecked(${item.emp.id}, '${item.dateKey}')">✅ Conferido (Ignorar)</button>
                         ` : ''}
                         ${item.checked ? `
-                            <button class="btn-small secondary" onclick="unmarkDayChecked(${item.emp.id}, '${item.dateKey}')">↩ Reabrir</button>
+                            <button class="btn-small secondary" onclick="unmarkDayChecked(${item.emp.id}, '${item.dateKey}')">↩ Reabrir pendência</button>
                         ` : ''}
                     </div>
                 </div>
@@ -1773,6 +1885,7 @@ window.setPendingEmpFilter = function (empId) {
 window.goToEmployeeDay = async function (empIdx, dateKey) {
     if (empIdx < 0) return;
     sheetFilterMode = 'all';
+    draftRows = {};
     activeTab = empIdx;
     await renderManagementContent();
     setTimeout(() => {
@@ -1780,12 +1893,12 @@ window.goToEmployeeDay = async function (empIdx, dateKey) {
         if (rowEl) {
             rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             rowEl.classList.add('row-highlight');
-            setTimeout(() => rowEl.classList.remove('row-highlight'), 2500);
+            setTimeout(() => rowEl.classList.remove('row-highlight'), 2800);
         }
     }, 80);
 };
 
-/* ---------- ABA 2: VISÃO GERAL DA EQUIPE ---------- */
+/* ---------- ABA 2: VISÃO GERAL ---------- */
 function renderOverviewTab(analysis, year, month) {
     let rowsHtml = '';
     for (let i = 0; i < employees.length; i++) {
@@ -1806,9 +1919,7 @@ function renderOverviewTab(analysis, year, month) {
                         ? `<span style="background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-weight:700;">${st.openIssuesCount} pend.</span>`
                         : `<span style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-weight:700;">OK</span>`}
                 </td>
-                <td>
-                    <button class="btn-xs" onclick="switchTab(${i})">Abrir Folha</button>
-                </td>
+                <td><button class="btn-xs" onclick="switchTab(${i})">Abrir Folha</button></td>
             </tr>
         `;
     }
@@ -1816,7 +1927,9 @@ function renderOverviewTab(analysis, year, month) {
     document.getElementById('tabContent').innerHTML = `
         <div class="card-panel">
             <h3 style="margin-bottom:4px;">📊 Resumo da Equipe (${String(month).padStart(2, '0')}/${year})</h3>
-            <p style="font-size:12px;color:#64748b;margin-bottom:10px;">Cálculo apurado até a data de hoje (dias futuros não negativam o saldo).</p>
+            <p style="font-size:12px;color:#64748b;margin-bottom:10px;">
+                Jornada: Seg–Sex <strong>8:24</strong> · Sábado <strong>4:00</strong> · Domingos e Feriados trabalhados: <strong>em dobro (2×) em Hora Extra</strong> · Sem almoço automático.
+            </p>
             <div class="table-wrapper">
                 <table class="timesheet-table" style="min-width:740px;">
                     <thead>
@@ -1826,7 +1939,7 @@ function renderOverviewTab(analysis, year, month) {
                             <th>Banco (+)</th>
                             <th>Banco (-)</th>
                             <th>H. Extras</th>
-                            <th>Saldo Final</th>
+                            <th>Saldo Banco</th>
                             <th>Faltas</th>
                             <th>Folgas</th>
                             <th>Pendências</th>
@@ -1840,7 +1953,7 @@ function renderOverviewTab(analysis, year, month) {
     `;
 }
 
-/* ---------- ABA 3+: FOLHA INDIVIDUAL DO FUNCIONÁRIO ---------- */
+/* ---------- ABA 3+: FOLHA INDIVIDUAL COM SALVAMENTO MANUAL ---------- */
 async function renderEmployeeTab(idx, analysis, year, month) {
     const emp = employees[idx];
     if (!emp) return;
@@ -1859,10 +1972,14 @@ async function renderEmployeeTab(idx, analysis, year, month) {
         <div class="jornada-bar">
             <div>
                 <strong>👤 ${escapeHtml(emp.nome)}</strong> ·
-                Seg-Sex: <strong>${emp.jornada_seg_sex_entrada || '--:--'} às ${emp.jornada_seg_sex_saida || '--:--'}</strong> (base 8h) ·
-                Sáb: <strong>${emp.jornada_sabado_entrada || '--:--'} às ${emp.jornada_sabado_saida || '--:--'}</strong> (base 4h)
+                Seg-Sex: <strong>${emp.jornada_seg_sex_entrada || '--:--'} às ${emp.jornada_seg_sex_saida || '--:--'}</strong> (base <strong>8:24</strong>) ·
+                Sáb: <strong>${emp.jornada_sabado_entrada || '--:--'} às ${emp.jornada_sabado_saida || '--:--'}</strong> (base <strong>4:00</strong>)
             </div>
-            <div style="font-size:11px;color:#475569;">Use ⚡ para preencher horário padrão · ✕ para "Não trabalhava"</div>
+            <div style="font-size:11px;color:#1e40af;font-weight:600;">🔒 Alterações NÃO salvam sozinhas — clique em 💾 Salvar na linha</div>
+        </div>
+
+        <div class="unsaved-banner ${hasUnsavedDrafts() ? 'show' : ''}" id="unsavedBanner">
+            <span>⚠️ Há linha(s) editada(s) aguardando você clicar em <strong>💾 Salvar</strong>.</span>
         </div>
 
         <div class="summary-grid" id="summary-emp-${emp.id}">
@@ -1880,7 +1997,7 @@ async function renderEmployeeTab(idx, analysis, year, month) {
                 <thead>
                     <tr>
                         <th>Data</th><th>Dia</th><th>Ent</th><th>Sai Alm</th><th>Vol Alm</th><th>Sai</th>
-                        <th>H.T.</th><th>Saldo</th><th>Observação</th><th>Ações</th>
+                        <th>H.T.</th><th>Saldo / HE</th><th>Observação</th><th>Ações</th>
                     </tr>
                 </thead>
                 <tbody id="tbody-emp-${idx}">
@@ -1901,54 +2018,67 @@ async function renderEmployeeTab(idx, analysis, year, month) {
 }
 
 function buildEmployeeRowHtml(idx, info) {
-    const { day, dow, isHoliday, obsVal, rec, worked, autoLunchDeducted, balance, issue, checked, dateKey } = info;
+    const { emp, day, dow, isHoliday, obsVal, rec, worked, missingLunch, balance, isDoubleExtra, issue, checked, dateKey } = info;
     const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][dow];
     const monthStr = dateKey.split('-')[1];
+    const draftKey = `${emp.id}_${dateKey}`;
+    const draft = draftRows[draftKey];
+    const currentVals = draft || {
+        entrada: rec.entrada || '',
+        saida_almoco: rec.saida_almoco || '',
+        volta_almoco: rec.volta_almoco || '',
+        saida: rec.saida || '',
+        observacao: obsVal || ''
+    };
 
     let rowClass = '';
-    if (obsVal === 'nao-trabalhava') rowClass = 'nao-trabalhava-row';
+    if (currentVals.observacao === 'nao-trabalhava') rowClass = 'nao-trabalhava-row';
     else if (isHoliday) rowClass = 'holiday-row';
     else if (dow === 0) rowClass = 'sunday-row';
     else if (dow === 6) rowClass = 'saturday-row';
     if (issue && !checked && issue.category === 'erro') rowClass += ' row-inconsistente';
+    if (draft) rowClass += ' row-dirty';
 
-    const isNaoTrab = obsVal === 'nao-trabalhava';
-    const hasSeqErr = Boolean(hasTimeSequenceError(rec));
-    const lunchErr = Boolean((rec.saida_almoco && !rec.volta_almoco) || (!rec.saida_almoco && rec.volta_almoco));
+    const isNaoTrab = currentVals.observacao === 'nao-trabalhava';
+    const hasSeqErr = Boolean(hasTimeSequenceError(currentVals));
+    const lunchErr = Boolean((currentVals.saida_almoco && !currentVals.volta_almoco) || (!currentVals.saida_almoco && currentVals.volta_almoco));
 
     return `
         <tr id="row-${idx}-${dateKey}" class="${rowClass}">
             <td>${String(day).padStart(2, '0')}/${monthStr}${rec.manager_intervention ? ' <span title="Alterado pelo gestor">*</span>' : ''}</td>
             <td>${dayName}</td>
-            <td><input type="time" class="time-input ${hasSeqErr ? 'time-input-error' : ''}" id="entrada-${idx}-${day}" value="${rec.entrada || ''}" onchange="saveField(${idx}, ${day}, 'entrada')"></td>
-            <td><input type="time" class="time-input ${lunchErr ? 'time-input-error' : ''}" id="saida_almoco-${idx}-${day}" value="${rec.saida_almoco || ''}" onchange="saveField(${idx}, ${day}, 'saida_almoco')"></td>
-            <td><input type="time" class="time-input ${lunchErr ? 'time-input-error' : ''}" id="volta_almoco-${idx}-${day}" value="${rec.volta_almoco || ''}" onchange="saveField(${idx}, ${day}, 'volta_almoco')"></td>
-            <td><input type="time" class="time-input ${hasSeqErr ? 'time-input-error' : ''}" id="saida-${idx}-${day}" value="${rec.saida || ''}" onchange="saveField(${idx}, ${day}, 'saida')"></td>
-            <td>
+            <td><input type="time" class="time-input ${hasSeqErr ? 'time-input-error' : ''}" id="entrada-${idx}-${day}" value="${currentVals.entrada}" oninput="onRowEdit(${idx}, ${day})" onchange="onRowEdit(${idx}, ${day})"></td>
+            <td><input type="time" class="time-input ${lunchErr ? 'time-input-error' : ''}" id="saida_almoco-${idx}-${day}" value="${currentVals.saida_almoco}" oninput="onRowEdit(${idx}, ${day})" onchange="onRowEdit(${idx}, ${day})"></td>
+            <td><input type="time" class="time-input ${lunchErr ? 'time-input-error' : ''}" id="volta_almoco-${idx}-${day}" value="${currentVals.volta_almoco}" oninput="onRowEdit(${idx}, ${day})" onchange="onRowEdit(${idx}, ${day})"></td>
+            <td><input type="time" class="time-input ${hasSeqErr ? 'time-input-error' : ''}" id="saida-${idx}-${day}" value="${currentVals.saida}" oninput="onRowEdit(${idx}, ${day})" onchange="onRowEdit(${idx}, ${day})"></td>
+            <td id="cell-ht-${idx}-${day}">
                 <strong>${minutesToTime(worked)}</strong>
-                ${autoLunchDeducted ? '<span class="row-note">(-1h alm. auto)</span>' : ''}
+                ${missingLunch ? '<span class="row-note">s/ almoço</span>' : ''}
             </td>
-            <td class="${balance >= 0 ? 'positive' : 'negative'}" style="font-weight:700;">
+            <td id="cell-bal-${idx}-${day}" class="${balance >= 0 ? 'positive' : 'negative'}" style="font-weight:700;">
                 ${minutesToTime(balance)}
-                ${issue && !checked ? `<span class="row-note" title="${escapeHtml(issue.reason)}">⚠️</span>` : ''}
+                ${isDoubleExtra ? '<span class="extra-2x-tag">2× Extra</span>' : ''}
+                ${issue && !checked && !isDoubleExtra ? `<span class="row-note" title="${escapeHtml(issue.reason)}">⚠️</span>` : ''}
             </td>
             <td>
-                <select id="obs-${idx}-${day}" class="obs-select" onchange="saveObs(${idx}, ${day})">
-                    <option value="" ${!obsVal ? 'selected' : ''}>Normal</option>
-                    <option value="folga" ${obsVal === 'folga' ? 'selected' : ''}>Folga</option>
-                    <option value="falta" ${obsVal === 'falta' ? 'selected' : ''}>Falta</option>
-                    <option value="atestado" ${obsVal === 'atestado' ? 'selected' : ''}>Atestado</option>
-                    <option value="ferias" ${obsVal === 'ferias' ? 'selected' : ''}>Férias</option>
-                    <option value="feriado-trabalhado" ${obsVal === 'feriado-trabalhado' ? 'selected' : ''}>Feriado Trab</option>
-                    <option value="feriado-descanso" ${obsVal === 'feriado-descanso' ? 'selected' : ''}>Feriado Desc</option>
-                    <option value="domingo-trabalhado" ${obsVal === 'domingo-trabalhado' ? 'selected' : ''}>Domingo Trab</option>
-                    <option value="nao-trabalhava" ${obsVal === 'nao-trabalhava' ? 'selected' : ''}>Não Trabalhava</option>
+                <select id="obs-${idx}-${day}" class="obs-select" onchange="onRowEdit(${idx}, ${day})">
+                    <option value="" ${!currentVals.observacao ? 'selected' : ''}>Normal</option>
+                    <option value="folga" ${currentVals.observacao === 'folga' ? 'selected' : ''}>Folga</option>
+                    <option value="falta" ${currentVals.observacao === 'falta' ? 'selected' : ''}>Falta</option>
+                    <option value="atestado" ${currentVals.observacao === 'atestado' ? 'selected' : ''}>Atestado</option>
+                    <option value="ferias" ${currentVals.observacao === 'ferias' ? 'selected' : ''}>Férias</option>
+                    <option value="feriado-trabalhado" ${currentVals.observacao === 'feriado-trabalhado' ? 'selected' : ''}>Feriado Trab (2×)</option>
+                    <option value="feriado-descanso" ${currentVals.observacao === 'feriado-descanso' ? 'selected' : ''}>Feriado Desc</option>
+                    <option value="domingo-trabalhado" ${currentVals.observacao === 'domingo-trabalhado' ? 'selected' : ''}>Domingo Trab (2×)</option>
+                    <option value="nao-trabalhava" ${currentVals.observacao === 'nao-trabalhava' ? 'selected' : ''}>Não Trabalhava</option>
                 </select>
             </td>
             <td>
-                <div style="display:flex;gap:4px;justify-content:center;">
-                    <button class="btn-fill-std" onclick="fillStandardHours(${idx}, ${day})" title="Preencher horário padrão do cadastro">⚡</button>
-                    <button class="btn-nao-trabalhava ${isNaoTrab ? 'active' : ''}" onclick="toggleNaoTrabalhava(${idx}, ${day})" title="Marcar/desmarcar Não Trabalhava">✕</button>
+                <div style="display:flex;gap:4px;justify-content:center;align-items:center;">
+                    <button class="btn-save-row" onclick="saveRowManual(${idx}, ${day})" title="Salvar alterações desta linha">💾 Salvar</button>
+                    <button class="btn-undo-row" onclick="undoRowDraft(${idx}, ${day})" title="Desfazer alterações">↩</button>
+                    <button class="btn-fill-std" onclick="fillStandardHoursDraft(${idx}, ${day})" title="Preencher horário padrão (não salva ainda)">⚡</button>
+                    <button id="btn-nt-${idx}-${day}" class="btn-nao-trabalhava ${isNaoTrab ? 'active' : ''}" onclick="toggleNaoTrabalhavaDraft(${idx}, ${day})" title="Marcar Não Trabalhava (não salva ainda)">✕</button>
                 </div>
             </td>
         </tr>
@@ -1961,7 +2091,7 @@ function buildSummaryGridHtml(st, totalIntervencoes, empId, year, month) {
         <div class="summary-item"><div>🏦 Banco Positivo</div><div class="summary-value positive">${minutesToTime(st.totalBancoPos)}</div><div class="summary-small">${minutesToDecimal(st.totalBancoPos)}h</div></div>
         <div class="summary-item"><div>📉 Banco Negativo</div><div class="summary-value negative">${minutesToTime(-st.totalBancoNeg)}</div><div class="summary-small">${minutesToDecimal(-st.totalBancoNeg)}h</div></div>
         <div class="summary-item"><div>⭐ Horas Extras</div><div class="summary-value positive">${minutesToTime(st.totalExtras)}</div><div class="summary-small">${minutesToDecimal(st.totalExtras)}h</div></div>
-        <div class="summary-item"><div>⚖️ Saldo Final</div><div class="summary-value ${st.saldoFinal >= 0 ? 'positive' : 'negative'}">${minutesToTime(st.saldoFinal)}</div><div class="summary-small">${minutesToDecimal(st.saldoFinal)}h</div></div>
+        <div class="summary-item"><div>⚖️ Saldo Banco</div><div class="summary-value ${st.saldoFinal >= 0 ? 'positive' : 'negative'}">${minutesToTime(st.saldoFinal)}</div><div class="summary-small">${minutesToDecimal(st.saldoFinal)}h</div></div>
         <div class="summary-item"><div>📅 Faltas / Folgas</div><div class="summary-value">${st.faltas} / ${st.folgas}</div><div class="summary-small">Feriados: ${st.feriadosTrab}T · ${st.feriadosDesc}D</div></div>
         <div class="summary-item clickable" onclick="showLogsModal(${empId}, ${year}, ${month})">
             <div>👤 Interv. Gestor</div>
@@ -1972,81 +2102,67 @@ function buildSummaryGridHtml(st, totalIntervencoes, empId, year, month) {
 }
 
 window.setSheetFilter = function (mode) {
+    if (!confirmDiscardDraftsIfAny()) return;
+    draftRows = {};
     sheetFilterMode = mode;
     renderManagementContent();
 };
 
-// Atualiza apenas a linha editada e os totais, mantendo o foco do teclado ao usar Tab!
-async function updateRowInPlace(idx, day) {
+// Edição local (rascunho) — NÃO salva no banco até o gestor clicar em "Salvar"
+window.onRowEdit = function (idx, day) {
     const emp = employees[idx];
     const [year, month] = currentMonthYear.split('-').map(Number);
-    const todayKey = await getTodayKeyAsync();
     const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    const analysis = collectMonthAnalysis(year, month, todayKey);
-    const st = analysis.byEmployee[emp.id];
-    const info = st.days.find(d => d.day === day);
+    const draftKey = `${emp.id}_${dateKey}`;
+
+    const entrada = document.getElementById(`entrada-${idx}-${day}`)?.value || '';
+    const saida_almoco = document.getElementById(`saida_almoco-${idx}-${day}`)?.value || '';
+    const volta_almoco = document.getElementById(`volta_almoco-${idx}-${day}`)?.value || '';
+    const saida = document.getElementById(`saida-${idx}-${day}`)?.value || '';
+    const observacao = document.getElementById(`obs-${idx}-${day}`)?.value || '';
+
+    const original = (recordsByEmp[emp.id] && recordsByEmp[emp.id][dateKey]) || {};
+    const dow = new Date(year, month - 1, day).getDay();
+    const isHoliday = holidays.some(h => h.data === dateKey);
+    const origObs = resolveEffectiveObs(original, dow, isHoliday);
+
+    const changed =
+        entrada !== (original.entrada || '') ||
+        saida_almoco !== (original.saida_almoco || '') ||
+        volta_almoco !== (original.volta_almoco || '') ||
+        saida !== (original.saida || '') ||
+        observacao !== (origObs || '');
 
     const rowEl = document.getElementById(`row-${idx}-${dateKey}`);
-    if (rowEl && info) {
-        // Atualiza células calculadas e estilos sem destruir os inputs ativos
-        const tds = rowEl.querySelectorAll('td');
-        if (tds[6]) {
-            tds[6].innerHTML = `<strong>${minutesToTime(info.worked)}</strong>${info.autoLunchDeducted ? '<span class="row-note">(-1h alm. auto)</span>' : ''}`;
-        }
-        if (tds[7]) {
-            tds[7].className = info.balance >= 0 ? 'positive' : 'negative';
-            tds[7].innerHTML = `${minutesToTime(info.balance)}${info.issue && !info.checked ? `<span class="row-note" title="${escapeHtml(info.issue.reason)}">⚠️</span>` : ''}`;
-        }
-        const isIncons = info.issue && !info.checked && info.issue.category === 'erro';
-        rowEl.classList.toggle('row-inconsistente', Boolean(isIncons));
+    if (changed) {
+        draftRows[draftKey] = { entrada, saida_almoco, volta_almoco, saida, observacao };
+        rowEl?.classList.add('row-dirty');
+    } else {
+        delete draftRows[draftKey];
+        rowEl?.classList.remove('row-dirty');
     }
 
-    const summaryEl = document.getElementById(`summary-emp-${emp.id}`);
-    if (summaryEl) {
-        const logs = await loadGestorLogs(emp.id, year, month);
-        summaryEl.innerHTML = buildSummaryGridHtml(st, logs.length, emp.id, year, month);
+    // Preview instantâneo de H.T. e Saldo na linha
+    const { worked, missingLunch } = calculateWorked(entrada, saida_almoco, volta_almoco, saida);
+    const { balance, isDoubleExtra } = calculateDayBalance(worked, dow, isHoliday, observacao, false);
+
+    const cellHt = document.getElementById(`cell-ht-${idx}-${day}`);
+    if (cellHt) {
+        cellHt.innerHTML = `<strong>${minutesToTime(worked)}</strong>${missingLunch ? '<span class="row-note">s/ almoço</span>' : ''}`;
+    }
+    const cellBal = document.getElementById(`cell-bal-${idx}-${day}`);
+    if (cellBal) {
+        cellBal.className = balance >= 0 ? 'positive' : 'negative';
+        cellBal.innerHTML = `${minutesToTime(balance)}${isDoubleExtra ? '<span class="extra-2x-tag">2× Extra</span>' : ''}`;
     }
 
-    const openTotal = analysis.allIssues.filter(i => !i.checked).length;
-    renderTabs(analysis, openTotal);
-}
+    const ntBtn = document.getElementById(`btn-nt-${idx}-${day}`);
+    if (ntBtn) ntBtn.classList.toggle('active', observacao === 'nao-trabalhava');
 
-window.saveField = async function (idx, day, field) {
-    const emp = employees[idx];
-    const [year, month] = currentMonthYear.split('-').map(Number);
-    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    const val = document.getElementById(`${field}-${idx}-${day}`).value;
-
-    const ok = await saveRecord(emp.id, dateKey, field, val || null, true);
-    if (ok) {
-        await updateRowInPlace(idx, day);
-    }
+    document.getElementById('unsavedBanner')?.classList.toggle('show', hasUnsavedDrafts());
 };
 
-window.saveObs = async function (idx, day) {
-    const emp = employees[idx];
-    const [year, month] = currentMonthYear.split('-').map(Number);
-    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    const val = document.getElementById(`obs-${idx}-${day}`).value;
-
-    const ok = await saveRecord(emp.id, dateKey, 'observacao', val, true);
-    if (ok) {
-        renderManagementContent();
-    }
-};
-
-window.toggleNaoTrabalhava = async function (idx, day) {
-    const emp = employees[idx];
-    const [year, month] = currentMonthYear.split('-').map(Number);
-    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    const selectEl = document.getElementById(`obs-${idx}-${day}`);
-    const novoValor = (selectEl && selectEl.value === 'nao-trabalhava') ? '' : 'nao-trabalhava';
-
-    const ok = await saveRecord(emp.id, dateKey, 'observacao', novoValor, true);
-    if (ok) renderManagementContent();
-};
-
-window.fillStandardHours = async function (idx, day) {
+window.fillStandardHoursDraft = function (idx, day) {
     const emp = employees[idx];
     const [year, month] = currentMonthYear.split('-').map(Number);
     const dow = new Date(year, month - 1, day).getDay();
@@ -2058,31 +2174,71 @@ window.fillStandardHours = async function (idx, day) {
     const ent = dow === 6 ? emp.jornada_sabado_entrada : emp.jornada_seg_sex_entrada;
     const sai = dow === 6 ? emp.jornada_sabado_saida : emp.jornada_seg_sex_saida;
     if (!ent || !sai) {
-        showMessage('Cadastre os horários de referência na ficha do funcionário em 👥 Equipe.', 'Horário não configurado');
+        showMessage('Cadastre os horários de referência em 👥 Equipe.', 'Horário não configurado');
         return;
     }
 
+    document.getElementById(`entrada-${idx}-${day}`).value = ent;
+    document.getElementById(`saida_almoco-${idx}-${day}`).value = dow === 6 ? '' : '12:00';
+    document.getElementById(`volta_almoco-${idx}-${day}`).value = dow === 6 ? '' : '13:00';
+    document.getElementById(`saida-${idx}-${day}`).value = sai;
+    onRowEdit(idx, day);
+};
+
+window.toggleNaoTrabalhavaDraft = function (idx, day) {
+    const sel = document.getElementById(`obs-${idx}-${day}`);
+    if (!sel) return;
+    sel.value = (sel.value === 'nao-trabalhava') ? '' : 'nao-trabalhava';
+    onRowEdit(idx, day);
+};
+
+window.undoRowDraft = function (idx, day) {
+    const emp = employees[idx];
+    const [year, month] = currentMonthYear.split('-').map(Number);
     const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    await saveRecord(emp.id, dateKey, 'entrada', ent, true);
-    if (dow !== 6) {
-        await saveRecord(emp.id, dateKey, 'saida_almoco', '12:00', true);
-        await saveRecord(emp.id, dateKey, 'volta_almoco', '13:00', true);
-    }
-    await saveRecord(emp.id, dateKey, 'saida', sai, true);
+    delete draftRows[`${emp.id}_${dateKey}`];
     renderManagementContent();
+};
+
+window.saveRowManual = async function (idx, day) {
+    const emp = employees[idx];
+    const [year, month] = currentMonthYear.split('-').map(Number);
+    const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const draftKey = `${emp.id}_${dateKey}`;
+
+    const values = {
+        entrada: document.getElementById(`entrada-${idx}-${day}`)?.value || '',
+        saida_almoco: document.getElementById(`saida_almoco-${idx}-${day}`)?.value || '',
+        volta_almoco: document.getElementById(`volta_almoco-${idx}-${day}`)?.value || '',
+        saida: document.getElementById(`saida-${idx}-${day}`)?.value || '',
+        observacao: document.getElementById(`obs-${idx}-${day}`)?.value || ''
+    };
+
+    const seqErr = hasTimeSequenceError(values);
+    if (seqErr) {
+        showMessage(`❌ Não foi possível salvar: ${escapeHtml(seqErr)}.`, 'Horário inválido', 3200);
+        return;
+    }
+
+    const ok = await saveManagerRowToDb(emp.id, dateKey, values);
+    if (ok) {
+        delete draftRows[draftKey];
+        await renderManagementContent();
+    }
 };
 
 /* ============================================================
    EXPORTAR EXCEL (CSV)
    ============================================================ */
 function exportEmployeeCSV(empId, year, month) {
+    if (!confirmDiscardDraftsIfAny()) return;
     const emp = employees.find(e => e.id == empId);
     if (!emp) return;
     const empRecords = recordsByEmp[emp.id] || {};
     const days = new Date(year, month, 0).getDate();
     const todayKey = toDateKey(new Date());
 
-    const lines = [['Data', 'Dia', 'Entrada', 'Saida Almoco', 'Volta Almoco', 'Saida', 'Horas Trabalhadas', 'Saldo', 'Observacao']];
+    const lines = [['Data', 'Dia', 'Entrada', 'Saida Almoco', 'Volta Almoco', 'Saida', 'Horas Trabalhadas', 'Saldo/HE', 'Banco', 'Hora Extra', 'Observacao']];
     for (let d = 1; d <= days; d++) {
         const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
         const rec = empRecords[dateKey] || {};
@@ -2098,6 +2254,8 @@ function exportEmployeeCSV(empId, year, month) {
             rec.saida || '',
             minutesToTime(info.worked),
             minutesToTime(info.balance),
+            minutesToTime(info.bank),
+            minutesToTime(info.extra),
             obsTxt
         ]);
     }
@@ -2114,6 +2272,7 @@ function exportEmployeeCSV(empId, year, month) {
    IMPRESSÃO E VALIDAÇÃO
    ============================================================ */
 function requestPrintAtual(empId, year, month) {
+    if (!confirmDiscardDraftsIfAny()) return;
     pendingPrintData = { empId, year, month };
     document.getElementById('printPasswordModal').style.display = 'flex';
     document.getElementById('printPassword').value = '';
@@ -2141,14 +2300,15 @@ function getObservationText(rec, dow, isHoliday, temHorario, obsOverride) {
     if (obs === 'falta') return 'Falta';
     if (obs === 'atestado') return 'Atestado';
     if (obs === 'ferias') return 'Férias';
-    if (obs === 'feriado-trabalhado' || (isHoliday && temHorario)) return 'Feriado Trab';
+    if (obs === 'feriado-trabalhado' || (isHoliday && temHorario)) return 'Feriado Trab (2×)';
     if (obs === 'feriado-descanso' || (isHoliday && !temHorario)) return 'Feriado Desc';
-    if (obs === 'domingo-trabalhado' || (dow === 0 && temHorario)) return 'Domingo Trab';
+    if (obs === 'domingo-trabalhado' || (dow === 0 && temHorario)) return 'Domingo Trab (2×)';
     if (dow === 0) return 'Descanso (Dom)';
     return 'Normal';
 }
 
 async function validateAndPrint(empId, year, month, isTest, upToToday) {
+    if (!confirmDiscardDraftsIfAny()) return;
     if (!isTest) {
         const todayKey = await getTodayKeyAsync();
         const analysis = collectMonthAnalysis(year, month, todayKey, upToToday);
@@ -2193,7 +2353,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
                 <td>${r.volta_almoco || '—'}</td>
                 <td>${r.saida || '—'}</td>
                 <td>${minutesToTime(info.worked)}</td>
-                <td>${minutesToTime(info.balance)}</td>
+                <td>${minutesToTime(info.balance)}${info.isDoubleExtra ? ' (2×)' : ''}</td>
                 <td>${obsText}${r.manager_intervention ? ' *' : ''}</td>
             </tr>
         `;
@@ -2243,10 +2403,10 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
         <div class="summary-box"><strong>Banco (+)</strong><br><span class="positive">${minutesToTime(st.totalBancoPos)}</span></div>
         <div class="summary-box"><strong>Banco (-)</strong><br><span class="negative">${minutesToTime(-st.totalBancoNeg)}</span></div>
         <div class="summary-box"><strong>Horas Extras</strong><br><span class="positive">${minutesToTime(st.totalExtras)}</span></div>
-        <div class="summary-box"><strong>Saldo Final</strong><br><span class="${st.saldoFinal >= 0 ? 'positive' : 'negative'}">${minutesToTime(st.saldoFinal)}</span></div>
+        <div class="summary-box"><strong>Saldo Banco</strong><br><span class="${st.saldoFinal >= 0 ? 'positive' : 'negative'}">${minutesToTime(st.saldoFinal)}</span></div>
     </div>
     <table>
-        <thead><tr><th>Data</th><th>Dia</th><th>Entrada</th><th>Saída Alm</th><th>Volta Alm</th><th>Saída</th><th>H.T.</th><th>Saldo</th><th>Obs</th></tr></thead>
+        <thead><tr><th>Data</th><th>Dia</th><th>Entrada</th><th>Saída Alm</th><th>Volta Alm</th><th>Saída</th><th>H.T.</th><th>Saldo/HE</th><th>Obs</th></tr></thead>
         <tbody>${rows}</tbody>
     </table>
     <div class="signature">
@@ -2254,7 +2414,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
         <div style="text-align:center;"><div class="signature-line"></div>Assinatura do Responsável</div>
     </div>
     <div class="footer">
-        Seg-Sex: 8h | Sábado: 4h | Feriado Trab: base 8h (só excedente) | Domingo Trab: 100% Extra | * Alterado pelo Gestor<br>
+        Seg-Sex: 8:24 | Sábado: 4:00 | Domingos e Feriados Trab: em dobro (2×) em Hora Extra | Sem desconto automático de almoço | * Alterado pelo Gestor<br>
         Emitido em ${new Date().toLocaleString('pt-BR')}
     </div>
     ${!isTest ? '<script>window.onload=function(){window.print();};<\/script>' : ''}
@@ -2306,7 +2466,7 @@ function showAddEmployeeForm() {
         <div class="form-group"><label>CPF</label><input type="text" id="empCpf" placeholder="000.000.000-00"></div>
         <div class="form-group"><label>Senha (4 dígitos)</label><input type="password" id="empSenha" maxlength="4" placeholder="****"></div>
         <div class="form-group"><label>Seg-Sex Entrada</label><input type="time" id="empSegSexEntrada" value="08:00"></div>
-        <div class="form-group"><label>Seg-Sex Saída</label><input type="time" id="empSegSexSaida" value="17:00"></div>
+        <div class="form-group"><label>Seg-Sex Saída (8:24 + 1h almoço)</label><input type="time" id="empSegSexSaida" value="17:24"></div>
         <div class="form-group"><label>Sábado Entrada</label><input type="time" id="empSabadoEntrada" value="08:00"></div>
         <div class="form-group"><label>Sábado Saída</label><input type="time" id="empSabadoSaida" value="12:00"></div>
         <div class="modal-actions">
@@ -2327,9 +2487,7 @@ async function saveNewEmployee() {
     }
 
     const { error } = await sbClient.from('funcionarios').insert({
-        nome,
-        cpf,
-        senha,
+        nome, cpf, senha,
         jornada_seg_sex_entrada: document.getElementById('empSegSexEntrada')?.value || null,
         jornada_seg_sex_saida: document.getElementById('empSegSexSaida')?.value || null,
         jornada_sabado_entrada: document.getElementById('empSabadoEntrada')?.value || null,
@@ -2503,7 +2661,6 @@ async function testDatabaseConnection() {
     try {
         const { error: funcErr } = await sbClient.from('funcionarios').select('id').limit(1);
         if (funcErr) throw funcErr;
-
         const { error: logErr } = await sbClient.from('logs_gestor').select('id').limit(1);
         const { fromServer } = await getServerTime();
 
@@ -2520,7 +2677,7 @@ async function testDatabaseConnection() {
 }
 
 /* ============================================================
-   ATALHOS DE TECLADO (ENTER E ESC) + BOOTSTRAP
+   ATALHOS DE TECLADO E BOOTSTRAP
    ============================================================ */
 function bootstrapApp() {
     document.getElementById('managementBtn')?.addEventListener('click', showManagerModal);
@@ -2531,6 +2688,7 @@ function bootstrapApp() {
     document.getElementById('addHolidayBtn')?.addEventListener('click', addHoliday);
 
     document.getElementById('updateMonthBtn')?.addEventListener('click', async () => {
+        if (!confirmDiscardDraftsIfAny()) return;
         const val = document.getElementById('monthYear').value;
         if (val) {
             currentMonthYear = val;
@@ -2543,13 +2701,11 @@ function bootstrapApp() {
         sec.style.display = sec.style.display === 'none' ? 'block' : 'none';
     });
 
-    // Atalhos Enter nos modais de senha
     document.getElementById('devicePassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') verifyDevicePassword(); });
     document.getElementById('employeePassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') verifyEmployeePassword(); });
     document.getElementById('managerPassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') verifyManagerPassword(); });
     document.getElementById('printPassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') verifyPrintPassword(); });
 
-    // Esc fecha modais abertos
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
             closeEmployeeModal();
@@ -2565,9 +2721,7 @@ function bootstrapApp() {
 
     setInterval(() => {
         const cs = document.getElementById('clockScreen');
-        if (cs && cs.style.display !== 'none') {
-            renderEmployeeGrid();
-        }
+        if (cs && cs.style.display !== 'none') renderEmployeeGrid();
     }, 60000);
 
     renderEmployeeGrid();
