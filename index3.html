@@ -165,7 +165,7 @@
         .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
         .modal-actions button { width: 100%; }
 
-        /* MODAL POR DIA (RESOLVER FALHA / PENDÊNCIA) */
+        /* MODAL POR DIA */
         .day-modal-box { max-width: 560px; text-align: left; }
         .day-modal-alert {
             border-radius: 12px; padding: 12px 14px; margin: 10px 0 14px;
@@ -178,29 +178,21 @@
         .day-modal-alert-title { font-weight: 800; font-size: 13.5px; margin-bottom: 4px; }
         .day-modal-alert-guide { font-size: 12.5px; line-height: 1.45; }
 
-        .day-modal-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-            margin-bottom: 10px;
-        }
+        .day-modal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
         .day-modal-field label {
             display: block; font-size: 11px; font-weight: 700; color: #475569;
             margin-bottom: 3px; text-transform: uppercase;
         }
         .day-modal-field input, .day-modal-field select {
-            margin: 0 !important; padding: 8px 10px !important; font-size: 14px !important;
-            text-align: center;
+            margin: 0 !important; padding: 8px 10px !important; font-size: 14px !important; text-align: center;
         }
         .day-modal-preview {
             display: flex; justify-content: space-between; align-items: center;
             background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
             padding: 10px 14px; margin: 12px 0; font-size: 13px; font-weight: 700;
         }
-        .day-modal-btns {
-            display: flex; flex-direction: column; gap: 8px; margin-top: 12px;
-        }
-        .day-modal-btns-row {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-        }
+        .day-modal-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+        .day-modal-btns-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
         /* ================= ÁREA DE GESTÃO ================= */
         .management-area {
@@ -301,7 +293,7 @@
         .pending-times { font-size: 11.5px; color: #64748b; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
         .pending-actions { display: flex; flex-direction: column; gap: 6px; min-width: 170px; }
 
-        /* FOLHA INDIVIDUAL COM DESTAQUE FORTE PARA DIAS COM FALHA */
+        /* FOLHA INDIVIDUAL */
         .card-panel {
             background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
             padding: 12px; margin-bottom: 12px;
@@ -351,30 +343,15 @@
         .timesheet-table td { border-bottom: 1px solid #e2e8f0; padding: 6px 4px; text-align: center; }
 
         .sunday-row { background-color: #f8fafc; color: #475569; }
+        .saturday-row-old { background-color: #eff6ff; }
         .holiday-row { background-color: #fffbeb; }
         .nao-trabalhava-row { background-color: #f1f5f9; opacity: 0.65; }
 
-        /* DESTAQUE VISUAL FORTE PARA LINHAS COM PENDÊNCIA / FALHA */
-        .row-issue-erro {
-            background-color: #fee2e2 !important;
-            box-shadow: inset 6px 0 0 #dc2626;
-        }
-        .row-issue-sem_registro {
-            background-color: #ffedd5 !important;
-            box-shadow: inset 6px 0 0 #ea580c;
-        }
-        .row-issue-saldo_diferente {
-            background-color: #fef3c7 !important;
-            box-shadow: inset 6px 0 0 #d97706;
-        }
-        .row-issue-checked {
-            background-color: #f0fdf4 !important;
-            box-shadow: inset 5px 0 0 #16a34a;
-        }
-        .row-dirty {
-            background-color: #dbeafe !important;
-            outline: 2px solid #2563eb;
-        }
+        .row-issue-erro { background-color: #fee2e2 !important; box-shadow: inset 6px 0 0 #dc2626; }
+        .row-issue-sem_registro { background-color: #ffedd5 !important; box-shadow: inset 6px 0 0 #ea580c; }
+        .row-issue-saldo_diferente { background-color: #fef3c7 !important; box-shadow: inset 6px 0 0 #d97706; }
+        .row-issue-checked { background-color: #f0fdf4 !important; box-shadow: inset 5px 0 0 #16a34a; }
+        .row-dirty { background-color: #dbeafe !important; outline: 2px solid #2563eb; }
         .row-highlight { outline: 3px solid #7c3aed; background-color: #ede9fe !important; }
 
         .time-input {
@@ -390,6 +367,7 @@
         }
         .row-note { font-size: 9.5px; color: #b45309; font-weight: 700; display: block; margin-top: 2px; }
         .extra-2x-tag { font-size: 9.5px; color: #7c3aed; font-weight: 700; display: block; margin-top: 2px; }
+        .base-tag { font-size: 9px; color: #64748b; display: block; }
 
         .btn-resolve-issue {
             padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 800;
@@ -628,14 +606,14 @@
         <div class="day-modal-field" style="margin-bottom:4px;">
             <label>Observação / Tipo do Dia</label>
             <select id="dmObs" onchange="updateDayModalPreview()">
-                <option value="">Normal (meta 8:24)</option>
+                <option value="">Normal</option>
                 <option value="folga">Folga</option>
                 <option value="falta">Falta</option>
                 <option value="atestado">Atestado</option>
                 <option value="ferias">Férias</option>
-                <option value="feriado-trabalhado">Feriado Trabalhado (2× Extra)</option>
+                <option value="feriado-trabalhado">Feriado Trabalhado</option>
                 <option value="feriado-descanso">Feriado Descanso</option>
-                <option value="domingo-trabalhado">Domingo Trabalhado (2× Extra)</option>
+                <option value="domingo-trabalhado">Domingo Trabalhado</option>
                 <option value="nao-trabalhava">Não Trabalhava</option>
             </select>
         </div>
@@ -740,20 +718,20 @@
 
 <script>
 /* ============================================================
-   CONSTANTES E REGRAS DO NEGÓCIO
+   CONSTANTES E REGRAS DO NEGÓCIO (TRANSIÇÃO EM 16/12/2026)
    ============================================================ */
-const APP_VERSION = 'v3.3';
+const APP_VERSION = 'v3.4';
 const VERSION_KEY = 'mundoCarol_app_version';
 const DEVICE_PASSWORD = 'dan8301';
 const DEVICE_STORAGE_KEY = 'mundoCarol_device_unlocked';
 const CHECKED_STORAGE_KEY = 'mundoCarol_conferencias_v1';
 
-// Escala 5x2: 8:24 por dia útil = 504 minutos
-const DAILY_BASE_MINUTES = 504;
+// Data exata de início da Escala 5x2 (8:24/dia)
+const NEW_RULE_START_DATE = '2026-12-16';
+// Não mostrar pendências antes de Dezembro/2026
+const MIN_PENDING_DATE = '2026-12-01';
 // Tolerância para pendência diária: ±30 min
 const PENDING_TOLERANCE_MINUTES = 30;
-// Não considerar pendências antes de Dezembro/2026
-const MIN_PENDING_DATE = '2026-12-01';
 
 const SB_URL = 'https://cwtinzjbjffilxuglufw.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3dGluempiamZmaWx4dWdsdWZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MDY1OTgsImV4cCI6MjA5NTk4MjU5OH0.zlPbCUYrEZm3vxxZEosDu5Ym-ljJIWHQjLroi44ZAkU';
@@ -763,7 +741,7 @@ let employees = [];
 let holidays = [];
 let recordsByEmp = {};
 let draftRows = {};
-let dayModalContext = null; // { empId, empIdx, dateKey, info }
+let dayModalContext = null;
 
 let activeTab = 'pending';
 let pendingFilterCat = 'all';
@@ -776,6 +754,10 @@ let isClocking = false;
 let confirmTimer = null;
 let serverTimeOffsetMs = 0;
 let serverTimeSynced = false;
+
+function isNewRuleDate(dateKey) {
+    return dateKey >= NEW_RULE_START_DATE;
+}
 
 /* ============================================================
    BLOQUEIO MOBILE RIGOROSO + LIBERAÇÃO DE PC
@@ -1184,8 +1166,9 @@ async function saveManagerRowToDb(empId, dateKey, newValues) {
 }
 
 /* ============================================================
-   REGRAS DE CÁLCULO: ESCALA 5x2 (8:24/DIA), SEM ALMOÇO AUTO,
-   DOMINGO/FERIADO EM DOBRO (2x) COMO HE, TOLERÂNCIA ±30MIN
+   REGRAS DE CÁLCULO COM TRANSIÇÃO EM 16/12/2026:
+   - ATÉ 15/12/2026: original (Seg-Sex 8:00, Sáb 4:00, almoço auto >6h, Dom 0, Fer base 8h)
+   - A PARTIR DE 16/12/2026: 5x2 (Seg-Sáb 8:24, sem almoço auto, Dom/Fer em dobro 2x HE)
    ============================================================ */
 function resolveEffectiveObs(rec, dow, isHoliday) {
     const temHorario = Boolean(rec.entrada || rec.saida_almoco || rec.volta_almoco || rec.saida);
@@ -1195,8 +1178,8 @@ function resolveEffectiveObs(rec, dow, isHoliday) {
     return obsVal;
 }
 
-function calculateWorked(ent, sAlm, vAlm, sai) {
-    if (!ent || !sai) return { worked: 0, lunchMinutes: 0, missingLunch: false };
+function calculateWorked(ent, sAlm, vAlm, sai, dateKey) {
+    if (!ent || !sai) return { worked: 0, lunchMinutes: 0, missingLunch: false, autoLunchDeducted: false };
 
     let eMin = timeToMinutes(ent);
     let sMin = timeToMinutes(sai);
@@ -1204,6 +1187,8 @@ function calculateWorked(ent, sAlm, vAlm, sai) {
 
     let worked = sMin - eMin;
     let lunchMinutes = 0;
+    let autoLunchDeducted = false;
+    let missingLunch = false;
 
     if (sAlm && vAlm) {
         let outMin = timeToMinutes(sAlm);
@@ -1211,48 +1196,86 @@ function calculateWorked(ent, sAlm, vAlm, sai) {
         if (inMin < outMin) inMin += 1440;
         lunchMinutes = Math.max(0, inMin - outMin);
         worked -= lunchMinutes;
+    } else if (!isNewRuleDate(dateKey)) {
+        // Regra original até 15/12/2026: se > 6h sem batida de almoço, deduz 60 min
+        if (worked > 360) {
+            worked -= 60;
+            autoLunchDeducted = true;
+        }
+    } else {
+        // A partir de 16/12/2026: sem desconto automático de almoço
+        if (worked > 360) {
+            missingLunch = true;
+        }
     }
 
-    const missingLunch = (!sAlm && !vAlm && worked > 360);
-    return { worked: Math.max(0, worked), lunchMinutes, missingLunch };
+    return { worked: Math.max(0, worked), lunchMinutes, missingLunch, autoLunchDeducted };
 }
 
-function calculateDayBalance(worked, dow, isHoliday, obs, skipBalanceForUnclosedDay = false) {
+function calculateDayBalance(worked, dow, isHoliday, obs, dateKey, skipBalanceForUnclosedDay = false) {
     const noPenaltyObs = ['nao-trabalhava', 'falta', 'folga', 'atestado', 'ferias'];
     if (noPenaltyObs.includes(obs)) {
-        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
+        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false, baseMinutes: 0 };
     }
     if (skipBalanceForUnclosedDay && worked === 0) {
-        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
+        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false, baseMinutes: 0 };
     }
 
+    // ==================== REGRA ANTIGA (ATÉ 15/12/2026) ====================
+    if (!isNewRuleDate(dateKey)) {
+        if (dow === 0) {
+            return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false, baseMinutes: 0 };
+        }
+        if (isHoliday) {
+            if (obs === 'feriado-descanso' || worked === 0) {
+                return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false, baseMinutes: 0 };
+            }
+            const diffHol = worked - 480;
+            if (diffHol <= 0) return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false, baseMinutes: 480 };
+            const bank = Math.min(diffHol, 120);
+            const extra = Math.max(0, diffHol - 120);
+            return { balance: diffHol, bank, extra, isDoubleExtra: false, baseMinutes: 480 };
+        }
+
+        const baseOld = (dow === 6) ? 240 : 480; // Sábado 4:00 | Seg-Sex 8:00
+        const diffOld = worked - baseOld;
+        if (diffOld > 0) {
+            const bank = Math.min(diffOld, 120);
+            const extra = Math.max(0, diffOld - 120);
+            return { balance: diffOld, bank, extra, isDoubleExtra: false, baseMinutes: baseOld };
+        }
+        return { balance: diffOld, bank: diffOld, extra: 0, isDoubleExtra: false, baseMinutes: baseOld };
+    }
+
+    // ==================== REGRA NOVA (A PARTIR DE 16/12/2026: 5x2 8:24) ====================
     // Domingo trabalhado: em dobro (2x) como Hora Extra
     if (dow === 0) {
         if (worked > 0) {
             const doubleExtra = worked * 2;
-            return { balance: doubleExtra, bank: 0, extra: doubleExtra, isDoubleExtra: true };
+            return { balance: doubleExtra, bank: 0, extra: doubleExtra, isDoubleExtra: true, baseMinutes: 0 };
         }
-        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
+        return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false, baseMinutes: 0 };
     }
 
     // Feriado trabalhado: em dobro (2x) como Hora Extra
     if (isHoliday) {
         if (obs === 'feriado-descanso' || worked === 0) {
-            return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
+            return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false, baseMinutes: 0 };
         }
         const doubleExtra = worked * 2;
-        return { balance: doubleExtra, bank: 0, extra: doubleExtra, isDoubleExtra: true };
+        return { balance: doubleExtra, bank: 0, extra: doubleExtra, isDoubleExtra: true, baseMinutes: 0 };
     }
 
-    // Escala 5x2 (Segunda a Sábado): base 8:24 (504 min)
-    const diff = worked - DAILY_BASE_MINUTES;
-    if (diff > 0) {
-        const bank = Math.min(diff, 120);
-        const extra = Math.max(0, diff - 120);
-        return { balance: diff, bank, extra, isDoubleExtra: false };
+    // Qualquer dia útil (Segunda a Sábado): base 8:24 (504 min)
+    const baseNew = 504;
+    const diffNew = worked - baseNew;
+    if (diffNew > 0) {
+        const bank = Math.min(diffNew, 120);
+        const extra = Math.max(0, diffNew - 120);
+        return { balance: diffNew, bank, extra, isDoubleExtra: false, baseMinutes: baseNew };
     }
 
-    return { balance: diff, bank: diff, extra: 0, isDoubleExtra: false };
+    return { balance: diffNew, bank: diffNew, extra: 0, isDoubleExtra: false, baseMinutes: baseNew };
 }
 
 function hasTimeSequenceError(rec) {
@@ -1276,6 +1299,7 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
     const isFuture = dateKey > todayKey;
     const isToday = dateKey === todayKey;
     const beforeMinPendingDate = dateKey < MIN_PENDING_DATE;
+    const newRule = isNewRuleDate(dateKey);
 
     const temEntrada = Boolean(rec.entrada);
     const temSaidaAlm = Boolean(rec.saida_almoco);
@@ -1283,9 +1307,9 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
     const temSaida = Boolean(rec.saida);
     const temQualquerHorario = temEntrada || temSaidaAlm || temVoltaAlm || temSaida;
 
-    const { worked, lunchMinutes, missingLunch } = calculateWorked(rec.entrada, rec.saida_almoco, rec.volta_almoco, rec.saida);
+    const { worked, lunchMinutes, missingLunch, autoLunchDeducted } = calculateWorked(rec.entrada, rec.saida_almoco, rec.volta_almoco, rec.saida, dateKey);
     const skipBalance = isFuture || (isToday && !temSaida);
-    const { balance, bank, extra, isDoubleExtra } = calculateDayBalance(worked, dow, isHoliday, obsVal, skipBalance);
+    const { balance, bank, extra, isDoubleExtra, baseMinutes } = calculateDayBalance(worked, dow, isHoliday, obsVal, dateKey, skipBalance);
 
     const obsJustificadas = ['nao-trabalhava', 'folga', 'falta', 'atestado', 'ferias', 'feriado-descanso'];
     let issue = null;
@@ -1328,8 +1352,12 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
             issue = {
                 category: 'sem_registro',
                 canIgnore: true,
-                reason: 'Dia sem batida de ponto e sem justificativa (escala 5x2).',
-                guidance: 'O que fazer: Se era uma das 2 folgas da semana, mude o Tipo do Dia para "Folga" e clique em Salvar Correção. Se faltou ou trabalhou, lance Falta/Atestado ou os horários.'
+                reason: newRule
+                    ? 'Dia sem batida de ponto e sem justificativa (escala 5x2).'
+                    : 'Dia útil (regra até 15/12) sem batida de ponto e sem justificativa.',
+                guidance: newRule
+                    ? 'O que fazer: Se era uma das 2 folgas da semana, mude o Tipo do Dia para "Folga" e clique em Salvar Correção. Se faltou ou trabalhou, lance Falta/Atestado ou os horários.'
+                    : 'O que fazer: Lance os horários trabalhados, ou marque Folga / Falta / Atestado / Não Trabalhava e clique em Salvar Correção.'
             };
         } else if (!isToday && temEntrada && temSaida) {
             if (worked > 840) {
@@ -1339,7 +1367,7 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
                     reason: `Jornada muito alta (${minutesToTime(worked)} trabalhadas) — possível erro de digitação.`,
                     guidance: 'O que fazer: Confira a Saída ou Volta do Almoço. Se o funcionário realmente trabalhou tudo isso, clique em Ignorar (Dar OK).'
                 };
-            } else if (missingLunch) {
+            } else if (newRule && missingLunch) {
                 issue = {
                     category: 'saldo_diferente',
                     canIgnore: true,
@@ -1353,7 +1381,7 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
                     reason: `Intervalo de almoço incomum (${lunchMinutes} min). Saldo do dia: ${minutesToTime(balance)}.`,
                     guidance: 'O que fazer: Confira se o intervalo foi esse mesmo. Se estiver certo, clique em Ignorar (Dar OK).'
                 };
-            } else if (dow === 0 || isHoliday) {
+            } else if (newRule && (dow === 0 || isHoliday)) {
                 const tipoDia = dow === 0 ? 'Domingo' : 'Feriado';
                 issue = {
                     category: 'saldo_diferente',
@@ -1362,11 +1390,12 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
                     guidance: 'O que fazer: Confira se os horários estão certos para pagamento em dobro. Se estiver tudo OK, clique em Ignorar (Dar OK).'
                 };
             } else if (Math.abs(balance) > PENDING_TOLERANCE_MINUTES) {
+                const baseLabel = minutesToTime(baseMinutes);
                 const diffTxt = balance > 0 ? `+${minutesToTime(balance)} acima` : `${minutesToTime(balance)} abaixo`;
                 issue = {
                     category: 'saldo_diferente',
                     canIgnore: true,
-                    reason: `Diferença maior que 30 min da jornada de 8:24: trabalhou ${minutesToTime(worked)} (${diffTxt}).`,
+                    reason: `Diferença maior que 30 min da jornada de ${baseLabel}: trabalhou ${minutesToTime(worked)} (${diffTxt}).`,
                     guidance: 'O que fazer: Se o horário está correto, clique em Ignorar (Dar OK). Se houve esquecimento ou erro, ajuste os horários acima e clique em Salvar Correção.'
                 };
             }
@@ -1376,8 +1405,8 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
     const checked = issue ? isDayChecked(emp.id, dateKey, rec, obsVal) : false;
 
     return {
-        emp, dateKey, day, dow, isHoliday, obsVal, rec,
-        worked, lunchMinutes, missingLunch,
+        emp, dateKey, day, dow, isHoliday, obsVal, rec, newRule, baseMinutes,
+        worked, lunchMinutes, missingLunch, autoLunchDeducted,
         balance, bank, extra, isDoubleExtra,
         isFuture, isToday,
         issue, checked
@@ -1489,7 +1518,7 @@ async function renderEmployeeGrid() {
         dayTypeInfo.style.color = '#92400e';
         dayTypeInfo.style.borderColor = '#fde68a';
     } else {
-        dayTypeInfo.innerHTML = '📌 Jornada diária padrão: 8:24 (Escala 5x2) · Entrada → Saída Almoço → Volta Almoço → Saída';
+        dayTypeInfo.innerHTML = '📌 Jornada diária: 8:24 (Escala 5x2) · Entrada → Saída Almoço → Volta Almoço → Saída';
         dayTypeInfo.style.background = '#eff6ff';
         dayTypeInfo.style.color = '#1e40af';
         dayTypeInfo.style.borderColor = '#bfdbfe';
@@ -1713,7 +1742,7 @@ window.switchTab = function (tab) {
     renderManagementContent();
 };
 
-/* ---------- MODAL POR DIA (CONFERÊNCIA E CORREÇÃO) ---------- */
+/* ---------- MODAL POR DIA ---------- */
 window.openDayIssueModal = async function (empId, dateKey) {
     const emp = employees.find(e => e.id == empId);
     if (!emp) return;
@@ -1752,7 +1781,8 @@ window.openDayIssueModal = async function (empId, dateKey) {
     } else {
         alertBox.className = 'day-modal-alert is-ok';
         reasonEl.textContent = '✅ Dia sem falhas pendentes';
-        guideEl.textContent = 'Você pode ajustar os horários ou o tipo do dia abaixo e clicar em Salvar Correção.';
+        const baseTxt = info.dow === 0 ? 'Descanso/Extra' : (info.newRule ? '8:24 (5x2)' : (info.dow === 6 ? '4:00 (Sáb. antigo)' : '8:00 (até 15/12)'));
+        guideEl.textContent = `Regra aplicada neste dia: ${baseTxt}. Ajuste se necessário e clique em Salvar Correção.`;
         ignoreBtn.style.display = 'none';
         reopenBtn.style.display = 'none';
     }
@@ -1769,17 +1799,17 @@ window.openDayIssueModal = async function (empId, dateKey) {
 
 window.updateDayModalPreview = function () {
     if (!dayModalContext) return;
-    const { info } = dayModalContext;
+    const { info, dateKey } = dayModalContext;
     const ent = document.getElementById('dmEntrada').value;
     const sa = document.getElementById('dmSaidaAlm').value;
     const va = document.getElementById('dmVoltaAlm').value;
     const sai = document.getElementById('dmSaida').value;
     const obs = document.getElementById('dmObs').value;
 
-    const { worked } = calculateWorked(ent, sa, va, sai);
-    const { balance, isDoubleExtra } = calculateDayBalance(worked, info.dow, info.isHoliday, obs, false);
+    const { worked, autoLunchDeducted } = calculateWorked(ent, sa, va, sai, dateKey);
+    const { balance, isDoubleExtra } = calculateDayBalance(worked, info.dow, info.isHoliday, obs, dateKey, false);
 
-    document.getElementById('dmPrevHT').textContent = minutesToTime(worked);
+    document.getElementById('dmPrevHT').textContent = minutesToTime(worked) + (autoLunchDeducted ? ' (-1h alm. auto)' : '');
     const balEl = document.getElementById('dmPrevBal');
     balEl.textContent = minutesToTime(balance) + (isDoubleExtra ? ' (2× Extra)' : '');
     balEl.className = balance >= 0 ? 'positive' : 'negative';
@@ -1826,7 +1856,7 @@ window.reopenFromDayModal = function () {
     unmarkDayChecked(empId, dateKey);
 };
 
-/* ---------- ABA 1: RESUMO GLOBAL DE PENDÊNCIAS ---------- */
+/* ---------- ABA 1: RESUMO DE PENDÊNCIAS ---------- */
 function renderPendingTab(analysis) {
     const { allIssues } = analysis;
     const catLabels = {
@@ -1946,6 +1976,17 @@ window.goToEmployeeDay = async function (empIdx, dateKey) {
 };
 
 /* ---------- ABA 2: VISÃO GERAL ---------- */
+function getPeriodDescription(year, month) {
+    const ym = `${year}-${String(month).padStart(2, '0')}`;
+    if (ym < '2026-12') {
+        return 'Regra até 15/12/2026: Seg–Sex <strong>8:00</strong> · Sábado <strong>4:00</strong> · Almoço automático após 6h.';
+    }
+    if (ym === '2026-12') {
+        return '<strong>Mês de transição proporcional:</strong> 01 a 15/12 (Seg–Sex 8:00 · Sáb 4:00 · almoço auto) → a partir de <strong>16/12</strong> (Escala 5x2 · <strong>8:24/dia</strong> todos os dias úteis · sem almoço auto · Dom/Fer 2× Extra).';
+    }
+    return 'Escala 5x2: jornada base de <strong>8:24/dia</strong> · Domingos e Feriados trabalhados: <strong>em dobro (2×) em Hora Extra</strong> · Sem almoço automático.';
+}
+
 function renderOverviewTab(analysis, year, month) {
     let rowsHtml = '';
     for (let i = 0; i < employees.length; i++) {
@@ -1974,9 +2015,7 @@ function renderOverviewTab(analysis, year, month) {
     document.getElementById('tabContent').innerHTML = `
         <div class="card-panel">
             <h3 style="margin-bottom:4px;">📊 Resumo da Equipe (${String(month).padStart(2, '0')}/${year})</h3>
-            <p style="font-size:12px;color:#64748b;margin-bottom:10px;">
-                Escala 5x2: jornada base de <strong>8:24/dia</strong> · Domingos e Feriados trabalhados: <strong>em dobro (2×) em Hora Extra</strong> · Sem almoço automático.
-            </p>
+            <p style="font-size:12px;color:#64748b;margin-bottom:10px;">${getPeriodDescription(year, month)}</p>
             <div class="table-wrapper">
                 <table class="timesheet-table" style="min-width:740px;">
                     <thead>
@@ -2018,8 +2057,7 @@ async function renderEmployeeTab(idx, analysis, year, month) {
     const html = `
         <div class="jornada-bar">
             <div>
-                <strong>👤 ${escapeHtml(emp.nome)}</strong> ·
-                Escala <strong>5x2</strong> · Meta diária: <strong>8:24</strong> · 2 folgas na semana
+                <strong>👤 ${escapeHtml(emp.nome)}</strong> · ${getPeriodDescription(year, month)}
             </div>
             <div style="font-size:11px;color:#1e40af;font-weight:600;">🔒 Clique em ⚠️ Resolver nos dias destacados ou em 💾 Salvar após editar</div>
         </div>
@@ -2071,7 +2109,7 @@ async function renderEmployeeTab(idx, analysis, year, month) {
 }
 
 function buildEmployeeRowHtml(idx, info) {
-    const { emp, day, dow, isHoliday, obsVal, rec, worked, missingLunch, balance, isDoubleExtra, issue, checked, dateKey } = info;
+    const { emp, day, dow, isHoliday, obsVal, rec, newRule, baseMinutes, worked, missingLunch, autoLunchDeducted, balance, isDoubleExtra, issue, checked, dateKey } = info;
     const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][dow];
     const monthStr = dateKey.split('-')[1];
     const draftKey = `${emp.id}_${dateKey}`;
@@ -2093,6 +2131,8 @@ function buildEmployeeRowHtml(idx, info) {
         rowClass = 'holiday-row';
     } else if (dow === 0) {
         rowClass = 'sunday-row';
+    } else if (!newRule && dow === 6) {
+        rowClass = 'saturday-row-old';
     }
     if (draft) rowClass += ' row-dirty';
 
@@ -2109,17 +2149,20 @@ function buildEmployeeRowHtml(idx, info) {
         }
     }
 
+    const htNote = autoLunchDeducted ? '<span class="row-note">(-1h alm. auto)</span>' : (missingLunch ? '<span class="row-note">s/ almoço</span>' : '');
+    const baseHint = baseMinutes > 0 ? `<span class="base-tag">meta ${minutesToTime(baseMinutes)}</span>` : '';
+
     return `
         <tr id="row-${idx}-${dateKey}" class="${rowClass}">
             <td>${String(day).padStart(2, '0')}/${monthStr}${rec.manager_intervention ? ' <span title="Alterado pelo gestor">*</span>' : ''}</td>
-            <td>${dayName}</td>
+            <td>${dayName}${baseHint}</td>
             <td><input type="time" class="time-input ${hasSeqErr ? 'time-input-error' : ''}" id="entrada-${idx}-${day}" value="${currentVals.entrada}" oninput="onRowEdit(${idx}, ${day})" onchange="onRowEdit(${idx}, ${day})"></td>
             <td><input type="time" class="time-input ${lunchErr ? 'time-input-error' : ''}" id="saida_almoco-${idx}-${day}" value="${currentVals.saida_almoco}" oninput="onRowEdit(${idx}, ${day})" onchange="onRowEdit(${idx}, ${day})"></td>
             <td><input type="time" class="time-input ${lunchErr ? 'time-input-error' : ''}" id="volta_almoco-${idx}-${day}" value="${currentVals.volta_almoco}" oninput="onRowEdit(${idx}, ${day})" onchange="onRowEdit(${idx}, ${day})"></td>
             <td><input type="time" class="time-input ${hasSeqErr ? 'time-input-error' : ''}" id="saida-${idx}-${day}" value="${currentVals.saida}" oninput="onRowEdit(${idx}, ${day})" onchange="onRowEdit(${idx}, ${day})"></td>
             <td id="cell-ht-${idx}-${day}">
                 <strong>${minutesToTime(worked)}</strong>
-                ${missingLunch ? '<span class="row-note">s/ almoço</span>' : ''}
+                ${htNote}
             </td>
             <td id="cell-bal-${idx}-${day}" class="${balance >= 0 ? 'positive' : 'negative'}" style="font-weight:700;">
                 ${minutesToTime(balance)}
@@ -2132,9 +2175,9 @@ function buildEmployeeRowHtml(idx, info) {
                     <option value="falta" ${currentVals.observacao === 'falta' ? 'selected' : ''}>Falta</option>
                     <option value="atestado" ${currentVals.observacao === 'atestado' ? 'selected' : ''}>Atestado</option>
                     <option value="ferias" ${currentVals.observacao === 'ferias' ? 'selected' : ''}>Férias</option>
-                    <option value="feriado-trabalhado" ${currentVals.observacao === 'feriado-trabalhado' ? 'selected' : ''}>Feriado Trab (2×)</option>
+                    <option value="feriado-trabalhado" ${currentVals.observacao === 'feriado-trabalhado' ? 'selected' : ''}>Feriado Trab</option>
                     <option value="feriado-descanso" ${currentVals.observacao === 'feriado-descanso' ? 'selected' : ''}>Feriado Desc</option>
-                    <option value="domingo-trabalhado" ${currentVals.observacao === 'domingo-trabalhado' ? 'selected' : ''}>Domingo Trab (2×)</option>
+                    <option value="domingo-trabalhado" ${currentVals.observacao === 'domingo-trabalhado' ? 'selected' : ''}>Domingo Trab</option>
                     <option value="nao-trabalhava" ${currentVals.observacao === 'nao-trabalhava' ? 'selected' : ''}>Não Trabalhava</option>
                 </select>
             </td>
@@ -2221,12 +2264,13 @@ window.onRowEdit = function (idx, day) {
     elSa?.classList.toggle('time-input-error', lunchErr);
     elVa?.classList.toggle('time-input-error', lunchErr);
 
-    const { worked, missingLunch } = calculateWorked(entrada, saida_almoco, volta_almoco, saida);
-    const { balance, isDoubleExtra } = calculateDayBalance(worked, dow, isHoliday, observacao, false);
+    const { worked, missingLunch, autoLunchDeducted } = calculateWorked(entrada, saida_almoco, volta_almoco, saida, dateKey);
+    const { balance, isDoubleExtra } = calculateDayBalance(worked, dow, isHoliday, observacao, dateKey, false);
 
     const cellHt = document.getElementById(`cell-ht-${idx}-${day}`);
     if (cellHt) {
-        cellHt.innerHTML = `<strong>${minutesToTime(worked)}</strong>${missingLunch ? '<span class="row-note">s/ almoço</span>' : ''}`;
+        const htNote = autoLunchDeducted ? '<span class="row-note">(-1h alm. auto)</span>' : (missingLunch ? '<span class="row-note">s/ almoço</span>' : '');
+        cellHt.innerHTML = `<strong>${minutesToTime(worked)}</strong>${htNote}`;
     }
     const cellBal = document.getElementById(`cell-bal-${idx}-${day}`);
     if (cellBal) {
@@ -2299,7 +2343,7 @@ function exportEmployeeCSV(empId, year, month) {
         const rec = empRecords[dateKey] || {};
         const info = analyzeEmployeeDay(emp, dateKey, rec, todayKey);
         const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][info.dow];
-        const obsTxt = getObservationText(rec, info.dow, info.isHoliday, Boolean(rec.entrada || rec.saida), info.obsVal);
+        const obsTxt = getObservationText(rec, info.dow, info.isHoliday, Boolean(rec.entrada || rec.saida), info.obsVal, info.newRule);
         lines.push([
             `${String(d).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`,
             dayName,
@@ -2348,16 +2392,16 @@ function verifyPrintPassword() {
     }
 }
 
-function getObservationText(rec, dow, isHoliday, temHorario, obsOverride) {
+function getObservationText(rec, dow, isHoliday, temHorario, obsOverride, newRule) {
     const obs = obsOverride !== undefined ? obsOverride : (rec.observacao || '');
     if (obs === 'nao-trabalhava') return '—';
     if (obs === 'folga') return 'Folga';
     if (obs === 'falta') return 'Falta';
     if (obs === 'atestado') return 'Atestado';
     if (obs === 'ferias') return 'Férias';
-    if (obs === 'feriado-trabalhado' || (isHoliday && temHorario)) return 'Feriado Trab (2×)';
+    if (obs === 'feriado-trabalhado' || (isHoliday && temHorario)) return newRule ? 'Feriado Trab (2×)' : 'Feriado Trab';
     if (obs === 'feriado-descanso' || (isHoliday && !temHorario)) return 'Feriado Desc';
-    if (obs === 'domingo-trabalhado' || (dow === 0 && temHorario)) return 'Domingo Trab (2×)';
+    if (obs === 'domingo-trabalhado' || (dow === 0 && temHorario)) return newRule ? 'Domingo Trab (2×)' : 'Domingo Trab';
     if (dow === 0) return 'Descanso (Dom)';
     return 'Normal';
 }
@@ -2398,7 +2442,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
         const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][info.dow];
         const r = info.rec;
         const temHorario = Boolean(r.entrada || r.saida_almoco || r.volta_almoco || r.saida);
-        const obsText = getObservationText(r, info.dow, info.isHoliday, temHorario, info.obsVal);
+        const obsText = getObservationText(r, info.dow, info.isHoliday, temHorario, info.obsVal, info.newRule);
         return `
             <tr>
                 <td>${String(info.day).padStart(2, '0')}/${String(month).padStart(2, '0')}</td>
@@ -2414,6 +2458,14 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
         `;
     }).join('');
 
+    const ym = `${year}-${String(month).padStart(2, '0')}`;
+    const footerRule = ym < '2026-12'
+        ? 'Regra até 15/12/2026: Seg-Sex 8:00 | Sábado 4:00 | Almoço automático após 6h'
+        : (ym === '2026-12'
+            ? 'Dez/2026 proporcional: 01–15/12 (Seg-Sex 8:00, Sáb 4:00, almoço auto) | 16–31/12 (Escala 5x2 8:24/dia, Dom/Fer 2× HE, sem almoço auto)'
+            : 'Escala 5x2: 8:24/dia + 2 folgas semanais | Domingos e Feriados Trab: em dobro (2×) em Hora Extra | Sem desconto automático de almoço');
+
+    const escalaHeader = ym < '2026-12' ? '8:00 / Sáb 4:00' : (ym === '2026-12' ? 'Transição 16/12 (5x2 8:24)' : '5x2 (8:24/dia)');
     const printTitle = isTest ? 'VISUALIZAÇÃO TESTE' : (upToToday ? 'FOLHA DE PONTO PARCIAL (ATÉ HOJE)' : 'FOLHA DE PONTO');
     const watermark = isTest ? '<div style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-40deg);font-size:70px;color:rgba(0,0,0,0.08);white-space:nowrap;pointer-events:none;">TESTE</div>' : '';
 
@@ -2444,7 +2496,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
     </div>
     <div class="info">
         <div><strong>Funcionário:</strong> ${escapeHtml(emp.nome)}<br><strong>CPF:</strong> ${escapeHtml(emp.cpf || '---')}</div>
-        <div><strong>Competência:</strong> ${months[month - 1]}/${year}<br><strong>Escala:</strong> 5x2 (8:24/dia)</div>
+        <div><strong>Competência:</strong> ${months[month - 1]}/${year}<br><strong>Escala:</strong> ${escalaHeader}</div>
     </div>
     <div class="stats-grid">
         <div class="stat-item"><strong>Faltas</strong><br>${st.faltas}</div>
@@ -2469,7 +2521,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
         <div style="text-align:center;"><div class="signature-line"></div>Assinatura do Responsável</div>
     </div>
     <div class="footer">
-        Escala 5x2: 8:24/dia + 2 folgas semanais | Domingos e Feriados Trab: em dobro (2×) em Hora Extra | Sem desconto automático de almoço | * Alterado pelo Gestor<br>
+        ${footerRule} | * Alterado pelo Gestor<br>
         Emitido em ${new Date().toLocaleString('pt-BR')}
     </div>
     ${!isTest ? '<script>window.onload=function(){window.print();};<\/script>' : ''}
