@@ -3,65 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Ponto - Mundo Carol</title>
+    <title>Ponto Eletrônico - Mundo Carol</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body {
-            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            background: radial-gradient(circle at top left, #1e293b 0%, #0f172a 100%);
             min-height: 100vh;
-            padding: 16px;
+            padding: 20px 16px;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             color: #0f172a;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* ================= TELA PRINCIPAL (PONTO) ================= */
+        /* ================= TELA PRINCIPAL MODERNA ================= */
         .clock-screen {
-            max-width: 560px;
-            margin: 10px auto;
-            background: #fff;
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            max-width: 680px;
+            margin: 8px auto;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         .clock-header {
-            text-align: center;
-            margin-bottom: 12px;
-            padding-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 18px;
+            margin-bottom: 16px;
             border-bottom: 1px solid #e2e8f0;
+            flex-wrap: wrap;
         }
-        .clock-header h1 { color: #0f172a; font-size: 22px; font-weight: 800; }
-        .clock-header h2 { color: #64748b; font-size: 13px; font-weight: 500; margin-top: 2px; }
-        .clock-header .date-time {
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+        }
+        .brand-text h1 {
+            color: #0f172a;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+        .brand-text p {
+            color: #64748b;
             font-size: 12px;
-            color: #475569;
-            margin-top: 6px;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+        .live-clock-box {
+            text-align: right;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 8px 14px;
+            border-radius: 12px;
+        }
+        .live-time {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0f172a;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            letter-spacing: 0.5px;
+        }
+        .live-date {
+            font-size: 11px;
+            color: #64748b;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            margin-top: 2px;
         }
-        .server-badge {
+        .server-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
             display: inline-block;
-            font-size: 10px;
-            padding: 2px 7px;
-            border-radius: 999px;
-            margin-left: 5px;
-            font-weight: 700;
         }
-        .server-ok { background: #dcfce7; color: #166534; }
-        .server-local { background: #fef3c7; color: #92400e; }
+        .server-dot.ok { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); }
+        .server-dot.local { background: #d97706; }
 
-        /* BALÃO DE PENDÊNCIAS NO TOPO (SÓ QUANTIDADE, SEM REVELAR DETALHES) */
+        /* BALÃO DISCRETO DE PENDÊNCIAS (APENAS QUANTIDADE) */
         .pending-balloon {
             display: none;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 10px 14px;
+            padding: 11px 16px;
             border-radius: 12px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             cursor: pointer;
-            transition: transform 0.15s;
+            transition: transform 0.15s, box-shadow 0.15s;
         }
-        .pending-balloon:hover { transform: translateY(-1px); }
+        .pending-balloon:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
         .pending-balloon.has-pending {
             display: flex;
             background: #fef2f2;
@@ -77,16 +130,16 @@
         .pending-balloon-left {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 9px;
             font-size: 13px;
             font-weight: 700;
         }
         .pending-count-pill {
             background: #dc2626;
             color: #fff;
-            min-width: 26px;
+            min-width: 28px;
             height: 26px;
-            padding: 0 8px;
+            padding: 0 9px;
             border-radius: 999px;
             display: inline-flex;
             align-items: center;
@@ -95,56 +148,117 @@
             font-weight: 800;
         }
         .pending-balloon.no-pending .pending-count-pill { background: #16a34a; }
-        .pending-hint { font-size: 11px; font-weight: 600; opacity: 0.8; }
+        .pending-hint { font-size: 11px; font-weight: 600; opacity: 0.85; }
 
         .info-message {
-            padding: 9px 12px;
+            padding: 9px 14px;
             border-radius: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
             font-size: 12px;
             text-align: center;
-            font-weight: 500;
+            font-weight: 600;
+            border: 1px solid transparent;
         }
 
+        /* CARDS DOS COLABORADORES */
         .employee-grid {
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
         .employee-card {
-            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
-            color: white;
-            padding: 13px 15px;
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            color: #0f172a;
+            padding: 14px 16px;
             border-radius: 14px;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            transition: transform 0.12s, box-shadow 0.12s;
-            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+            gap: 14px;
+            transition: all 0.16s ease;
         }
-        .employee-card:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3); }
-        .employee-card:active { transform: scale(0.98); }
-        .employee-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-        .clock-preview { display: flex; gap: 6px; font-size: 11px; flex-wrap: wrap; }
-        .clock-preview span {
-            background: rgba(255, 255, 255, 0.18);
-            padding: 3px 7px;
-            border-radius: 8px;
+        .employee-card:hover {
+            background: #ffffff;
+            border-color: #3b82f6;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+        }
+        .employee-card:active { transform: scale(0.99); }
+        .emp-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+        }
+        .emp-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: #fff;
+            font-weight: 800;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .employee-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .clock-preview {
+            display: flex;
+            gap: 6px;
+            font-size: 11px;
+            flex-wrap: wrap;
+        }
+        .clock-chip {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            padding: 3px 8px;
+            border-radius: 7px;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-weight: 600;
+        }
+        .clock-chip.filled {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1e40af;
         }
         .status-badge {
             font-size: 11px;
             font-weight: 700;
-            padding: 5px 10px;
+            padding: 6px 12px;
             border-radius: 999px;
             white-space: nowrap;
+            flex-shrink: 0;
         }
-        .status-complete { background: #16a34a; color: #fff; }
-        .status-incomplete { background: #f59e0b; color: #111827; }
-        .status-none { background: rgba(255, 255, 255, 0.25); color: #fff; }
+        .status-complete { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+        .status-incomplete { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .status-none { background: #e2e8f0; color: #475569; }
+
+        .clock-footer {
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .clock-footer-note {
+            font-size: 11.5px;
+            color: #64748b;
+            font-weight: 500;
+        }
 
         /* BOTÕES */
         button {
@@ -162,7 +276,7 @@
         button:hover { opacity: 0.93; }
         button:active { transform: scale(0.98); }
         button:disabled { opacity: 0.55; cursor: not-allowed; }
-        .management-btn { background: #1e293b; width: 100%; padding: 12px; font-size: 14px; }
+        .management-btn { background: #0f172a; padding: 10px 18px; font-size: 13px; }
         button.danger { background: #dc2626; }
         button.success { background: #16a34a; }
         button.warning { background: #d97706; }
@@ -217,7 +331,7 @@
             background: #f8fafc;
             border-radius: 18px;
             padding: 16px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
         }
         .management-header {
             display: flex;
@@ -288,12 +402,7 @@
         }
 
         /* ABAS */
-        .tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 12px;
-        }
+        .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
         .tab {
             padding: 8px 14px;
             background: #e2e8f0;
@@ -401,21 +510,21 @@
         .pending-guidance {
             font-size: 12px;
             color: #334155;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            padding: 6px 10px;
+            padding: 7px 10px;
             margin-bottom: 6px;
-            line-height: 1.4;
+            line-height: 1.45;
         }
         .pending-times {
             font-size: 11.5px;
             color: #64748b;
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         }
-        .pending-actions { display: flex; flex-direction: column; gap: 6px; min-width: 155px; }
+        .pending-actions { display: flex; flex-direction: column; gap: 6px; min-width: 165px; }
 
-        /* FOLHA INDIVIDUAL & CONTROLE DE ALTERAÇÕES NÃO SALVAS */
+        /* FOLHA INDIVIDUAL */
         .card-panel {
             background: #fff;
             border: 1px solid #e2e8f0;
@@ -492,7 +601,7 @@
             width: 100%;
             border-collapse: collapse;
             font-size: 11.5px;
-            min-width: 920px;
+            min-width: 900px;
         }
         .timesheet-table th {
             background: #f1f5f9;
@@ -510,7 +619,6 @@
             text-align: center;
         }
         .sunday-row { background-color: #fef2f2; }
-        .saturday-row { background-color: #eff6ff; }
         .holiday-row { background-color: #fffbeb; }
         .nao-trabalhava-row { background-color: #f1f5f9; opacity: 0.68; }
         .row-inconsistente { background-color: #fef3c7 !important; }
@@ -537,7 +645,7 @@
             border-radius: 6px;
             border: 1px solid #cbd5e1;
             background: #fff;
-            min-width: 108px;
+            min-width: 112px;
         }
         .row-note { font-size: 9.5px; color: #b45309; font-weight: 700; display: block; margin-top: 2px; }
         .extra-2x-tag { font-size: 9.5px; color: #7c3aed; font-weight: 700; display: block; margin-top: 2px; }
@@ -548,13 +656,8 @@
             display: inline-flex; align-items: center; justify-content: center;
         }
         .btn-nao-trabalhava.active { background: #dc2626; color: white; border-color: #b91c1c; }
-        .btn-fill-std {
-            width: 24px; height: 24px; border-radius: 6px; font-size: 11px; padding: 0;
-            background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;
-            display: inline-flex; align-items: center; justify-content: center;
-        }
         .btn-save-row {
-            padding: 4px 8px;
+            padding: 4px 9px;
             border-radius: 6px;
             font-size: 11px;
             font-weight: 700;
@@ -623,12 +726,12 @@
         .test-success { background: #dcfce7; color: #166534; }
         .test-error { background: #fee2e2; color: #991b1b; }
 
-        /* BLOQUEIO MOBILE & DEVICE LOCK */
+        /* BLOQUEIO MOBILE RIGOROSO + DEVICE LOCK */
         .mobile-block {
             display: none;
             position: fixed;
             inset: 0;
-            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
             color: white;
             z-index: 99999;
             justify-content: center;
@@ -637,9 +740,9 @@
             text-align: center;
         }
         .mobile-block.show { display: flex; }
-        .mobile-block-content { max-width: 420px; }
+        .mobile-block-content { max-width: 440px; }
         .mobile-block .icon { font-size: 64px; margin-bottom: 18px; display: block; }
-        .mobile-block h1 { font-size: 22px; font-weight: 800; margin-bottom: 12px; }
+        .mobile-block h1 { font-size: 23px; font-weight: 800; margin-bottom: 12px; }
         .mobile-block p { font-size: 14px; line-height: 1.6; opacity: 0.95; margin-bottom: 12px; }
         .mobile-block .alert-box {
             background: rgba(239, 68, 68, 0.18);
@@ -649,6 +752,7 @@
             margin: 18px 0;
             font-size: 13px;
             text-align: left;
+            line-height: 1.5;
         }
 
         .device-lock {
@@ -696,11 +800,11 @@
 <div id="mobileBlock" class="mobile-block">
     <div class="mobile-block-content">
         <span class="icon">🚫</span>
-        <h1>Acesso não permitido</h1>
-        <p>Este sistema foi projetado para uso <strong>exclusivo em computadores</strong> dentro da empresa.</p>
+        <h1>Acesso Exclusivo para Computadores</h1>
+        <p>Este sistema de ponto eletrônico <strong>não pode ser aberto em celulares ou tablets</strong>.</p>
         <div class="alert-box">
             <strong>⚠️ AVISO IMPORTANTE</strong><br>
-            Marcar ponto ou realizar qualquer ajuste <strong>fora do local de trabalho</strong> será considerado <strong>FRAUDE</strong>.
+            Bater ponto ou tentar acessar fora dos computadores autorizados da empresa é proibido e passível de medidas administrativas.
         </div>
         <p style="font-size: 12px; opacity: 0.75;">🔒 Mundo Carol · Ponto Eletrônico</p>
     </div>
@@ -710,10 +814,10 @@
 <div id="deviceLock" class="device-lock">
     <div class="device-lock-box">
         <div class="icon">🔒</div>
-        <h2>Acesso Restrito</h2>
-        <p>Este computador ainda não foi autorizado. Digite a senha de liberação.</p>
+        <h2>Computador não autorizado</h2>
+        <p>Digite a senha de liberação para autorizar este PC:</p>
         <input type="password" id="devicePassword" placeholder="••••••••" autocomplete="off">
-        <button onclick="verifyDevicePassword()">Desbloquear</button>
+        <button onclick="verifyDevicePassword()">Desbloquear PC</button>
         <div class="device-lock-error" id="deviceError">Senha incorreta. Tente novamente.</div>
     </div>
 </div>
@@ -724,26 +828,42 @@
     <!-- TELA DE BATER PONTO -->
     <div id="clockScreen" class="clock-screen">
         <div class="clock-header">
-            <h1>🏢 Mundo Carol</h1>
-            <h2>📅 Ponto Eletrônico</h2>
-            <div class="date-time" id="currentDateTime">Carregando horário...</div>
+            <div class="brand-wrap">
+                <div class="brand-logo">MC</div>
+                <div class="brand-text">
+                    <h1>Mundo Carol</h1>
+                    <p>Ponto Eletrônico · Escala 5x2 (8:24/dia)</p>
+                </div>
+            </div>
+            <div class="live-clock-box">
+                <div class="live-time" id="liveClockTime">--:--:--</div>
+                <div class="live-date">
+                    <span class="server-dot local" id="serverDot"></span>
+                    <span id="liveClockDate">Sincronizando...</span>
+                </div>
+            </div>
         </div>
 
         <!-- BALÃO DISCRETO DE PENDÊNCIAS (APENAS QUANTIDADE) -->
-        <div id="pendingBalloon" class="pending-balloon" onclick="showManagerModal()" title="Clique para entrar na Gestão e conferir">
+        <div id="pendingBalloon" class="pending-balloon" onclick="showManagerModal()" title="Área exclusiva do Gestor">
             <div class="pending-balloon-left">
                 <span id="pendingBalloonIcon">⚠️</span>
-                <span id="pendingBalloonText">Pendências para o gestor conferir</span>
+                <span id="pendingBalloonText">Verificando pendências...</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-                <span class="pending-hint">Gestão</span>
+                <span class="pending-hint">Conferir (Gestor)</span>
                 <span class="pending-count-pill" id="pendingBalloonCount">0</span>
             </div>
         </div>
 
         <div id="dayTypeInfo" class="info-message" style="display:none;"></div>
+
         <div class="employee-grid" id="employeeGrid"></div>
-        <button id="managementBtn" class="management-btn">🔐 Gestão do Administrador</button>
+
+        <div class="clock-footer">
+            <span class="clock-footer-note">Clique no seu nome para registrar o próximo ponto do dia.</span>
+            <button id="managementBtn" class="management-btn">🔐 Área do Gestor</button>
+        </div>
     </div>
 
     <!-- ÁREA DE GESTÃO -->
@@ -864,17 +984,20 @@
 
 <script>
 /* ============================================================
-   CONSTANTES E REGRAS DE JORNADA
+   CONSTANTES E REGRAS DO NEGÓCIO
    ============================================================ */
-const APP_VERSION = 'v3.1';
+const APP_VERSION = 'v3.2';
 const VERSION_KEY = 'mundoCarol_app_version';
 const DEVICE_PASSWORD = 'dan8301';
 const DEVICE_STORAGE_KEY = 'mundoCarol_device_unlocked';
 const CHECKED_STORAGE_KEY = 'mundoCarol_conferencias_v1';
 
-// Jornada diária: 8h24m = 504 minutos (Seg-Sex) | Sábado: 4h = 240 minutos
-const DAILY_BASE_SEG_SEX = 504; // 8:24
-const DAILY_BASE_SABADO = 240;  // 4:00
+// Escala 5x2: todos os dias úteis (inclusive Sábado) têm 8:24 = 504 minutos
+const DAILY_BASE_MINUTES = 504; // 8:24
+// Tolerância para não gerar pendência de conferência: até ±30 minutos no dia
+const PENDING_TOLERANCE_MINUTES = 30;
+// Não considerar pendências antes de Dezembro/2026
+const MIN_PENDING_DATE = '2026-12-01';
 
 const SB_URL = 'https://cwtinzjbjffilxuglufw.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN3dGluempiamZmaWx4dWdsdWZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0MDY1OTgsImV4cCI6MjA5NTk4MjU5OH0.zlPbCUYrEZm3vxxZEosDu5Ym-ljJIWHQjLroi44ZAkU';
@@ -883,7 +1006,7 @@ const sbClient = supabase.createClient(SB_URL, SB_KEY);
 let employees = [];
 let holidays = [];
 let recordsByEmp = {};
-let draftRows = {}; // Rascunhos pendentes de salvamento manual: { "empId_dateKey": { entrada, saida_almoco, volta_almoco, saida, observacao } }
+let draftRows = {};
 
 let activeTab = 'pending';
 let pendingFilterCat = 'all';
@@ -894,9 +1017,11 @@ let selectedEmployee = null;
 let pendingPrintData = null;
 let isClocking = false;
 let confirmTimer = null;
+let serverTimeOffsetMs = 0;
+let serverTimeSynced = false;
 
 /* ============================================================
-   SEGURANÇA E INICIALIZAÇÃO DE DISPOSITIVO
+   BLOQUEIO MOBILE RIGOROSO + LIBERAÇÃO DE PC
    ============================================================ */
 function verificarVersao() {
     try {
@@ -915,9 +1040,28 @@ function verificarVersao() {
 
 function isMobileDevice() {
     const ua = navigator.userAgent || navigator.vendor || window.opera || '';
-    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
-    const isMobilePlatform = navigator.userAgentData && navigator.userAgentData.mobile === true;
-    return isMobileUA || isMobilePlatform;
+    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet|Silk|Kindle/i.test(ua);
+    const isMobileClientHint = navigator.userAgentData && navigator.userAgentData.mobile === true;
+    const isCoarsePointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    const minScreenDim = Math.min(window.screen.width || 9999, window.screen.height || 9999);
+    const isSmallViewport = window.innerWidth < 760;
+
+    // Bloqueia se for UA mobile/tablet, pointer primário touch em tela < 1024px, ou tela física de celular
+    if (isMobileUA || isMobileClientHint) return true;
+    if (isCoarsePointer && (minScreenDim < 900 || isSmallViewport)) return true;
+    if (hasTouch && minScreenDim < 650) return true;
+    return false;
+}
+
+function enforceDesktopOnly() {
+    const mobile = isMobileDevice();
+    document.getElementById('mobileBlock').classList.toggle('show', mobile);
+    if (mobile) {
+        document.getElementById('appRoot').style.display = 'none';
+        document.getElementById('deviceLock').classList.remove('show');
+    }
+    return mobile;
 }
 
 function isDeviceUnlocked() {
@@ -968,17 +1112,48 @@ function escapeHtml(str) {
         .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
+function getInitials(nome) {
+    const parts = String(nome || '').trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return '?';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
 async function getServerTime() {
     try {
         const { data, error } = await sbClient.rpc('get_server_time');
         if (!error && data) {
             const d = new Date(data);
             if (!isNaN(d.getTime()) && d.getFullYear() >= 2020) {
+                serverTimeOffsetMs = d.getTime() - Date.now();
+                serverTimeSynced = true;
                 return { date: d, fromServer: true };
             }
         }
     } catch (e) {}
+    serverTimeSynced = false;
     return { date: new Date(), fromServer: false };
+}
+
+function getNowEstimated() {
+    return new Date(Date.now() + serverTimeOffsetMs);
+}
+
+function updateLiveClockDisplay() {
+    const now = getNowEstimated();
+    const timeEl = document.getElementById('liveClockTime');
+    const dateEl = document.getElementById('liveClockDate');
+    const dotEl = document.getElementById('serverDot');
+    if (timeEl) {
+        timeEl.textContent = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    if (dateEl) {
+        dateEl.textContent = now.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
+    }
+    if (dotEl) {
+        dotEl.className = `server-dot ${serverTimeSynced ? 'ok' : 'local'}`;
+        dotEl.title = serverTimeSynced ? 'Horário sincronizado com o servidor' : 'Horário local';
+    }
 }
 
 async function getTodayKeyAsync() {
@@ -1137,7 +1312,6 @@ async function registrarLogGestor(funcionarioId, funcionarioNome, dataAlteracao,
     } catch (e) {}
 }
 
-// Salva uma única batida do funcionário na tela do relógio
 async function saveClockPunch(empId, date, field, val) {
     try {
         const { data: existingList, error: selectError } = await sbClient
@@ -1182,7 +1356,6 @@ async function saveClockPunch(empId, date, field, val) {
     }
 }
 
-// Salva a linha inteira manualmente quando o gestor clica em "Salvar"
 async function saveManagerRowToDb(empId, dateKey, newValues) {
     try {
         const { data: existingList, error: selectError } = await sbClient
@@ -1228,7 +1401,6 @@ async function saveManagerRowToDb(empId, dateKey, newValues) {
         if (!recordsByEmp[empId]) recordsByEmp[empId] = {};
         recordsByEmp[empId][dateKey] = savedRow;
 
-        // Registra logs apenas dos campos realmente alterados
         const emp = employees.find(e => e.id == empId);
         const labels = {
             entrada: 'Entrada',
@@ -1252,7 +1424,8 @@ async function saveManagerRowToDb(empId, dateKey, newValues) {
 }
 
 /* ============================================================
-   REGRAS DE CÁLCULO (SEM ALMOÇO AUTO, 8:24/DIA, DOM/FER EM DOBRO)
+   REGRAS DE CÁLCULO: ESCALA 5x2 (8:24/DIA), SEM ALMOÇO AUTO,
+   DOMINGO/FERIADO EM DOBRO (2x) COMO HE, TOLERÂNCIA ±30MIN
    ============================================================ */
 function resolveEffectiveObs(rec, dow, isHoliday) {
     const temHorario = Boolean(rec.entrada || rec.saida_almoco || rec.volta_almoco || rec.saida);
@@ -1293,7 +1466,7 @@ function calculateDayBalance(worked, dow, isHoliday, obs, skipBalanceForUnclosed
         return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
     }
 
-    // Domingo trabalhado: em dobro (2x), sempre como Hora Extra
+    // Domingo trabalhado: em dobro (2x) como Hora Extra
     if (dow === 0) {
         if (worked > 0) {
             const doubleExtra = worked * 2;
@@ -1302,7 +1475,7 @@ function calculateDayBalance(worked, dow, isHoliday, obs, skipBalanceForUnclosed
         return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
     }
 
-    // Feriado trabalhado: em dobro (2x), sempre como Hora Extra
+    // Feriado trabalhado: em dobro (2x) como Hora Extra
     if (isHoliday) {
         if (obs === 'feriado-descanso' || worked === 0) {
             return { balance: 0, bank: 0, extra: 0, isDoubleExtra: false };
@@ -1311,11 +1484,8 @@ function calculateDayBalance(worked, dow, isHoliday, obs, skipBalanceForUnclosed
         return { balance: doubleExtra, bank: 0, extra: doubleExtra, isDoubleExtra: true };
     }
 
-    // Dias úteis: Seg-Sex 8:24 (504 min) | Sábado 4:00 (240 min)
-    // Extrapolou -> saldo positivo | Faltou -> saldo negativo
-    const baseMinutes = (dow === 6) ? DAILY_BASE_SABADO : DAILY_BASE_SEG_SEX;
-    const diff = worked - baseMinutes;
-
+    // Qualquer dia útil (Segunda a Sábado na escala 5x2): base 8:24 (504 min)
+    const diff = worked - DAILY_BASE_MINUTES;
     if (diff > 0) {
         // Até 2h (120 min) vai para Banco de Horas; acima disso vai para Hora Extra
         const bank = Math.min(diff, 120);
@@ -1346,6 +1516,7 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
     const obsVal = resolveEffectiveObs(rec, dow, isHoliday);
     const isFuture = dateKey > todayKey;
     const isToday = dateKey === todayKey;
+    const beforeMinPendingDate = dateKey < MIN_PENDING_DATE;
 
     const temEntrada = Boolean(rec.entrada);
     const temSaidaAlm = Boolean(rec.saida_almoco);
@@ -1358,29 +1529,30 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
     const { balance, bank, extra, isDoubleExtra } = calculateDayBalance(worked, dow, isHoliday, obsVal, skipBalance);
 
     const obsJustificadas = ['nao-trabalhava', 'folga', 'falta', 'atestado', 'ferias', 'feriado-descanso'];
-    let issue = null; // { category, reason, guidance }
+    let issue = null;
 
-    if (!isFuture && !obsJustificadas.includes(obsVal)) {
+    // Pendências só são geradas a partir de Dezembro/2026 (2026-12-01)
+    if (!beforeMinPendingDate && !isFuture && !obsJustificadas.includes(obsVal)) {
         const seqErr = hasTimeSequenceError(rec);
         if (seqErr) {
             issue = {
                 category: 'erro',
                 reason: `Horários fora de ordem: ${seqErr}.`,
-                guidance: 'O que fazer: Clique em "Corrigir na Folha", ajuste os horários na ordem certa e clique em Salvar.'
+                guidance: 'O que fazer: Clique em "Corrigir na Folha", ajuste os horários na ordem certa e clique em 💾 Salvar.'
             };
         } else if (temSaidaAlm && !temVoltaAlm) {
             if (!isToday || temSaida) {
                 issue = {
                     category: 'erro',
                     reason: `Registrou Saída para Almoço (${rec.saida_almoco}), mas não registrou Volta do Almoço.`,
-                    guidance: 'O que fazer: Verifique o horário que voltou e preencha a Volta do Almoço (ou apague a Saída Almoço se não houve intervalo).'
+                    guidance: 'O que fazer: Preencha a Volta do Almoço ou apague a Saída Almoço se não houve intervalo, depois clique em 💾 Salvar.'
                 };
             }
         } else if (!temSaidaAlm && temVoltaAlm) {
             issue = {
                 category: 'erro',
                 reason: `Registrou Volta do Almoço (${rec.volta_almoco}), mas falta a Saída para Almoço.`,
-                guidance: 'O que fazer: Preencha a Saída para Almoço ou apague a Volta do Almoço se não houve intervalo.'
+                guidance: 'O que fazer: Preencha a Saída para Almoço ou apague a Volta do Almoço se não houve intervalo, depois clique em 💾 Salvar.'
             };
         } else if (!isToday && temQualquerHorario && (!temEntrada || !temSaida)) {
             issue = {
@@ -1388,13 +1560,13 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
                 reason: !temEntrada
                     ? 'Há marcações no dia, mas faltou bater a Entrada.'
                     : `Bateu Entrada (${rec.entrada}), mas esqueceu de bater a Saída final.`,
-                guidance: 'O que fazer: Confirme com o funcionário o horário faltante, preencha na folha e clique em Salvar.'
+                guidance: 'O que fazer: Confirme com o funcionário o horário faltante, preencha na folha e clique em 💾 Salvar.'
             };
         } else if (!isToday && !temQualquerHorario && dow !== 0 && !isHoliday) {
             issue = {
                 category: 'sem_registro',
-                reason: 'Dia útil sem nenhuma batida de ponto e sem justificativa lançada.',
-                guidance: 'O que fazer: Se trabalhou, lance os horários (ou use ⚡). Se não trabalhou, selecione Folga, Falta, Atestado, Férias ou Não Trabalhava e clique em Salvar.'
+                reason: 'Dia sem batida de ponto e sem justificativa (escala 5x2).',
+                guidance: 'O que fazer: Se era uma das 2 folgas da semana, selecione "Folga" e clique em 💾 Salvar. Se faltou ou trabalhou, lance Falta/Atestado ou os horários.'
             };
         } else if (!isToday && temEntrada && temSaida) {
             if (worked > 840) {
@@ -1406,29 +1578,29 @@ function analyzeEmployeeDay(emp, dateKey, rec, todayKey) {
             } else if (missingLunch) {
                 issue = {
                     category: 'saldo_diferente',
-                    reason: `Trabalhou ${minutesToTime(worked)} (> 6h) sem batida de almoço. Não foi feito desconto automático de intervalo.`,
-                    guidance: `O que fazer: Se fez almoço, lance Saída e Volta do Almoço. Se realmente trabalhou direto sem intervalo, clique em "Conferido" para ignorar este aviso. (Saldo atual: ${minutesToTime(balance)})`
+                    reason: `Trabalhou ${minutesToTime(worked)} (> 6h) sem batida de almoço (não há desconto automático).`,
+                    guidance: `O que fazer: Se fez intervalo, lance Saída/Volta Almoço. Se trabalhou direto sem intervalo, clique em "✅ Conferido (Ignorar)". (Saldo: ${minutesToTime(balance)})`
                 };
             } else if (temSaidaAlm && temVoltaAlm && (lunchMinutes < 25 || lunchMinutes > 150)) {
                 issue = {
                     category: 'saldo_diferente',
                     reason: `Intervalo de almoço incomum (${lunchMinutes} min). Saldo do dia: ${minutesToTime(balance)}.`,
-                    guidance: 'O que fazer: Confira se o intervalo foi realmente esse. Se estiver certo, clique em "Conferido" para dispensar.'
+                    guidance: 'O que fazer: Confira se o intervalo foi realmente esse. Se estiver correto, clique em "✅ Conferido (Ignorar)".'
                 };
             } else if (dow === 0 || isHoliday) {
                 const tipoDia = dow === 0 ? 'Domingo' : 'Feriado';
                 issue = {
                     category: 'saldo_diferente',
                     reason: `Trabalho em ${tipoDia}: ${minutesToTime(worked)} trabalhadas, contando em dobro = ${minutesToTime(extra)} de Hora Extra.`,
-                    guidance: 'O que fazer: Confira se os horários estão certos. Se estiver tudo OK para pagar em dobro, clique em "Conferido".'
+                    guidance: 'O que fazer: Confira se os horários estão certos para pagamento em dobro. Se estiver tudo OK, clique em "✅ Conferido (Ignorar)".'
                 };
-            } else if (balance !== 0) {
-                const baseTxt = dow === 6 ? '4:00' : '8:24';
+            } else if (Math.abs(balance) > PENDING_TOLERANCE_MINUTES) {
+                // Só gera falha se extrapolar 30 min para mais ou para menos
                 const diffTxt = balance > 0 ? `+${minutesToTime(balance)} acima` : `${minutesToTime(balance)} abaixo`;
                 issue = {
                     category: 'saldo_diferente',
-                    reason: `Saldo diferente da jornada padrão (${baseTxt}): trabalhou ${minutesToTime(worked)} (${diffTxt}).`,
-                    guidance: 'O que fazer: Se o funcionário realmente entrou/saiu nesse horário, clique em "Conferido" para confirmar o saldo. Se foi esquecimento, clique em "Corrigir na Folha".'
+                    reason: `Diferença maior que 30 min da jornada de 8:24: trabalhou ${minutesToTime(worked)} (${diffTxt}).`,
+                    guidance: 'O que fazer: Se o funcionário realmente cumpriu esse horário, clique em "✅ Conferido (Ignorar)". Se houve esquecimento ou erro, clique em "Corrigir na Folha".'
                 };
             }
         }
@@ -1507,22 +1679,16 @@ async function renderEmployeeGrid() {
     const grid = document.getElementById('employeeGrid');
     if (!grid) return;
 
-    const { date: now, fromServer } = await getServerTime();
+    const { date: now } = await getServerTime();
+    updateLiveClockDisplay();
+
     const year = now.getFullYear();
     const month = now.getMonth() + 1;
     const todayKey = toDateKey(now);
 
     await Promise.all([loadEmployees(), loadHolidays(), loadMonthAllRecords(year, month)]);
 
-    const dateElem = document.getElementById('currentDateTime');
-    if (dateElem) {
-        const badge = fromServer
-            ? '<span class="server-badge server-ok">Horário Oficial</span>'
-            : '<span class="server-badge server-local">Horário Local</span>';
-        dateElem.innerHTML = `${now.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}${badge}`;
-    }
-
-    // Balão de pendências (somente a quantidade, sem detalhes)
+    // Balão de pendências (somente quantidade, sem revelar detalhes)
     const { allIssues } = collectMonthAnalysis(year, month, todayKey);
     const openPending = allIssues.filter(i => !i.checked).length;
     const balloon = document.getElementById('pendingBalloon');
@@ -1533,7 +1699,7 @@ async function renderEmployeeGrid() {
     if (openPending > 0) {
         balloon.className = 'pending-balloon has-pending';
         balloonIcon.textContent = '⚠️';
-        balloonText.textContent = openPending === 1 ? '1 pendência para o gestor conferir' : `${openPending} pendências para o gestor conferir`;
+        balloonText.textContent = openPending === 1 ? '1 pendência para conferência do gestor' : `${openPending} pendências para conferência do gestor`;
         balloonCount.textContent = openPending;
     } else {
         balloon.className = 'pending-balloon no-pending';
@@ -1547,32 +1713,31 @@ async function renderEmployeeGrid() {
     const dayTypeInfo = document.getElementById('dayTypeInfo');
     dayTypeInfo.style.display = 'block';
     if (dow === 0) {
-        dayTypeInfo.innerHTML = '📅 <strong>Domingo:</strong> Descanso semanal. Se trabalhar, conta em dobro como Hora Extra.';
+        dayTypeInfo.innerHTML = '📅 Domingo · Descanso semanal (se trabalhar, conta em dobro como Hora Extra).';
         dayTypeInfo.style.background = '#fef2f2';
         dayTypeInfo.style.color = '#991b1b';
+        dayTypeInfo.style.borderColor = '#fecaca';
     } else if (isHoliday) {
-        dayTypeInfo.innerHTML = '🎉 <strong>Feriado:</strong> Descanso. Se trabalhar, conta em dobro como Hora Extra.';
+        dayTypeInfo.innerHTML = '🎉 Feriado · Descanso (se trabalhar, conta em dobro como Hora Extra).';
         dayTypeInfo.style.background = '#fffbeb';
         dayTypeInfo.style.color = '#92400e';
-    } else if (dow === 6) {
-        dayTypeInfo.innerHTML = '📌 <strong>Sábado:</strong> Jornada de 4:00 · Registre suas batidas normalmente.';
-        dayTypeInfo.style.background = '#eff6ff';
-        dayTypeInfo.style.color = '#1e40af';
+        dayTypeInfo.style.borderColor = '#fde68a';
     } else {
-        dayTypeInfo.innerHTML = '📌 <strong>Dia útil (8:24):</strong> Entrada → Saída Almoço → Volta Almoço → Saída';
+        dayTypeInfo.innerHTML = '📌 Jornada diária padrão: 8:24 (Escala 5x2) · Entrada → Saída Almoço → Volta Almoço → Saída';
         dayTypeInfo.style.background = '#eff6ff';
         dayTypeInfo.style.color = '#1e40af';
+        dayTypeInfo.style.borderColor = '#bfdbfe';
     }
 
     grid.innerHTML = '';
     for (const emp of employees) {
         const empRecords = recordsByEmp[emp.id] || {};
         const today = empRecords[todayKey] || {};
-        const nome = emp.nome.split(' ')[0];
+        const nome = emp.nome;
 
         let status = '', sClass = '';
         if ((dow === 0 || isHoliday) && !today.entrada) {
-            status = dow === 0 ? '✅ Domingo' : '✅ Feriado';
+            status = dow === 0 ? 'Descanso (Dom)' : 'Feriado';
             sClass = 'status-complete';
         } else if (today.entrada && today.saida_almoco && today.volta_almoco && today.saida) {
             status = '✅ Completo';
@@ -1584,20 +1749,26 @@ async function renderEmployeeGrid() {
             status = '🟡 Em andamento';
             sClass = 'status-incomplete';
         } else {
-            status = '⚪ Pendente';
+            status = '⚪ Aguardando';
             sClass = 'status-none';
         }
+
+        const chip = (label, val) =>
+            `<span class="clock-chip ${val ? 'filled' : ''}">${label}: ${val || '--:--'}</span>`;
 
         const card = document.createElement('div');
         card.className = 'employee-card';
         card.innerHTML = `
-            <div class="employee-info">
-                <h3>${escapeHtml(nome)}</h3>
-                <div class="clock-preview">
-                    <span>⏰ ${today.entrada || '--:--'}</span>
-                    <span>🍽️ ${today.saida_almoco || '--:--'}</span>
-                    <span>🍽️ ${today.volta_almoco || '--:--'}</span>
-                    <span>🏠 ${today.saida || '--:--'}</span>
+            <div class="emp-left">
+                <div class="emp-avatar">${escapeHtml(getInitials(nome))}</div>
+                <div class="employee-info">
+                    <h3>${escapeHtml(nome)}</h3>
+                    <div class="clock-preview">
+                        ${chip('Ent', today.entrada)}
+                        ${chip('S.Alm', today.saida_almoco)}
+                        ${chip('V.Alm', today.volta_almoco)}
+                        ${chip('Saída', today.saida)}
+                    </div>
                 </div>
             </div>
             <div class="status-badge ${sClass}">${status}</div>
@@ -1776,13 +1947,13 @@ window.switchTab = function (tab) {
     renderManagementContent();
 };
 
-/* ---------- ABA 1: PENDÊNCIAS COM EXPLICAÇÃO ---------- */
+/* ---------- ABA 1: PENDÊNCIAS EXPLICATIVAS ---------- */
 function renderPendingTab(analysis) {
     const { allIssues } = analysis;
     const catLabels = {
         erro: 'Erro / Incompleto',
-        sem_registro: 'Esqueceu de bater',
-        saldo_diferente: 'Saldo / Conferência'
+        sem_registro: 'Sem registro',
+        saldo_diferente: 'Saldo > 30min / Conferência'
     };
 
     const openCount = allIssues.filter(i => !i.checked).length;
@@ -1815,7 +1986,7 @@ function renderPendingTab(analysis) {
             <button class="filter-pill ${pendingFilterCat === 'all' ? 'active' : ''}" onclick="setPendingFilter('all')">Em aberto (${openCount})</button>
             <button class="filter-pill ${pendingFilterCat === 'erro' ? 'active' : ''}" onclick="setPendingFilter('erro')">🔴 Erros/Incompletos (${errCount})</button>
             <button class="filter-pill ${pendingFilterCat === 'sem_registro' ? 'active' : ''}" onclick="setPendingFilter('sem_registro')">🟠 Sem registro (${missCount})</button>
-            <button class="filter-pill ${pendingFilterCat === 'saldo_diferente' ? 'active' : ''}" onclick="setPendingFilter('saldo_diferente')">🟡 Saldo/Conferência (${diffCount})</button>
+            <button class="filter-pill ${pendingFilterCat === 'saldo_diferente' ? 'active' : ''}" onclick="setPendingFilter('saldo_diferente')">🟡 Saldo &gt; 30min (${diffCount})</button>
             <button class="filter-pill ${pendingFilterCat === 'checked' ? 'active' : ''}" onclick="setPendingFilter('checked')">✅ Conferidos (${checkedCount})</button>
             <select onchange="setPendingEmpFilter(this.value)">
                 <option value="all">Todos os funcionários</option>
@@ -1829,7 +2000,9 @@ function renderPendingTab(analysis) {
             <div class="card-panel" style="text-align:center;padding:30px;">
                 <div style="font-size:32px;">✅</div>
                 <h3 style="margin:8px 0 4px;">Nenhuma pendência neste filtro</h3>
-                <p style="color:#64748b;font-size:13px;">Todos os tópicos foram corrigidos ou conferidos.</p>
+                <p style="color:#64748b;font-size:13px;">
+                    ${currentMonthYear < '2026-12' ? 'Meses anteriores a Dezembro/2026 não exibem pendências.' : 'Tudo conferido e dentro da tolerância de ±30 min.'}
+                </p>
             </div>`;
     } else {
         html += `<div class="pending-list">`;
@@ -1852,7 +2025,7 @@ function renderPendingTab(analysis) {
                         </div>
                         <div class="pending-reason">${escapeHtml(item.issue.reason)}</div>
                         <div class="pending-guidance">💡 ${escapeHtml(item.issue.guidance)}</div>
-                        <div class="pending-times">${timesStr} • Trab.: ${minutesToTime(item.worked)} • Saldo/Extra: ${minutesToTime(item.balance)}</div>
+                        <div class="pending-times">${timesStr} • Trab.: ${minutesToTime(item.worked)} • Saldo/HE: ${minutesToTime(item.balance)}</div>
                     </div>
                     <div class="pending-actions">
                         <button class="btn-small" onclick="goToEmployeeDay(${empIdx}, '${item.dateKey}')">✏️ Corrigir na Folha</button>
@@ -1860,7 +2033,7 @@ function renderPendingTab(analysis) {
                             <button class="btn-small success" onclick="markDayChecked(${item.emp.id}, '${item.dateKey}')">✅ Conferido (Ignorar)</button>
                         ` : ''}
                         ${item.checked ? `
-                            <button class="btn-small secondary" onclick="unmarkDayChecked(${item.emp.id}, '${item.dateKey}')">↩ Reabrir pendência</button>
+                            <button class="btn-small secondary" onclick="unmarkDayChecked(${item.emp.id}, '${item.dateKey}')">↩ Reabrir</button>
                         ` : ''}
                     </div>
                 </div>
@@ -1928,7 +2101,7 @@ function renderOverviewTab(analysis, year, month) {
         <div class="card-panel">
             <h3 style="margin-bottom:4px;">📊 Resumo da Equipe (${String(month).padStart(2, '0')}/${year})</h3>
             <p style="font-size:12px;color:#64748b;margin-bottom:10px;">
-                Jornada: Seg–Sex <strong>8:24</strong> · Sábado <strong>4:00</strong> · Domingos e Feriados trabalhados: <strong>em dobro (2×) em Hora Extra</strong> · Sem almoço automático.
+                Escala 5x2: jornada base de <strong>8:24/dia</strong> (sem horário fixo de entrada/saída) · Domingos e Feriados trabalhados: <strong>em dobro (2×) em Hora Extra</strong> · Sem almoço automático.
             </p>
             <div class="table-wrapper">
                 <table class="timesheet-table" style="min-width:740px;">
@@ -1972,8 +2145,7 @@ async function renderEmployeeTab(idx, analysis, year, month) {
         <div class="jornada-bar">
             <div>
                 <strong>👤 ${escapeHtml(emp.nome)}</strong> ·
-                Seg-Sex: <strong>${emp.jornada_seg_sex_entrada || '--:--'} às ${emp.jornada_seg_sex_saida || '--:--'}</strong> (base <strong>8:24</strong>) ·
-                Sáb: <strong>${emp.jornada_sabado_entrada || '--:--'} às ${emp.jornada_sabado_saida || '--:--'}</strong> (base <strong>4:00</strong>)
+                Escala <strong>5x2</strong> · Meta diária: <strong>8:24</strong> (sem horário exato fixo) · 2 folgas na semana
             </div>
             <div style="font-size:11px;color:#1e40af;font-weight:600;">🔒 Alterações NÃO salvam sozinhas — clique em 💾 Salvar na linha</div>
         </div>
@@ -2035,7 +2207,6 @@ function buildEmployeeRowHtml(idx, info) {
     if (currentVals.observacao === 'nao-trabalhava') rowClass = 'nao-trabalhava-row';
     else if (isHoliday) rowClass = 'holiday-row';
     else if (dow === 0) rowClass = 'sunday-row';
-    else if (dow === 6) rowClass = 'saturday-row';
     if (issue && !checked && issue.category === 'erro') rowClass += ' row-inconsistente';
     if (draft) rowClass += ' row-dirty';
 
@@ -2077,8 +2248,7 @@ function buildEmployeeRowHtml(idx, info) {
                 <div style="display:flex;gap:4px;justify-content:center;align-items:center;">
                     <button class="btn-save-row" onclick="saveRowManual(${idx}, ${day})" title="Salvar alterações desta linha">💾 Salvar</button>
                     <button class="btn-undo-row" onclick="undoRowDraft(${idx}, ${day})" title="Desfazer alterações">↩</button>
-                    <button class="btn-fill-std" onclick="fillStandardHoursDraft(${idx}, ${day})" title="Preencher horário padrão (não salva ainda)">⚡</button>
-                    <button id="btn-nt-${idx}-${day}" class="btn-nao-trabalhava ${isNaoTrab ? 'active' : ''}" onclick="toggleNaoTrabalhavaDraft(${idx}, ${day})" title="Marcar Não Trabalhava (não salva ainda)">✕</button>
+                    <button id="btn-nt-${idx}-${day}" class="btn-nao-trabalhava ${isNaoTrab ? 'active' : ''}" onclick="toggleNaoTrabalhavaDraft(${idx}, ${day})" title="Marcar Não Trabalhava (depois clique em Salvar)">✕</button>
                 </div>
             </td>
         </tr>
@@ -2108,18 +2278,24 @@ window.setSheetFilter = function (mode) {
     renderManagementContent();
 };
 
-// Edição local (rascunho) — NÃO salva no banco até o gestor clicar em "Salvar"
+// Edição local — NÃO salva automaticamente, e atualiza bordas e preview em tempo real
 window.onRowEdit = function (idx, day) {
     const emp = employees[idx];
     const [year, month] = currentMonthYear.split('-').map(Number);
     const dateKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     const draftKey = `${emp.id}_${dateKey}`;
 
-    const entrada = document.getElementById(`entrada-${idx}-${day}`)?.value || '';
-    const saida_almoco = document.getElementById(`saida_almoco-${idx}-${day}`)?.value || '';
-    const volta_almoco = document.getElementById(`volta_almoco-${idx}-${day}`)?.value || '';
-    const saida = document.getElementById(`saida-${idx}-${day}`)?.value || '';
-    const observacao = document.getElementById(`obs-${idx}-${day}`)?.value || '';
+    const elEnt = document.getElementById(`entrada-${idx}-${day}`);
+    const elSa = document.getElementById(`saida_almoco-${idx}-${day}`);
+    const elVa = document.getElementById(`volta_almoco-${idx}-${day}`);
+    const elSai = document.getElementById(`saida-${idx}-${day}`);
+    const elObs = document.getElementById(`obs-${idx}-${day}`);
+
+    const entrada = elEnt?.value || '';
+    const saida_almoco = elSa?.value || '';
+    const volta_almoco = elVa?.value || '';
+    const saida = elSai?.value || '';
+    const observacao = elObs?.value || '';
 
     const original = (recordsByEmp[emp.id] && recordsByEmp[emp.id][dateKey]) || {};
     const dow = new Date(year, month - 1, day).getDay();
@@ -2134,13 +2310,23 @@ window.onRowEdit = function (idx, day) {
         observacao !== (origObs || '');
 
     const rowEl = document.getElementById(`row-${idx}-${dateKey}`);
+    const draftObj = { entrada, saida_almoco, volta_almoco, saida, observacao };
+
     if (changed) {
-        draftRows[draftKey] = { entrada, saida_almoco, volta_almoco, saida, observacao };
+        draftRows[draftKey] = draftObj;
         rowEl?.classList.add('row-dirty');
     } else {
         delete draftRows[draftKey];
         rowEl?.classList.remove('row-dirty');
     }
+
+    // Atualiza bordas vermelhas imediatamente
+    const hasSeqErr = Boolean(hasTimeSequenceError(draftObj));
+    const lunchErr = Boolean((saida_almoco && !volta_almoco) || (!saida_almoco && volta_almoco));
+    elEnt?.classList.toggle('time-input-error', hasSeqErr);
+    elSai?.classList.toggle('time-input-error', hasSeqErr);
+    elSa?.classList.toggle('time-input-error', lunchErr);
+    elVa?.classList.toggle('time-input-error', lunchErr);
 
     // Preview instantâneo de H.T. e Saldo na linha
     const { worked, missingLunch } = calculateWorked(entrada, saida_almoco, volta_almoco, saida);
@@ -2160,29 +2346,6 @@ window.onRowEdit = function (idx, day) {
     if (ntBtn) ntBtn.classList.toggle('active', observacao === 'nao-trabalhava');
 
     document.getElementById('unsavedBanner')?.classList.toggle('show', hasUnsavedDrafts());
-};
-
-window.fillStandardHoursDraft = function (idx, day) {
-    const emp = employees[idx];
-    const [year, month] = currentMonthYear.split('-').map(Number);
-    const dow = new Date(year, month - 1, day).getDay();
-    if (dow === 0) {
-        showMessage('Domingo não possui horário padrão cadastrado.', 'Aviso');
-        return;
-    }
-
-    const ent = dow === 6 ? emp.jornada_sabado_entrada : emp.jornada_seg_sex_entrada;
-    const sai = dow === 6 ? emp.jornada_sabado_saida : emp.jornada_seg_sex_saida;
-    if (!ent || !sai) {
-        showMessage('Cadastre os horários de referência em 👥 Equipe.', 'Horário não configurado');
-        return;
-    }
-
-    document.getElementById(`entrada-${idx}-${day}`).value = ent;
-    document.getElementById(`saida_almoco-${idx}-${day}`).value = dow === 6 ? '' : '12:00';
-    document.getElementById(`volta_almoco-${idx}-${day}`).value = dow === 6 ? '' : '13:00';
-    document.getElementById(`saida-${idx}-${day}`).value = sai;
-    onRowEdit(idx, day);
 };
 
 window.toggleNaoTrabalhavaDraft = function (idx, day) {
@@ -2236,7 +2399,7 @@ function exportEmployeeCSV(empId, year, month) {
     if (!emp) return;
     const empRecords = recordsByEmp[emp.id] || {};
     const days = new Date(year, month, 0).getDate();
-    const todayKey = toDateKey(new Date());
+    const todayKey = toDateKey(getNowEstimated());
 
     const lines = [['Data', 'Dia', 'Entrada', 'Saida Almoco', 'Volta Almoco', 'Saida', 'Horas Trabalhadas', 'Saldo/HE', 'Banco', 'Hora Extra', 'Observacao']];
     for (let d = 1; d <= days; d++) {
@@ -2389,7 +2552,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
     </div>
     <div class="info">
         <div><strong>Funcionário:</strong> ${escapeHtml(emp.nome)}<br><strong>CPF:</strong> ${escapeHtml(emp.cpf || '---')}</div>
-        <div><strong>Competência:</strong> ${months[month - 1]}/${year}<br><strong>Jornada Ref:</strong> ${emp.jornada_seg_sex_entrada || '--:--'} às ${emp.jornada_seg_sex_saida || '--:--'}</div>
+        <div><strong>Competência:</strong> ${months[month - 1]}/${year}<br><strong>Escala:</strong> 5x2 (8:24/dia)</div>
     </div>
     <div class="stats-grid">
         <div class="stat-item"><strong>Faltas</strong><br>${st.faltas}</div>
@@ -2414,7 +2577,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
         <div style="text-align:center;"><div class="signature-line"></div>Assinatura do Responsável</div>
     </div>
     <div class="footer">
-        Seg-Sex: 8:24 | Sábado: 4:00 | Domingos e Feriados Trab: em dobro (2×) em Hora Extra | Sem desconto automático de almoço | * Alterado pelo Gestor<br>
+        Escala 5x2: 8:24/dia + 2 folgas semanais | Domingos e Feriados Trab: em dobro (2×) em Hora Extra | Sem desconto automático de almoço | * Alterado pelo Gestor<br>
         Emitido em ${new Date().toLocaleString('pt-BR')}
     </div>
     ${!isTest ? '<script>window.onload=function(){window.print();};<\/script>' : ''}
@@ -2426,7 +2589,7 @@ async function generatePrint(empId, year, month, isTest, upToToday) {
 }
 
 /* ============================================================
-   GERENCIAR FUNCIONÁRIOS, FERIADOS E LOGS
+   GERENCIAR FUNCIONÁRIOS (SEM HORÁRIO EXATO FIXO)
    ============================================================ */
 async function showEmployeeManager() {
     const allEmps = await loadAllEmployees();
@@ -2465,10 +2628,9 @@ function showAddEmployeeForm() {
         <div class="form-group"><label>Nome Completo</label><input type="text" id="empNome" placeholder="Ex: Bianca Silva"></div>
         <div class="form-group"><label>CPF</label><input type="text" id="empCpf" placeholder="000.000.000-00"></div>
         <div class="form-group"><label>Senha (4 dígitos)</label><input type="password" id="empSenha" maxlength="4" placeholder="****"></div>
-        <div class="form-group"><label>Seg-Sex Entrada</label><input type="time" id="empSegSexEntrada" value="08:00"></div>
-        <div class="form-group"><label>Seg-Sex Saída (8:24 + 1h almoço)</label><input type="time" id="empSegSexSaida" value="17:24"></div>
-        <div class="form-group"><label>Sábado Entrada</label><input type="time" id="empSabadoEntrada" value="08:00"></div>
-        <div class="form-group"><label>Sábado Saída</label><input type="time" id="empSabadoSaida" value="12:00"></div>
+        <p style="font-size:12px;color:#64748b;text-align:left;margin-bottom:8px;">
+            Jornada padrão automática: Escala 5x2 (8:24 por dia útil).
+        </p>
         <div class="modal-actions">
             <button onclick="saveNewEmployee()" class="success">Salvar</button>
             <button onclick="closeEmployeeModalGestor()" class="danger">Cancelar</button>
@@ -2487,12 +2649,7 @@ async function saveNewEmployee() {
     }
 
     const { error } = await sbClient.from('funcionarios').insert({
-        nome, cpf, senha,
-        jornada_seg_sex_entrada: document.getElementById('empSegSexEntrada')?.value || null,
-        jornada_seg_sex_saida: document.getElementById('empSegSexSaida')?.value || null,
-        jornada_sabado_entrada: document.getElementById('empSabadoEntrada')?.value || null,
-        jornada_sabado_saida: document.getElementById('empSabadoSaida')?.value || null,
-        ativo: true
+        nome, cpf, senha, ativo: true
     });
 
     if (error) {
@@ -2514,10 +2671,6 @@ window.editEmployee = async function (id) {
         <div class="form-group"><label>Nome Completo</label><input type="text" id="empNome" value="${escapeHtml(emp.nome || '')}"></div>
         <div class="form-group"><label>CPF</label><input type="text" id="empCpf" value="${escapeHtml(emp.cpf || '')}"></div>
         <div class="form-group"><label>Senha (4 dígitos)</label><input type="password" id="empSenha" value="${escapeHtml(emp.senha || '')}" maxlength="4"></div>
-        <div class="form-group"><label>Seg-Sex Entrada</label><input type="time" id="empSegSexEntrada" value="${emp.jornada_seg_sex_entrada || ''}"></div>
-        <div class="form-group"><label>Seg-Sex Saída</label><input type="time" id="empSegSexSaida" value="${emp.jornada_seg_sex_saida || ''}"></div>
-        <div class="form-group"><label>Sábado Entrada</label><input type="time" id="empSabadoEntrada" value="${emp.jornada_sabado_entrada || ''}"></div>
-        <div class="form-group"><label>Sábado Saída</label><input type="time" id="empSabadoSaida" value="${emp.jornada_sabado_saida || ''}"></div>
         <div class="modal-actions">
             <button onclick="updateEmployee(${emp.id})" class="success">Salvar</button>
             <button onclick="showEmployeeManager()" class="secondary">Voltar</button>
@@ -2529,11 +2682,7 @@ async function updateEmployee(id) {
     const { error } = await sbClient.from('funcionarios').update({
         nome: document.getElementById('empNome')?.value?.trim(),
         cpf: document.getElementById('empCpf')?.value?.trim(),
-        senha: document.getElementById('empSenha')?.value?.trim(),
-        jornada_seg_sex_entrada: document.getElementById('empSegSexEntrada')?.value || null,
-        jornada_seg_sex_saida: document.getElementById('empSegSexSaida')?.value || null,
-        jornada_sabado_entrada: document.getElementById('empSabadoEntrada')?.value || null,
-        jornada_sabado_saida: document.getElementById('empSabadoSaida')?.value || null
+        senha: document.getElementById('empSenha')?.value?.trim()
     }).eq('id', id);
 
     if (error) {
@@ -2719,6 +2868,8 @@ function bootstrapApp() {
         }
     });
 
+    updateLiveClockDisplay();
+    setInterval(updateLiveClockDisplay, 1000);
     setInterval(() => {
         const cs = document.getElementById('clockScreen');
         if (cs && cs.style.display !== 'none') renderEmployeeGrid();
@@ -2728,17 +2879,17 @@ function bootstrapApp() {
 }
 
 function iniciarApp() {
+    if (enforceDesktopOnly()) return;
     document.getElementById('appRoot').style.display = 'block';
     bootstrapApp();
 }
 
+window.addEventListener('resize', enforceDesktopOnly);
+
 window.addEventListener('DOMContentLoaded', () => {
     verificarVersao();
 
-    if (isMobileDevice()) {
-        document.getElementById('mobileBlock').classList.add('show');
-        return;
-    }
+    if (enforceDesktopOnly()) return;
 
     if (!isDeviceUnlocked()) {
         document.getElementById('deviceLock').classList.add('show');
